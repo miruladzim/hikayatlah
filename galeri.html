@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kisah Melaka | Jendela Sejarah</title>
+<meta name="description" content="Video kisah dan galeri gambar bergerak.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="jalur kain"><div class="isi">
+  <div class="kepala"><h1>Kisah Melaka</h1><p>Mengapakah kota sehebat ini jatuh? Kecilkan lampu, hidupkan bunyi, dan ikut kisahnya.</p></div>
+  <div id="pemain"></div>
+  <div class="baris" style="margin-top:26px"><a class="butang" href="bab-5.html">Belajar Bab 5</a><a class="butang kosong" href="latihan.html">Uji diri kamu</a></div>
+</div></section>
+<div class="ukir"></div>
+<section class="jalur kain" id="galeri"><div class="isi">
+  <div class="kepala"><h2>Galeri Melaka</h2><p>Pilih satu gambar untuk melihatnya dengan lebih dekat.</p></div>
+  <div class="galeri" id="grid"></div>
+</div></section>
+<div class="ukir"></div>
+<section class="jalur kertas"><div class="isi">
+  <div class="kepala"><h2>Kisah bab lain</h2></div>
+  <div class="tab" role="tablist" aria-label="Tingkatan" id="tab"></div><ol class="bab" id="bab" role="tabpanel" aria-live="polite"></ol>
+</div></section>
+</main>
+<dialog id="besar"><div id="tayang"></div><div class="bar"><div><h3 id="nama"></h3></div><div class="baris"><button class="butang kosong" id="undur">Sebelum</button><button class="butang kosong" id="maju">Seterusnya</button><button class="butang" id="tutup">Tutup</button></div></div></dialog>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="laman.js"></script>
+<script>
+{
+  kepalaLaman('galeri.html'); senaraiBab();
+  pemain($('pemain'), { fail: 'media/kisah-bab-5', label: 'Kisah Melaka' });
+  const G = [['08-kampung-nelayan', 'Kampung nelayan'], ['09-perahu-tiba', 'Perahu dari Palembang'], ['10-potret-parameswara', 'Parameswara'], ['11-bukit-pertahanan', 'Bukit pertahanan'], ['12-pokok-bakau', 'Hutan bakau'], ['13-muara-terlindung', 'Muara yang tenang'], ['14-membina-melaka', 'Membina Melaka'], ['15-kapal-berdatangan', 'Kapal berdatangan'], ['01-pelabuhan', 'Pelabuhan Melaka'], ['16-pedagang-kain', 'Pedagang kain'], ['17-tembikar-china', 'Tembikar dari China'], ['18-rempah-timah-emas', 'Rempah, timah dan emas'], ['19-ramai-bahasa', '84 bahasa'], ['20-alat-timbang', 'Alat timbang'], ['21-mengira-cukai', 'Mengira cukai'], ['04-istana', 'Balairung istana'], ['23-bendahara', 'Bendahara'], ['24-penghulu-bendahari', 'Penghulu Bendahari'], ['25-temenggung', 'Temenggung'], ['26-laksamana', 'Laksamana'], ['27-hukum-kanun', 'Hukum Kanun Melaka'], ['28-sultan-dan-ulama', 'Sultan dan ulama'], ['29-masjid', 'Masjid'], ['30-tulisan-jawi', 'Belajar menulis'], ['31-ilmu-tersebar', 'Ilmu belayar'], ['32-armada-zheng-he', 'Armada Zheng He'], ['06-utusan-china', 'Payung kuning'], ['33-empayar-melaka', 'Empayar Melaka'], ['34-pembesar-bertelagah', 'Pembesar bertelagah'], ['35-rasuah', 'Rasuah'], ['36-kapal-di-kaki-langit', 'Layar asing'], ['37-meriam', 'Meriam Portugis'], ['45-perahu-berapi', 'Perahu berapi'], ['38-tentera-bergajah', 'Tentera bergajah'], ['39-jambatan-melaka', 'Mempertahankan kota'], ['40-kota-jatuh', 'Melaka jatuh'], ['41-sultan-berundur', 'Sultan berundur'], ['46-serang-balas', 'Menyerang semula'], ['42-johor-riau', 'Johor Riau'], ['43-melaka-hari-ini', 'Melaka hari ini'], ['44-giliran-kamu', 'Giliran kamu']];
+  $('grid').innerHTML = G.map(([n, t]) => `<button>${klip(n, '')}<span>${t}</span></button>`).join('');
+  let kini = 0;
+  const lihat = i => { kini = (i + G.length) % G.length; const [n, t] = G[kini]; $('nama').textContent = t; $('tayang').innerHTML = `<img src="${M}${n}.webp" alt="${t}">`; };
+  [...$('grid').children].forEach((b, i) => { b.onclick = () => { lihat(i); $('besar').showModal(); }; });
+  $('undur').onclick = () => lihat(kini - 1); $('maju').onclick = () => lihat(kini + 1); $('tutup').onclick = () => $('besar').close();
+  $('besar').onkeydown = e => { if (e.key === 'ArrowLeft') lihat(kini - 1); if (e.key === 'ArrowRight') lihat(kini + 1); };
+  $('besar').onclick = e => { if (e.target === $('besar')) $('besar').close(); };
+  klipHidup(); radioMini();
+}
+</script>
+</body>
+</html>

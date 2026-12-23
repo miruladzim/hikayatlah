@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jendela Sejarah</title>
+<meta name="description" content="Belajar Sejarah KSSM melalui kisah, video, radio dan latihan.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="buka-jendela">
+  <div class="pandangan"><img src="media/bab-5/33-empayar-melaka.webp" alt="Pelabuhan Melaka pada abad ke-15 ketika matahari terbenam, dengan istana di atas bukit dan ratusan kapal"></div>
+  <div class="kata"><h1>Buka jendela.<br>Masuk ke tahun 1400.</h1><p>Sejarah KSSM yang boleh kamu tonton, dengar, teroka dan uji.</p>
+    <div class="baris"><a class="butang" href="bab-5.html">Masuk ke Melaka</a><a class="butang kosong" href="podcast.html">Dengar Radio Jendela</a></div></div>
+</header>
+<main>
+<section class="jalur kain"><div class="isi">
+  <div class="kepala"><h2>Satu kisah, empat pintu</h2><p>Pilih cara yang kamu suka. Semuanya membawa kamu ke Melaka.</p></div>
+  <div class="pintu">
+    <a href="galeri.html"><video class="klip " data-src="media/bab-5/45-perahu-berapi.mp4" poster="media/bab-5/45-perahu-berapi-kecil.webp" muted loop playsinline preload="none" role="img" aria-label=""></video><div><h3>Tonton</h3><p>Video kisah dengan pencerita, muzik dan soalan.</p></div></a>
+    <a href="podcast.html"><video class="klip " data-src="media/bab-5/31-ilmu-tersebar.mp4" poster="media/bab-5/31-ilmu-tersebar-kecil.webp" muted loop playsinline preload="none" role="img" aria-label=""></video><div><h3>Dengar</h3><p>Radio Jendela, teman ketika kamu membuat kerja lain.</p></div></a>
+    <a href="bab-5.html"><video class="klip " data-src="media/bab-5/19-ramai-bahasa.mp4" poster="media/bab-5/19-ramai-bahasa-kecil.webp" muted loop playsinline preload="none" role="img" aria-label=""></video><div><h3>Teroka</h3><p>Pelajaran penuh dengan gambar yang boleh disentuh.</p></div></a>
+    <a href="latihan.html"><video class="klip " data-src="media/bab-5/20-alat-timbang.mp4" poster="media/bab-5/20-alat-timbang-kecil.webp" muted loop playsinline preload="none" role="img" aria-label=""></video><div><h3>Uji</h3><p>Latihan ikut topik dan peperiksaan bermasa.</p></div></a>
+  </div>
+</div></section>
+<div class="ukir"></div>
+
+<section class="jalur kertas" id="masa"><div class="isi">
+  <div class="kepala"><h2>Kembara masa</h2><p>Gerakkan penanda untuk melihat Melaka lahir, gemilang dan jatuh.</p></div>
+  <div id="mesin"></div>
+</div></section>
+<div class="ukir"></div>
+
+<section class="jalur kain" id="tingkatan"><div class="isi"><div class="lembar">
+  <div class="kepala"><h2>Kamu di tingkatan berapa?</h2></div>
+  <div class="tab" role="tablist" aria-label="Tingkatan" id="tab"></div>
+  <ol class="bab" id="bab" role="tabpanel" aria-live="polite"></ol>
+</div></div></section>
+<div class="ukir"></div>
+
+<section class="jalur kertas" id="aplikasi"><div class="isi"><div class="lembar pasang">
+  <img src="media/ikon/192.png" alt="" loading="lazy">
+  <div class="tulis"><h2>Bawa Melaka dalam poket</h2><p id="cara">Pasang Jendela Sejarah pada telefon atau tablet kamu. Pelajaran boleh dibuka walaupun tiada internet.</p></div>
+  <button class="butang" id="pasang" hidden>Pasang aplikasi</button>
+</div></div></section>
+<div class="ukir"></div>
+
+<section class="jalur kain" id="guru"><div class="isi dua">
+  <div class="tulis"><h2>Untuk guru</h2><p>Setiap bahagian menunjukkan standard pembelajaran yang disentuh, supaya mudah dirancang untuk PdP. Contoh di sini ialah Tingkatan 2, Bab 5.</p></div>
+  <table><thead><tr><th>Standard</th><th>Pelajaran</th><th>Aktiviti</th></tr></thead><tbody>
+    <tr><td>6.1.1</td><td>Pengasasan</td><td>Gambar untuk diteroka</td></tr>
+    <tr><td>6.1.2</td><td>Kegemilangan</td><td>Pembesar, pelabuhan, cukai dan empayar</td></tr>
+    <tr><td>6.1.3</td><td>Pengakhiran</td><td>Punca kejatuhan dan mesin masa</td></tr>
+  </tbody></table>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="laman.js"></script>
+<script>
+{
+  kepalaLaman(''); jendela(); mesinMasa($('mesin'), DETIK); senaraiBab(); klipHidup(); radioMini(); pasangAplikasi();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radio Jendela | Jendela Sejarah</title>
+<meta name="description" content="Podcast cerita Sejarah untuk didengar sambil membuat kerja lain.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="jalur kain"><div class="isi">
+  <div class="kepala"><h1>Radio Jendela</h1><p>Tekan main, kemudian buat kerja sekolah, lipat baju atau baring sahaja. Biar telinga kamu yang mengembara.</p></div>
+  <div class="radio" id="radio">
+    <div class="siaran" id="siaran"><p class="ayat"><span class="siapa" id="siapa"></span><span id="ayat"></span></p></div>
+    <div class="dail" id="dail" role="group" aria-label="Bahagian episod"><i id="jarum"></i></div>
+    <input type="range" id="kedudukan" min="0" max="394" step="1" value="0" aria-label="Kedudukan episod">
+    <div class="tombol"><button id="r-undur" aria-label="Undur 15 saat">−15</button><button class="main" id="r-main"></button><button id="r-maju" aria-label="Maju 15 saat">+15</button><output id="r-masa"></output></div>
+    <div class="tombol"><button class="suis" id="r-muzik" role="switch">Muzik <i></i></button><button id="r-laju">Kelajuan 1x</button><button id="r-tidur" aria-pressed="false">Tidur: mati</button></div>
+  </div>
+</div></section>
+<div class="ukir"></div>
+<section class="jalur kertas"><div class="isi dua" style="align-items:start">
+  <div class="tulis"><p class="nota">Episod 1, Tingkatan 2 Bab 5</p><h2>Kota yang Tidak Pernah Tidur</h2><p>Aina dan Zul membawa kamu ke pelabuhan yang didatangi pedagang dari seluruh dunia. Di sebalik kemegahannya, ada satu misteri. Bagaimanakah kota sehebat itu boleh jatuh?</p><p class="nota">Awang ialah watak rekaan. Fakta lain dirujuk daripada buku teks. Suara dan muzik dijana dengan AI.</p>
+    <div class="baris"><a class="butang" href="latihan.html">Uji apa yang kamu dengar</a><button class="butang kosong" id="simpan-radio">Simpan untuk luar talian</button></div></div>
+  <div><h3 style="margin-bottom:12px">Transkrip</h3><div class="transkrip" id="transkrip" tabindex="0" aria-label="Transkrip"></div></div>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="laman.js"></script>
+<script>
+{
+  kepalaLaman('podcast.html'); simpan('radio-tutup', false);
+  const GB = ['33-empayar-melaka', '08-kampung-nelayan', '19-ramai-bahasa', '15-kapal-berdatangan', '34-pembesar-bertelagah', '45-perahu-berapi', '40-kota-jatuh', '44-giliran-kamu'];
+  $('siaran').insertAdjacentHTML('afterbegin', GB.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));
+  fetch('media/podcast-bab-5.json').then(r => r.json()).then(d => {
+    const T = d.tempoh, B = d.bahagian, gbr = [...$('siaran').querySelectorAll('img')];
+    $('dail').insertAdjacentHTML('beforeend', B.map(([t, n], i) => `<button style="left:${t / T * 100}%;width:${((B[i + 1]?.[0] ?? T) - t) / T * 100}%" title="${n}" aria-label="${n}">${n}</button>`).join(''));
+    const dail = [...$('dail').querySelectorAll('button')]; dail.forEach((b, i) => { b.onclick = () => { radio.ke(B[i][0] + .01); radio.main(); }; });
+    let html = '', bi = 0;
+    d.baris.forEach((b, i) => { while (bi < B.length && b[0] >= B[bi][0]) html += `<h3>${B[bi++][1]}</h3>`; html += `<button data-i="${i}">${!i || d.baris[i - 1][2] !== b[2] ? `<b>${b[2]}:</b> ` : ''}${b[3]}</button>`; });
+    $('transkrip').innerHTML = html;
+    const baris = [...$('transkrip').querySelectorAll('button')]; baris.forEach((b, i) => { b.onclick = () => { radio.ke(d.baris[i][0]); radio.main(); }; });
+    let dulu = -2, seret = false;
+    radio.pantau(() => {
+      const t = radio.masa, j = radio.audio.paused, i = d.baris.findLastIndex(b => t >= b[0] - .05), b = B.findLastIndex(x => t >= x[0]);
+      $('r-main').innerHTML = j ? IKON.main : IKON.jeda; $('r-main').setAttribute('aria-label', j ? 'Main' : 'Jeda');
+      $('r-masa').textContent = `${jam(t)} / ${jam(T)}`; $('jarum').style.left = t / T * 100 + '%';
+      if (!seret) $('kedudukan').value = t; isiJulat($('kedudukan')); $('kedudukan').setAttribute('aria-valuetext', jam(t));
+      $('r-muzik').setAttribute('aria-checked', radio.muzik);
+      gbr.forEach((g, x) => g.classList.toggle('ada', x === Math.max(0, b))); dail.forEach((x, y) => x.setAttribute('aria-current', y === b));
+      if (i === dulu) return; dulu = i;
+      $('siapa').textContent = i < 0 ? 'Episod 1' : `${d.baris[i][2]}, ${B[Math.max(0, b)][1].toLowerCase()}`; $('ayat').textContent = i < 0 ? d.tajuk : d.baris[i][3];
+      baris.forEach((x, y) => x.classList.toggle('kini', y === i));
+      const x = baris[i], p = $('transkrip'); if (x && !j && !p.matches(':hover')) p.scrollTop = x.offsetTop - p.offsetTop - 160;
+    });
+    $('kedudukan').onpointerdown = () => { seret = true; }; $('kedudukan').onpointerup = () => { seret = false; };
+    $('kedudukan').oninput = e => { isiJulat(e.target); $('r-masa').textContent = `${jam(+e.target.value)} / ${jam(T)}`; }; $('kedudukan').onchange = e => { seret = false; radio.ke(+e.target.value); };
+  });
+  simpanLuarTalian($('simpan-radio'), ['media/podcast-bab-5.mp3', 'media/podcast-bab-5-suara.mp3']);
+  $('r-main').onclick = radio.togol; $('r-undur').onclick = () => radio.ke(radio.masa - 15); $('r-maju').onclick = () => radio.ke(radio.masa + 15); $('r-muzik').onclick = radio.tukarMuzik;
+  const L = [1, 1.25, 1.5, .75], tl = () => { $('r-laju').textContent = `Kelajuan ${ambil('laju', 1)}x`; }; tl(); $('r-laju').onclick = () => { radio.laju(L[(L.indexOf(ambil('laju', 1)) + 1) % 4]); tl(); };
+  const TD = [0, 5, 10, 15]; let ti = 0, tm; $('r-tidur').onclick = () => { ti = (ti + 1) % 4; clearTimeout(tm); $('r-tidur').textContent = ti ? `Tidur: ${TD[ti]} minit` : 'Tidur: mati'; $('r-tidur').setAttribute('aria-pressed', !!ti); if (ti) tm = setTimeout(() => { radio.henti(); ti = 0; $('r-tidur').textContent = 'Tidur: mati'; $('r-tidur').setAttribute('aria-pressed', false); }, TD[ti] * 60000); };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+/* Fungsi yang dikongsi oleh semua halaman Jendela Sejarah */
+const $ = id => document.getElementById(id);
+const tekan = (bekas, k) => bekas.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ikon = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const garis = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const IKON = {
+  main: ikon('M6 3l15 9-15 9z'), jeda: ikon('M5 3h5v18H5zM14 3h5v18h-5z'), kiri: garis('M15 5l-7 7 7 7'), kanan: garis('M9 5l7 7-7 7'), naik: garis('M5 15l7-7 7 7'), turun: garis('M5 9l7 7 7-7'), tutup: garis('M6 6l12 12M18 6L6 18'),
+  bunyi: ikon('M3 9v6h4l6 5V4L7 9zM16 8.500a5 5 0 0 1 0 7v-7zM16 4a9 9 0 0 1 0 16v-2.300a6.800 6.800 0 0 0 0-11.400z'), senyap: ikon('M3 9v6h4l6 5V4L7 9zM15.500 9l1.500-1.500 2 2 2-2L22.500 9l-2 2 2 2-1.500 1.500-2-2-2 2-1.500-1.500 2-2z'),
+  penuh: ikon('M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z')
+};
+const jam = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const simpan = (k, v) => { try { v === undefined ? localStorage.removeItem('js-' + k) : localStorage.setItem('js-' + k, JSON.stringify(v)); } catch { /* storan dimatikan */ } };
+const ambil = (k, asal) => { try { return JSON.parse(localStorage.getItem('js-' + k)) ?? asal; } catch { return asal; } };
+const M = 'media/bab-5/';
+/* Gambar yang bergerak apabila kelihatan. Jika klip belum ada, gambar pegun digunakan. */
+const klip = (nama, alt, kelas = '') => `<video class="klip ${kelas}" data-src="${M}${nama}.mp4" poster="${M}${nama}-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="${alt}"></video>`;
+const isiJulat = r => r.style.setProperty('--isi', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+
+const buku = {
+  2: ['Kerajaan Alam Melayu', 'Sistem Pemerintahan dan Kegiatan Ekonomi Masyarakat Kerajaan Alam Melayu', 'Sosiobudaya Masyarakat Kerajaan Alam Melayu', 'Agama, Kepercayaan dan Keunikan Warisan Masyarakat Kerajaan Alam Melayu', 'Kesultanan Melayu Melaka', 'Kesultanan Johor Riau', 'Kesultanan Melayu Pahang, Perak, Terengganu dan Selangor', 'Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', 'Warisan Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', 'Sarawak dan Sabah'],
+  3: ['Kedatangan Kuasa Barat', 'Pentadbiran Negeri-negeri Selat', 'Pentadbiran Negeri-negeri Melayu Bersekutu', 'Pentadbiran Negeri-negeri Melayu Tidak Bersekutu', 'Pentadbiran Barat di Sarawak dan Sabah', 'Kesan Pentadbiran Barat Terhadap Ekonomi dan Sosial', 'Penentangan Masyarakat Tempatan', 'Kebijaksanaan Raja dan Pembesar Melayu Menangani Cabaran Barat'],
+  4: ['Warisan Negara Bangsa', 'Kebangkitan Nasionalisme', 'Konflik Dunia dan Pendudukan Jepun di Negara Kita', 'Era Peralihan Kuasa British di Negara Kita', 'Persekutuan Tanah Melayu 1948', 'Ancaman Komunis dan Perisytiharan Darurat', 'Usaha ke Arah Kemerdekaan', 'Pilihan Raya', 'Perlembagaan Persekutuan Tanah Melayu 1957', 'Pemasyhuran Kemerdekaan']
+};
+const senaraiBab = () => {
+  const papar = t => {
+    $('tab').innerHTML = [2, 3, 4, 5].map(n => `<button role="tab" id="t${n}" aria-controls="bab" aria-selected="${n === t}" ${n === 5 ? 'disabled' : ''}>Tingkatan ${n}${n === 5 ? ' (akan datang)' : ''}</button>`).join('');
+    $('bab').innerHTML = buku[t].map((nama, i) => t === 2 && i === 4 ? `<li><a class="buka" href="bab-5.html"><b>5</b><span>${nama}</span><small>Buka bab</small></a></li>` : `<li><div><b>${i + 1}</b><span>${nama}</span><small>Akan datang</small></div></li>`).join('');
+  };
+  $('tab').onclick = e => { const b = e.target.closest('button'); if (b) { papar(+b.id[1]); $(b.id).focus(); } };
+  papar(2);
+};
+
+/* Navigasi yang sama pada semua halaman */
+const kepalaLaman = kini => {
+  const j = document.createElement('nav');
+  j.className = 'nav'; j.setAttribute('aria-label', 'Utama');
+  j.innerHTML = `<div class="isi"><a class="jenama" href="index.html" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[['bab-5.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
+  document.body.prepend(j);
+};
+
+/* Jendela berukir yang terbuka */
+const jendela = () => {
+  const j = document.querySelector('.buka-jendela'); if (!j) return;
+  j.insertAdjacentHTML('beforeend', '<div class="daun kiri"></div><div class="daun kanan"></div><button class="selak"></button>');
+  const b = j.querySelector('.selak'), tukar = buka => { j.classList.toggle('terbuka', buka); b.textContent = buka ? 'Tutup jendela' : 'Buka jendela'; };
+  b.onclick = () => tukar(!j.classList.contains('terbuka'));
+  tukar(tenang); if (!tenang) setTimeout(() => tukar(true), 450);
+};
+
+/* Soalan: tanda jawapan, kemudian panggil siap(betul). Kekunci 1 hingga 4 atau A hingga D juga boleh digunakan. */
+const soalan = (bekas, pilihan, betul, siap) => {
+  bekas.innerHTML = pilihan.map(p => `<button>${p}</button>`).join('');
+  const semua = [...bekas.children];
+  semua.forEach((b, i) => b.onclick = () => {
+    semua.forEach(x => x.disabled = true);
+    semua[betul].classList.add('betul');
+    if (i !== betul) b.classList.add('salah');
+    siap(i === betul, i);
+  });
+};
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+  if (k < 0) return;
+  const p = [...document.querySelectorAll('.pilihan')].find(x => { const r = x.getBoundingClientRect(); return r.height && r.top < innerHeight && r.bottom > 0 && x.querySelector('button:enabled'); });
+  p?.children[k]?.click();
+});
+
+const pilihan = (butang, panel, data) => {
+  const buka = k => { tekan(butang, k); panel.innerHTML = `<h3>${data[k][1]}</h3>${data[k][2]}`; };
+  butang.innerHTML = data.map(d => `<button>${d[0]}</button>`).join('');
+  butang.querySelectorAll('button').forEach((b, i) => b.onclick = () => buka(i));
+  buka(0);
+};
+
+/* Gambar untuk diteroka: kamera mendekati titik yang dipilih. titik: [[x%, y%, tajuk, teks], ...] */
+const teroka = (bekas, gambar, alt, titik) => {
+  bekas.className = 'teroka';
+  bekas.innerHTML = `<div class="gulung"><div class="peta"><img src="${gambar}" alt="${alt}" loading="lazy">${titik.map((t, i) => `<button style="left:${t[0]}%;top:${t[1]}%" aria-label="${i + 1}: ${t[2]}">${i + 1}</button>`).join('')}</div></div><div class="info" aria-live="polite"></div>`;
+  const peta = bekas.querySelector('.peta'), info = bekas.querySelector('.info'), jumpa = new Set();
+  const kira = () => `<p class="kira">${titik.map((_, i) => `<i class="${jumpa.has(i) ? 'ya' : ''}"></i>`).join('')} ${jumpa.size} daripada ${titik.length} ditemui</p>`;
+  let kini = -1;
+  const buka = k => {
+    if (k === kini) {   /* tekan sekali lagi untuk melihat seluruh gambar */
+      kini = -1; tekan(peta, -1); peta.style.transform = ''; peta.style.setProperty('--balas', 1);
+      return;
+    }
+    kini = k; jumpa.add(k); tekan(peta, k);
+    peta.children[k + 1].classList.add('jumpa');
+    const z = 1.7, had = v => Math.min(0, Math.max(100 - 100 * z, 50 - v * z));
+    peta.style.transformOrigin = '0 0';
+    peta.style.transform = `translate(${had(titik[k][0])}%, ${had(titik[k][1])}%) scale(${z})`;
+    peta.style.setProperty('--balas', 1 / z);
+    info.innerHTML = `<div><h3>${titik[k][2]}</h3><p>${titik[k][3]}</p></div>${kira()}${jumpa.size === titik.length ? '<p><strong>Semua sudah ditemui. Hebat!</strong></p>' : ''}`;
+  };
+  peta.querySelectorAll('button').forEach((b, i) => b.onclick = () => buka(i));
+  info.innerHTML = `<div><h3>Cari ${titik.length} rahsia</h3><p>Tekan setiap nombor untuk mendekatinya. Tekan sekali lagi untuk kembali.</p></div>${kira()}`;
+};
+
+/* Mesin masa. detik: [[tahun, tajuk, teks, gambar], ...] */
+const mesinMasa = (bekas, detik, mula = 0) => {
+  bekas.className = 'mesin';
+  bekas.innerHTML = `<div class="skrin">${detik.map(d => `<img src="${M}${d[3]}.webp" alt="" loading="lazy">`).join('')}<div class="cerita"><div class="tahun" aria-hidden="true"></div><div aria-live="polite"><h3></h3><p></p></div></div></div>
+    <div class="kemudi"><button class="anak" aria-label="Peristiwa sebelumnya">${IKON.kiri}</button><div class="landasan"><input type="range" min="0" max="${detik.length - 1}" step="1" aria-label="Pilih tahun"><div>${detik.map(d => `<button>${d[0]}</button>`).join('')}</div></div><button class="anak" aria-label="Peristiwa seterusnya">${IKON.kanan}</button></div>`;
+  const q = s => bekas.querySelector(s), julat = q('input'), tahun = q('.tahun'), [undur, maju] = bekas.querySelectorAll('.anak');
+  let kini = -1, kiraan;
+  const pergi = k => {
+    k = Math.max(0, Math.min(detik.length - 1, k)); if (k === kini) return;
+    const dari = kini < 0 ? +detik[k][0] : +tahun.textContent, ke = +detik[k][0]; kini = k;
+    julat.value = k; julat.setAttribute('aria-valuetext', `${ke}: ${detik[k][1]}`); isiJulat(julat);
+    bekas.querySelectorAll('.skrin img').forEach((g, i) => g.classList.toggle('ada', i === k));
+    tekan(q('.landasan div'), k); undur.disabled = !k; maju.disabled = k === detik.length - 1;
+    q('h3').textContent = detik[k][1]; q('.cerita p').textContent = detik[k][2];
+    cancelAnimationFrame(kiraan);
+    if (tenang || document.hidden) { tahun.textContent = ke; return; }
+    const t0 = performance.now(), jalan = t => { const p = Math.min(1, (t - t0) / 650); tahun.textContent = Math.round(dari + (ke - dari) * (1 - (1 - p) ** 3)); if (p < 1) kiraan = requestAnimationFrame(jalan); };
+    kiraan = requestAnimationFrame(jalan);
+  };
+  julat.oninput = () => pergi(+julat.value);
+  undur.onclick = () => pergi(kini - 1); maju.onclick = () => pergi(kini + 1);
+  q('.landasan div').querySelectorAll('button').forEach((b, i) => b.onclick = () => pergi(i));
+  let x0; const sk = q('.skrin');
+  sk.onpointerdown = e => { x0 = e.clientX; }; sk.onpointerup = e => { const d = e.clientX - x0; if (Math.abs(d) > 45) pergi(kini + (d < 0 ? 1 : -1)); };
+  pergi(mula);
+};
+const DETIK = [
+  ['1400', 'Melaka diasaskan', 'Sekitar tahun ini, Parameswara mengasaskan Melaka di muara Sungai Bertam.', '09-perahu-tiba'],
+  ['1405', 'Zheng He tiba', 'Laksamana Zheng He dari China datang ke Melaka sebagai utusan.', '32-armada-zheng-he'],
+  ['1414', 'Islam di istana', 'Sultan Iskandar Shah memeluk Islam, diikuti oleh para pembesar dan rakyat.', '28-sultan-dan-ulama'],
+  ['1446', 'Undang-undang ditulis', 'Sultan Muzaffar Shah mula memerintah. Hukum Kanun Melaka mula ditulis pada zaman baginda.', '27-hukum-kanun'],
+  ['1509', 'Portugis tiba', 'Lopez de Sequeira tiba pada 11 September. Rundingan kemudiannya gagal.', '36-kapal-di-kaki-langit'],
+  ['1511', 'Melaka jatuh', 'Portugis menyerang pada 25 Julai, 10 Ogos dan 24 Ogos.', '40-kota-jatuh'],
+  ['1528', 'Akhir perjuangan sultan', 'Sultan Mahmud Shah mangkat di Kampar selepas berusaha mendapatkan semula Melaka.', '41-sultan-berundur']
+];
+
+/* Pemain video dengan sarikata dan soalan. henti: [[saat, soalan, pilihan, betul, sebab], ...] */
+const pemain = (bekas, { fail, label, henti = [] }) => {
+  bekas.className = 'pemain';
+  bekas.innerHTML = `<div class="layar"><video src="${fail}.mp4" poster="${fail}.webp" preload="metadata" playsinline aria-label="${label}"><track kind="captions" srclang="ms" label="Bahasa Melayu" src="${fail}.vtt"></video>
+    <button class="mula" aria-label="Main video">${IKON.main}</button><div class="sarikata"><span></span></div>
+    <div class="soal-video" hidden><h3></h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p></div></div>
+    <div class="kawal"><button class="main" aria-label="Main">${IKON.main}</button><div class="lorong"><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Kedudukan video"></div><output>0:00</output>
+    <button class="laju" aria-label="Kelajuan">1x</button><button class="cc" aria-label="Sarikata" aria-pressed="true">CC</button><button class="bunyi" aria-label="Senyapkan">${IKON.bunyi}</button><button class="penuh" aria-label="Skrin penuh">${IKON.penuh}</button></div>`;
+  const q = s => bekas.querySelector(s), v = q('video'), lorong = q('.lorong input'), sari = q('.sarikata span'), soal = q('.soal-video'), sudah = new Set();
+  const lukis = () => { lorong.value = v.currentTime; isiJulat(lorong); q('output').textContent = `${jam(v.currentTime)} / ${jam(v.duration || 0)}`; };
+  const kunci = k => bekas.querySelectorAll('.kawal button:not(.penuh), .lorong input').forEach(b => b.disabled = k);
+  v.onloadedmetadata = () => { lorong.max = v.duration; lukis(); lorong.insertAdjacentHTML('afterend', henti.map(h => `<i style="left:${h[0] / v.duration * 100}%"></i>`).join('')); };
+  if (v.readyState) v.onloadedmetadata();
+  const togol = () => v.paused ? v.play() : v.pause();
+  q('.main').onclick = q('.mula').onclick = v.onclick = () => { if (soal.hidden) togol(); };
+  bekas.onkeydown = e => {
+    if (!soal.hidden || /INPUT|BUTTON/.test(e.target.tagName) && e.key === ' ') return;
+    if (e.key === 'k' || e.key === ' ') { e.preventDefault(); togol(); }
+    if (e.target !== lorong && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); v.currentTime += e.key === 'ArrowRight' ? 5 : -5; }
+  };
+  v.onplay = v.onpause = () => { bekas.classList.toggle('jalan', !v.paused); q('.main').innerHTML = v.paused ? IKON.main : IKON.jeda; q('.main').setAttribute('aria-label', v.paused ? 'Main' : 'Jeda'); if (!v.paused) { q('.mula').hidden = true; radio.henti(); } };
+  v.onended = () => { q('.mula').hidden = false; };
+  const tanya = k => {
+    const [saat, s, p, betul, sebab] = henti[k];
+    v.pause(); kunci(true);
+    if (v.currentTime - saat > 1) v.currentTime = saat;   /* pengguna melompat melepasi soalan */
+    q('.mula').hidden = true; soal.hidden = false; q('.soal-video h3').textContent = s; q('.maklum').textContent = '';
+    soalan(q('.pilihan'), p, betul, ok => {
+      sudah.add(k); bekas.querySelectorAll('.lorong i')[k]?.classList.add('siap');
+      q('.maklum').innerHTML = `<b>${ok ? 'Betul!' : 'Belum tepat.'}</b> ${sebab}`;
+      const b = document.createElement('button'); b.className = 'butang'; b.textContent = 'Sambung kisah';
+      b.onclick = () => { b.remove(); soal.hidden = true; kunci(false); q('.main').focus(); v.play(); };
+      soal.append(b); b.focus();
+    });
+  };
+  const semak = () => { lukis(); if (!soal.hidden) return; const k = henti.findIndex((h, i) => !sudah.has(i) && v.currentTime >= h[0]); if (k >= 0) tanya(k); };
+  v.ontimeupdate = semak; lorong.oninput = () => { v.currentTime = +lorong.value; semak(); };
+  const trek = v.textTracks[0]; trek.mode = 'hidden';
+  /* iPhone menggunakan skrin penuh sendiri, jadi tunjukkan sarikata asli di sana */
+  v.addEventListener('webkitbeginfullscreen', () => { trek.mode = 'showing'; }); v.addEventListener('webkitendfullscreen', () => { trek.mode = 'hidden'; });
+  trek.oncuechange = () => { const c = trek.activeCues[0]; sari.textContent = c ? c.text : ''; };
+  q('.cc').onclick = () => { const on = q('.sarikata').hidden; q('.sarikata').hidden = !on; q('.cc').setAttribute('aria-pressed', on); };
+  q('.laju').onclick = () => { const l = [1, 1.25, 1.5, .75]; v.playbackRate = l[(l.indexOf(v.playbackRate) + 1) % 4]; q('.laju').textContent = v.playbackRate + 'x'; };
+  q('.bunyi').onclick = () => { v.muted = !v.muted; q('.bunyi').innerHTML = v.muted ? IKON.senyap : IKON.bunyi; q('.bunyi').setAttribute('aria-label', v.muted ? 'Hidupkan bunyi' : 'Senyapkan'); };
+  q('.penuh').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (bekas.requestFullscreen) bekas.requestFullscreen(); else v.webkitEnterFullscreen?.(); };
+  return v;
+};
+
+/* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat. */
+const radio = (() => {
+  const a = new Audio(), EP = 'media/podcast-bab-5', dengar = new Set();
+  let muzik = ambil('muzik', true), mula = false, simpanan = 0;
+  a.preload = 'none';
+  const maklum = () => dengar.forEach(f => f());
+  const sumber = t => {
+    a.src = EP + (muzik ? '' : '-suara') + '.mp3';
+    a.playbackRate = ambil('laju', 1); a.defaultPlaybackRate = a.playbackRate;
+    if (t > 0) a.addEventListener('loadedmetadata', () => { a.currentTime = t; }, { once: true });
+    mula = true;
+  };
+  const r = {
+    audio: a, pantau: f => { dengar.add(f); f(); }, get muzik() { return muzik; },
+    get masa() { return mula ? (a.readyState ? a.currentTime : simpanan) : ambil('radio', 0); },
+    main() { if (!mula) { simpanan = ambil('radio', 0); sumber(simpanan); } if (a.ended) a.currentTime = 0; document.querySelectorAll('.pemain video').forEach(v => v.pause()); return a.play().catch(() => {}); },
+    henti() { a.pause(); }, togol() { a.paused ? r.main() : a.pause(); },
+    ke(t) { simpanan = Math.max(0, t); if (!mula) sumber(simpanan); else if (a.readyState) a.currentTime = simpanan; else sumber(simpanan); simpan('radio', simpanan); maklum(); },
+    tukarMuzik() { const t = r.masa, jalan = !a.paused; muzik = !muzik; simpan('muzik', muzik); if (mula) { simpanan = t; sumber(t); if (jalan) a.play().catch(() => {}); } maklum(); },
+    laju(x) { simpan('laju', x); a.playbackRate = x; maklum(); }
+  };
+  a.ontimeupdate = () => { if (a.currentTime) { simpanan = a.currentTime; simpan('radio', Math.floor(a.currentTime)); } maklum(); };
+  a.onplay = a.onpause = maklum; a.onended = () => { simpan('radio', 0); maklum(); };
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Kota yang Tidak Pernah Tidur', artist: 'Radio Jendela', album: 'Tingkatan 2, Bab 5', artwork: [{ src: M + '33-empayar-melaka-kecil.webp', sizes: '800x450', type: 'image/webp' }] });
+    [['play', () => r.main()], ['pause', () => a.pause()], ['seekbackward', () => r.ke(r.masa - 15)], ['seekforward', () => r.ke(r.masa + 15)]].forEach(([n, f]) => navigator.mediaSession.setActionHandler(n, f));
+  }
+  return r;
+})();
+/* Bar kecil di bawah skrin, supaya kisah boleh didengar sambil belajar */
+const radioMini = () => {
+  if (ambil('radio-tutup', false) || !(ambil('radio', 0) > 3)) return;
+  const d = document.createElement('div');
+  d.className = 'radio-mini'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Jendela');
+  d.innerHTML = `<i></i><button class="main"></button><div><strong>Kota yang Tidak Pernah Tidur</strong><span></span></div><a href="podcast.html">Buka Radio Jendela</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
+  document.body.append(d); document.body.classList.add('ada-radio');
+  const b = d.querySelector('.main'); b.onclick = radio.togol;
+  d.querySelector('.tutup').onclick = () => { radio.henti(); simpan('radio-tutup', true); d.remove(); document.body.classList.remove('ada-radio'); };
+  radio.pantau(() => { const j = radio.audio.paused; d.classList.toggle('jeda', j); b.innerHTML = j ? IKON.main : IKON.jeda; b.setAttribute('aria-label', j ? 'Sambung mendengar' : 'Jeda'); d.querySelector('span').textContent = `${j ? 'Sambung dari' : 'Sedang dimainkan'} ${jam(radio.masa)}`; d.querySelector('i').style.width = radio.masa / 394 * 100 + '%'; });
+};
+
+/* Klip pendek dimuatkan dan bergerak hanya apabila kelihatan */
+const klipHidup = async (akar = document) => {
+  if (tenang) return;
+  let ada = []; try { ada = await (await fetch(M + 'hidup.json')).json(); } catch { return; }
+  const o = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .25 });
+  akar.querySelectorAll('video.klip').forEach(v => { if (ada.some(n => v.dataset.src.endsWith('/' + n + '.mp4'))) o.observe(v); });
+};
+
+/* Aplikasi: pemasangan, luar talian dan simpanan podcast */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+{
+  const papar = () => {
+    let d = document.querySelector('.luar');
+    if (navigator.onLine) d?.remove();
+    else if (!d) { d = document.createElement('div'); d.className = 'luar'; d.setAttribute('role', 'status'); d.textContent = 'Luar talian. Pelajaran masih boleh dibuka.'; document.body.append(d); setTimeout(() => d.remove(), 6000); }
+  };
+  addEventListener('online', papar); addEventListener('offline', papar); if (!navigator.onLine) papar();
+}
+let mintaPasang;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); mintaPasang = e; if ($('pasang')) $('pasang').hidden = false; });
+const pasangAplikasi = () => {
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { $('aplikasi').nextElementSibling.remove(); $('aplikasi').remove(); return; }
+  const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (apple) $('cara').textContent = 'Pada iPhone atau iPad, tekan butang Kongsi dalam Safari, kemudian pilih Add to Home Screen. Pelajaran boleh dibuka walaupun tiada internet.';
+  $('pasang').hidden = !mintaPasang;
+  $('pasang').onclick = async () => { if (!mintaPasang) return; mintaPasang.prompt(); await mintaPasang.userChoice; mintaPasang = null; $('pasang').hidden = true; };
+};
+const simpanLuarTalian = async (b, fail) => {
+  if (!('caches' in window)) { b.hidden = true; return; }
+  const c = await caches.open('js-simpanan'), ada = async () => (await Promise.all(fail.map(f => c.match(f)))).every(Boolean);
+  const lukis = x => { b.textContent = x ? 'Disimpan. Tekan untuk buang' : 'Simpan untuk luar talian (9 MB)'; b.disabled = false; };
+  lukis(await ada());
+  b.onclick = async () => {
+    if (await ada()) { await Promise.all(fail.map(f => c.delete(f))); return lukis(false); }
+    b.disabled = true; b.textContent = 'Sedang menyimpan...';
+    try { await Promise.all(fail.map(async f => { const r = await fetch(f); if (!r.ok) throw 0; await c.put(f, r); })); lukis(true); }
+    catch { b.disabled = false; b.textContent = 'Gagal disimpan. Cuba lagi'; }
+  };
+};

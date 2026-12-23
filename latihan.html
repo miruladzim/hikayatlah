@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan dan peperiksaan | Jendela Sejarah</title>
+<meta name="description" content="Latihan ikut topik dan peperiksaan bermasa untuk Sejarah Tingkatan 2, Bab 5.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="jalur kain"><div class="isi">
+  <div class="kepala"><h1>Balai latihan</h1><p>Tingkatan 2, Bab 5. Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan apabila kamu sudah bersedia.</p></div>
+  <div id="pilih"></div>
+  <div class="lembar" id="lembar" hidden><div id="kad"></div></div>
+</div></section>
+<div class="ukir"></div>
+<section class="jalur kertas" id="struktur"><div class="isi">
+  <div class="kepala"><h2>Soalan struktur</h2><p>Tulis jawapan kamu dalam buku nota, kemudian bandingkan dengan cadangan.</p></div>
+  <div class="ulas" id="esei"></div>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="laman.js"></script>
+<script src="soalan.js"></script>
+<script>
+{
+  kepalaLaman('latihan.html');
+  const TP = [['01-pelabuhan', '5.1', 'Pengasasan'], ['23-bendahara', 'pentadbiran', 'Pentadbiran dan undang-undang'], ['16-pedagang-kain', 'dagang', 'Pelabuhan dan perdagangan'], ['29-masjid', 'empayar', 'Empayar, Islam dan hubungan luar'], ['37-meriam', '5.3', 'Pengakhiran']];
+  TP[0][0] = '14-membina-melaka';
+  const menu = () => {
+    $('lembar').hidden = true; $('pilih').hidden = false;
+    const rekod = ambil('latihan', {}), salah = ambil('salah', []);
+    $('pilih').innerHTML = `<div class="topik"><button data-m="uji"><img src="${M}30-tulisan-jawi-kecil.webp" alt=""><span><b>Peperiksaan</b>20 soalan, 20 minit. Jawapan ditunjukkan selepas dihantar.${rekod.uji !== undefined ? ` Markah terbaik: ${rekod.uji}%` : ''}</span></button>${TP.map(t => { const n = BANK.filter(s => s.topik === t[1]).length; return `<button data-t="${t[1]}"><img src="${M}${t[0]}-kecil.webp" alt=""><span><b>${t[2]}</b>${n} soalan.${rekod[t[1]] !== undefined ? ` Terbaik: ${rekod[t[1]]}%` : ' Belum dicuba'}</span></button>`; }).join('')}</div>${salah.length ? `<div class="baris" style="margin-top:20px"><button class="butang" data-m="salah">Ulang ${salah.length} soalan yang pernah salah</button></div>` : ''}`;
+  };
+  const buka = (soalan, pilihan) => { $('pilih').hidden = true; $('lembar').hidden = false; main($('kad'), soalan, { ...pilihan, keluar: menu }); scrollTo({ top: $('lembar').offsetTop - 90, behavior: 'smooth' }); };
+  $('pilih').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) buka(kocok(BANK.filter(s => s.topik === b.dataset.t)), { rekod: b.dataset.t });
+    else if (b.dataset.m === 'salah') { const s = ambil('salah', []); buka(kocok(BANK.filter(x => s.includes(x.id))), {}); }
+    else buka(kertasUjian(), { ujian: 20, rekod: 'uji' });
+  };
+  menu();
+  $('esei').innerHTML = ESEI.map(([s, m, j]) => `<li style="list-style:none"><h3>${s}</h3><p class="nota">${m} markah</p><details><summary>Lihat cadangan jawapan</summary><ul>${j.map(x => `<li style="display:list-item;border:0;padding:2px 0">${x}</li>`).join('')}</ul></details></li>`).join('');
+  radioMini();
+}
+</script>
+</body>
+</html>
