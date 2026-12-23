@@ -12,7 +12,16 @@ const IKON = {
 const jam = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const simpan = (k, v) => { try { v === undefined ? localStorage.removeItem('js-' + k) : localStorage.setItem('js-' + k, JSON.stringify(v)); } catch { /* storan dimatikan */ } };
 const ambil = (k, asal) => { try { return JSON.parse(localStorage.getItem('js-' + k)) ?? asal; } catch { return asal; } };
-const M = 'media/bab-5/';
+/* Bab yang sudah siap. Bab semasa: data-bab pada <html>, kemudian ?bab= pada alamat, kemudian bab terakhir yang dibuka. */
+const BAB = {
+  5: { nama: 'Kesultanan Melayu Melaka', pendek: 'Melaka', tanya: 'Mengapakah kota sehebat ini jatuh?', radio: 'Kota yang Tidak Pernah Tidur', tempoh: 394, kulit: '33-empayar-melaka' },
+  6: { nama: 'Kesultanan Johor Riau', pendek: 'Johor Riau', tanya: 'Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat?', radio: 'Kerajaan yang Enggan Mati', tempoh: 392, kulit: '19-pelabuhan-riau' }
+};
+const NO = [document.documentElement.dataset.bab, new URLSearchParams(location.search).get('bab'), ambil('bab', 5), 5].map(Number).find(n => BAB[n]);
+if (!document.documentElement.dataset.utama) simpan('bab', NO);
+const M = `media/bab-${NO}/`;
+/* Pilihan bab pada halaman yang dikongsi oleh semua bab */
+const pilihBab = bekas => { bekas.className = 'tab tukar'; bekas.setAttribute('role', 'navigation'); bekas.setAttribute('aria-label', 'Pilih bab'); bekas.innerHTML = Object.entries(BAB).map(([n, b]) => `<a href="?bab=${n}" ${+n === NO ? 'aria-current="page"' : ''}>Bab ${n}: ${b.pendek}</a>`).join(''); };
 /* Gambar yang bergerak apabila kelihatan. Jika klip belum ada, gambar pegun digunakan. */
 const klip = (nama, alt, kelas = '') => `<video class="klip ${kelas}" data-src="${M}${nama}.mp4" poster="${M}${nama}-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="${alt}"></video>`;
 const isiJulat = r => r.style.setProperty('--isi', (r.value - r.min) / (r.max - r.min) * 100 + '%');
@@ -25,7 +34,7 @@ const buku = {
 const senaraiBab = () => {
   const papar = t => {
     $('tab').innerHTML = [2, 3, 4, 5].map(n => `<button role="tab" id="t${n}" aria-controls="bab" aria-selected="${n === t}" ${n === 5 ? 'disabled' : ''}>Tingkatan ${n}${n === 5 ? ' (akan datang)' : ''}</button>`).join('');
-    $('bab').innerHTML = buku[t].map((nama, i) => t === 2 && i === 4 ? `<li><a class="buka" href="bab-5.html"><b>5</b><span>${nama}</span><small>Buka bab</small></a></li>` : `<li><div><b>${i + 1}</b><span>${nama}</span><small>Akan datang</small></div></li>`).join('');
+    $('bab').innerHTML = buku[t].map((nama, i) => t === 2 && BAB[i + 1] ? `<li><a class="buka" href="bab-${i + 1}.html"><b>${i + 1}</b><span>${nama}</span><small>Buka bab</small></a></li>` : `<li><div><b>${i + 1}</b><span>${nama}</span><small>Akan datang</small></div></li>`).join('');
   };
   $('tab').onclick = e => { const b = e.target.closest('button'); if (b) { papar(+b.id[1]); $(b.id).focus(); } };
   papar(2);
@@ -35,7 +44,7 @@ const senaraiBab = () => {
 const kepalaLaman = kini => {
   const j = document.createElement('nav');
   j.className = 'nav'; j.setAttribute('aria-label', 'Utama');
-  j.innerHTML = `<div class="isi"><a class="jenama" href="index.html" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[['bab-5.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
+  j.innerHTML = `<div class="isi"><a class="jenama" href="index.html" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[[`bab-${NO}.html`, 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
   document.body.prepend(j);
 };
 
@@ -101,7 +110,7 @@ const teroka = (bekas, gambar, alt, titik) => {
 /* Mesin masa. detik: [[tahun, tajuk, teks, gambar], ...] */
 const mesinMasa = (bekas, detik, mula = 0) => {
   bekas.className = 'mesin';
-  bekas.innerHTML = `<div class="skrin">${detik.map(d => `<img src="${M}${d[3]}.webp" alt="" loading="lazy">`).join('')}<div class="cerita"><div class="tahun" aria-hidden="true"></div><div aria-live="polite"><h3></h3><p></p></div></div></div>
+  bekas.innerHTML = `<div class="skrin">${detik.map(d => `<img src="${M}${d[3]}.webp" alt="" loading="lazy"${d[4] ? ` style="object-position:${d[4]}"` : ''}>`).join('')}<div class="cerita"><div class="tahun" aria-hidden="true"></div><div aria-live="polite"><h3></h3><p></p></div></div></div>
     <div class="kemudi"><button class="anak" aria-label="Peristiwa sebelumnya">${IKON.kiri}</button><div class="landasan"><input type="range" min="0" max="${detik.length - 1}" step="1" aria-label="Pilih tahun"><div>${detik.map(d => `<button>${d[0]}</button>`).join('')}</div></div><button class="anak" aria-label="Peristiwa seterusnya">${IKON.kanan}</button></div>`;
   const q = s => bekas.querySelector(s), julat = q('input'), tahun = q('.tahun'), [undur, maju] = bekas.querySelectorAll('.anak');
   let kini = -1, kiraan;
@@ -184,7 +193,8 @@ const pemain = (bekas, { fail, label, henti = [] }) => {
 
 /* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat. */
 const radio = (() => {
-  const a = new Audio(), EP = 'media/podcast-bab-5', dengar = new Set();
+  const a = new Audio(), dengar = new Set();
+  const ep = /podcast/.test(location.pathname) ? NO : ambil('episod', 5), EP = `media/podcast-bab-${ep}`, KUNCI = ep === 5 ? 'radio' : 'radio-' + ep;
   let muzik = ambil('muzik', true), mula = false, simpanan = 0;
   a.preload = 'none';
   const maklum = () => dengar.forEach(f => f());
@@ -196,31 +206,43 @@ const radio = (() => {
   };
   const r = {
     audio: a, pantau: f => { dengar.add(f); f(); }, get muzik() { return muzik; },
-    get masa() { return mula ? (a.readyState ? a.currentTime : simpanan) : ambil('radio', 0); },
-    main() { if (!mula) { simpanan = ambil('radio', 0); sumber(simpanan); } if (a.ended) a.currentTime = 0; document.querySelectorAll('.pemain video').forEach(v => v.pause()); return a.play().catch(() => {}); },
+    get masa() { return mula ? (a.readyState ? a.currentTime : simpanan) : ambil(KUNCI, 0); },
+    ep, get kedudukan() { return ambil(KUNCI, 0); },
+    main() { simpan('episod', ep); if (!mula) { simpanan = ambil(KUNCI, 0); sumber(simpanan); } if (a.ended) a.currentTime = 0; document.querySelectorAll('.pemain video').forEach(v => v.pause()); return a.play().catch(() => {}); },
     henti() { a.pause(); }, togol() { a.paused ? r.main() : a.pause(); },
-    ke(t) { simpanan = Math.max(0, t); if (!mula) sumber(simpanan); else if (a.readyState) a.currentTime = simpanan; else sumber(simpanan); simpan('radio', simpanan); maklum(); },
+    ke(t) { simpanan = Math.max(0, t); if (!mula) sumber(simpanan); else if (a.readyState) a.currentTime = simpanan; else sumber(simpanan); simpan(KUNCI, simpanan); maklum(); },
     tukarMuzik() { const t = r.masa, jalan = !a.paused; muzik = !muzik; simpan('muzik', muzik); if (mula) { simpanan = t; sumber(t); if (jalan) a.play().catch(() => {}); } maklum(); },
     laju(x) { simpan('laju', x); a.playbackRate = x; maklum(); }
   };
-  a.ontimeupdate = () => { if (a.currentTime) { simpanan = a.currentTime; simpan('radio', Math.floor(a.currentTime)); } maklum(); };
-  a.onplay = a.onpause = maklum; a.onended = () => { simpan('radio', 0); maklum(); };
+  a.ontimeupdate = () => { if (a.currentTime) { simpanan = a.currentTime; simpan(KUNCI, Math.floor(a.currentTime)); } maklum(); };
+  a.onplay = a.onpause = maklum; a.onended = () => { simpan(KUNCI, 0); maklum(); };
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Kota yang Tidak Pernah Tidur', artist: 'Radio Jendela', album: 'Tingkatan 2, Bab 5', artwork: [{ src: M + '33-empayar-melaka-kecil.webp', sizes: '800x450', type: 'image/webp' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio Jendela', album: `Tingkatan 2, Bab ${ep}`, artwork: [{ src: `media/bab-${ep}/${BAB[ep].kulit}-kecil.webp`, sizes: '800x450', type: 'image/webp' }] });
     [['play', () => r.main()], ['pause', () => a.pause()], ['seekbackward', () => r.ke(r.masa - 15)], ['seekforward', () => r.ke(r.masa + 15)]].forEach(([n, f]) => navigator.mediaSession.setActionHandler(n, f));
   }
   return r;
 })();
 /* Bar kecil di bawah skrin, supaya kisah boleh didengar sambil belajar */
 const radioMini = () => {
-  if (ambil('radio-tutup', false) || !(ambil('radio', 0) > 3)) return;
+  if (ambil('radio-tutup', false) || !(radio.kedudukan > 3)) return;
   const d = document.createElement('div');
   d.className = 'radio-mini'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Jendela');
-  d.innerHTML = `<i></i><button class="main"></button><div><strong>Kota yang Tidak Pernah Tidur</strong><span></span></div><a href="podcast.html">Buka Radio Jendela</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
+  d.innerHTML = `<i></i><button class="main"></button><div><strong>${BAB[radio.ep].radio}</strong><span></span></div><a href="podcast.html?bab=${radio.ep}">Buka Radio Jendela</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
   document.body.append(d); document.body.classList.add('ada-radio');
   const b = d.querySelector('.main'); b.onclick = radio.togol;
   d.querySelector('.tutup').onclick = () => { radio.henti(); simpan('radio-tutup', true); d.remove(); document.body.classList.remove('ada-radio'); };
-  radio.pantau(() => { const j = radio.audio.paused; d.classList.toggle('jeda', j); b.innerHTML = j ? IKON.main : IKON.jeda; b.setAttribute('aria-label', j ? 'Sambung mendengar' : 'Jeda'); d.querySelector('span').textContent = `${j ? 'Sambung dari' : 'Sedang dimainkan'} ${jam(radio.masa)}`; d.querySelector('i').style.width = radio.masa / 394 * 100 + '%'; });
+  radio.pantau(() => { const j = radio.audio.paused; d.classList.toggle('jeda', j); b.innerHTML = j ? IKON.main : IKON.jeda; b.setAttribute('aria-label', j ? 'Sambung mendengar' : 'Jeda'); d.querySelector('span').textContent = `${j ? 'Sambung dari' : 'Sedang dimainkan'} ${jam(radio.masa)}`; d.querySelector('i').style.width = radio.masa / BAB[radio.ep].tempoh * 100 + '%'; });
+};
+
+/* Bar kemajuan membaca dan bahagian semasa pada halaman bab */
+const subLaman = () => {
+  const pautan = [...document.querySelectorAll('.sub a')], bhg = pautan.map(a => document.querySelector(a.hash));
+  const tatal = () => {
+    $('kemajuan').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
+    let kini = -1; bhg.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * .45) kini = i; });
+    pautan.forEach((a, i) => { if (a.classList.toggle('aktif', i === kini) && a.offsetLeft) a.parentNode.scrollLeft = a.offsetLeft - 60; });
+  };
+  addEventListener('scroll', tatal, { passive: true }); tatal();
 };
 
 /* Klip pendek dimuatkan dan bergerak hanya apabila kelihatan */

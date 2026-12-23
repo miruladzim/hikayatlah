@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms" class="halaman-bab">
+<html lang="ms" class="halaman-bab" data-bab="5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -106,7 +106,7 @@
   </div></div>
   <div class="dua balik">
     <video class="klip bingkai" data-src="media/bab-5/46-serang-balas.mp4" poster="media/bab-5/46-serang-balas-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Kapal Melayu berlayar menuju kota di atas bukit"></video>
-    <div class="tulis"><h3>Kota ditawan, warisan diteruskan</h3><p>Antara tahun 1515 hingga 1519, Sultan Mahmud Shah menyerang tiga kali untuk mendapatkan semula Melaka. Bentan dimusnahkan pada tahun 1526, dan baginda mangkat di Kampar pada tahun 1528.</p><p>Legasi Melaka diteruskan oleh Kesultanan Johor Riau.</p></div>
+    <div class="tulis"><h3>Kota ditawan, warisan diteruskan</h3><p>Antara tahun 1515 hingga 1519, Sultan Mahmud Shah menyerang tiga kali untuk mendapatkan semula Melaka. Bentan dimusnahkan pada tahun 1526, dan baginda mangkat di Kampar pada tahun 1528.</p><p>Legasi Melaka diteruskan oleh Kesultanan Johor Riau.</p><a class="butang" href="bab-6.html" style="justify-self:start">Ikuti kisahnya dalam Bab 6</a></div>
   </div>
   <div class="lembar"><h3>Fikirkan</h3><p style="margin:12px 0">Jika kamu seorang pembesar Melaka pada tahun 1510, apakah yang akan kamu lakukan untuk menyatukan rakyat? Bincang dengan rakan sebelum melihat cadangan.</p>
     <details><summary>Lihat cadangan jawapan</summary><ul><li>Menasihati raja supaya adil dan tidak pilih kasih.</li><li>Menyelesaikan perselisihan antara pembesar melalui perbincangan.</li><li>Menolak rasuah supaya rakyat percaya kepada pentadbiran.</li><li>Mengajak semua penduduk mempertahankan Melaka, bukan bergantung kepada askar upahan.</li></ul></details></div>
@@ -125,6 +125,7 @@
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
 <script src="laman.js"></script>
+<script src="bank-5.js"></script>
 <script src="soalan.js"></script>
 <script>
 {
@@ -194,16 +195,7 @@
 
   mesinMasa($('mesin'), DETIK);
   main($('kad'), BANK.filter(s => s.kuiz), { mohor: true });
-  klipHidup(); radioMini();
-
-  /* Kemajuan membaca dan bahagian semasa */
-  const pautan = [...document.querySelectorAll('.sub a')], bhg = pautan.map(a => document.querySelector(a.hash));
-  const tatal = () => {
-    $('kemajuan').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
-    let kini = -1; bhg.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * .45) kini = i; });
-    pautan.forEach((a, i) => { if (a.classList.toggle('aktif', i === kini) && a.offsetLeft) a.parentNode.scrollLeft = a.offsetLeft - 60; });
-  };
-  addEventListener('scroll', tatal, { passive: true }); tatal();
+  klipHidup(); radioMini(); subLaman();
 }
 </script>
 </body>
