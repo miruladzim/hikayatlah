@@ -38,20 +38,15 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="kandungan.js"></script>
 <script src="laman.js"></script>
 <script>
-{
+muatData(KOD).then(() => {
   kepalaLaman('podcast.html'); simpan('radio-tutup', false);
-  const E = {
-    5: ['Awang', 'Aina dan Zul membawa kamu ke pelabuhan yang didatangi pedagang dari seluruh dunia. Di sebalik kemegahannya, ada satu misteri. Bagaimanakah kota sehebat itu boleh jatuh?', '1'],
-    6: ['Melur', 'Kotanya dibakar dan rajanya diburu. Tetapi kerajaan ini asyik bangun semula. Ikut Aina dan Zul mudik ke sungai yang sempit, naik kapal Belanda, dan masuk ke pelabuhan dengan ratusan kapal.', '2'],
-    7: ['Puteh', 'Dua orang pembesar meredah laut untuk mencari seorang putera raja. Ikut Aina dan Zul ke empat takhta baharu, dan dengar bagaimana pedang, nobat dan sebuah cap menghidupkan semula warisan Melaka.', '3'],
-    8: ['Buyung', 'Di laut? Di antara dua kota yang bermusuhan? Atau di tanah nenek moyang? Aina dan Zul membongkar empat cara negeri-negeri ini menemui rajanya, dan sepohon bunga emas yang menjaga keselamatan.', '4']
-  }[NO];
-  pilihBab($('tukar')); $('tajuk').textContent = BAB[NO].radio; $('watak').textContent = E[0]; $('cerita').textContent = E[1]; $('episod').textContent = `Episod ${E[2]}, Tingkatan 2 Bab ${NO}`; $('kedudukan').max = BAB[NO].tempoh;
-  const GB = { 5: ['33-empayar-melaka', '08-kampung-nelayan', '19-ramai-bahasa', '15-kapal-berdatangan', '34-pembesar-bertelagah', '45-perahu-berapi', '40-kota-jatuh', '44-giliran-kamu'], 6: ['19-pelabuhan-riau', '03-raja-ali', '09-sungai-sempit', '13-tiga-segi', '24-orang-laut', '26-tun-seri-lanang', '30-raja-kechil', '34-murid-sungai'], 7: ['01-empat-perahu', '03-armada-pahang', '08-merentas-selat', '10-alat-kebesaran', '14-lapan-puluh-pengiring', '21-nobat', '31-misa-melayu', '36-murid-muzium'], 8: ['01-gunung-jerai', '02-maharaja-derbar-raja', '07-che-siti-wan-kembang', '10-long-yunus', '15-utusan-minangkabau', '16-raja-melewar', '22-bunga-emas', '36-murid-gunung-jerai'] }[NO];
-  $('siaran').insertAdjacentHTML('afterbegin', GB.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));
-  fetch(`media/podcast-bab-${NO}.json`).then(r => r.json()).then(d => {
+  const E = window.SOALAN[KOD].radio;
+  pilihBab($('tukar')); $('tajuk').textContent = BAB[KOD].radio; $('watak').textContent = E.watak; $('cerita').textContent = E.cerita; $('episod').textContent = `Episod ${E.episod}, Tingkatan ${BAB[KOD].t} Bab ${BAB[KOD].no}`; $('kedudukan').max = BAB[KOD].tempoh;
+  $('siaran').insertAdjacentHTML('afterbegin', E.gambar.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));
+  fetch(M + 'radio.json').then(r => r.json()).then(d => {
     const T = d.tempoh, B = d.bahagian, gbr = [...$('siaran').querySelectorAll('img')];
     $('dail').insertAdjacentHTML('beforeend', B.map(([t, n], i) => `<button style="left:${t / T * 100}%;width:${((B[i + 1]?.[0] ?? T) - t) / T * 100}%" title="${n}" aria-label="${n}">${n}</button>`).join(''));
     const dail = [...$('dail').querySelectorAll('button')]; dail.forEach((b, i) => { b.onclick = () => { radio.ke(B[i][0] + .01); radio.main(); }; });
@@ -68,18 +63,18 @@
       $('r-muzik').setAttribute('aria-checked', radio.muzik);
       gbr.forEach((g, x) => g.classList.toggle('ada', x === Math.max(0, b))); dail.forEach((x, y) => x.setAttribute('aria-current', y === b));
       if (i === dulu) return; dulu = i;
-      $('siapa').textContent = i < 0 ? `Episod ${E[2]}` : `${d.baris[i][2]}, ${B[Math.max(0, b)][1]}`; $('ayat').textContent = i < 0 ? d.tajuk : d.baris[i][3];
+      $('siapa').textContent = i < 0 ? `Episod ${E.episod}` : `${d.baris[i][2]}, ${B[Math.max(0, b)][1]}`; $('ayat').textContent = i < 0 ? d.tajuk : d.baris[i][3];
       baris.forEach((x, y) => x.classList.toggle('kini', y === i));
       const x = baris[i], p = $('transkrip'); if (x && !j && !p.matches(':hover')) p.scrollTop = x.offsetTop - p.offsetTop - 160;
     });
     $('kedudukan').onpointerdown = () => { seret = true; }; $('kedudukan').onpointerup = () => { seret = false; };
     $('kedudukan').oninput = e => { isiJulat(e.target); $('r-masa').textContent = `${jam(+e.target.value)} / ${jam(T)}`; }; $('kedudukan').onchange = e => { seret = false; radio.ke(+e.target.value); };
   });
-  simpanLuarTalian($('simpan-radio'), [`media/podcast-bab-${NO}.mp3`, `media/podcast-bab-${NO}-suara.mp3`]);
+  simpanLuarTalian($('simpan-radio'), [M + 'radio.mp3', M + 'radio-suara.mp3']);
   $('r-main').onclick = radio.togol; $('r-undur').onclick = () => radio.ke(radio.masa - 15); $('r-maju').onclick = () => radio.ke(radio.masa + 15); $('r-muzik').onclick = radio.tukarMuzik;
   const L = [1, 1.25, 1.5, .75], tl = () => { $('r-laju').textContent = `Kelajuan ${ambil('laju', 1)}x`; }; tl(); $('r-laju').onclick = () => { radio.laju(L[(L.indexOf(ambil('laju', 1)) + 1) % 4]); tl(); };
   const TD = [0, 5, 10, 15]; let ti = 0, tm; $('r-tidur').onclick = () => { ti = (ti + 1) % 4; clearTimeout(tm); $('r-tidur').textContent = ti ? `Tidur: ${TD[ti]} minit` : 'Tidur: mati'; $('r-tidur').setAttribute('aria-pressed', !!ti); if (ti) tm = setTimeout(() => { radio.henti(); ti = 0; $('r-tidur').textContent = 'Tidur: mati'; $('r-tidur').setAttribute('aria-pressed', false); }, TD[ti] * 60000); };
-}
+});
 </script>
 </body>
 </html>

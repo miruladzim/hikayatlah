@@ -12,41 +12,73 @@ const IKON = {
 const jam = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const simpan = (k, v) => { try { v === undefined ? localStorage.removeItem('js-' + k) : localStorage.setItem('js-' + k, JSON.stringify(v)); } catch { /* storan dimatikan */ } };
 const ambil = (k, asal) => { try { return JSON.parse(localStorage.getItem('js-' + k)) ?? asal; } catch { return asal; } };
-/* Bab yang sudah siap. Bab semasa: data-bab pada <html>, kemudian ?bab= pada alamat, kemudian bab terakhir yang dibuka. */
-const BAB = {
-  5: { nama: 'Kesultanan Melayu Melaka', pendek: 'Melaka', tanya: 'Mengapakah kota sehebat ini jatuh?', radio: 'Kota yang Tidak Pernah Tidur', tempoh: 394, kulit: '33-empayar-melaka' },
-  6: { nama: 'Kesultanan Johor Riau', pendek: 'Johor Riau', tanya: 'Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat?', radio: 'Kerajaan yang Enggan Mati', tempoh: 392, kulit: '19-pelabuhan-riau' },
-  7: { nama: 'Kesultanan Pahang, Perak, Terengganu dan Selangor', pendek: 'Empat Takhta', tanya: 'Apabila sebuah kota jatuh, ke manakah warisannya pergi?', radio: 'Empat Takhta, Satu Warisan', tempoh: 390, kulit: '01-empat-perahu' },
-  8: { nama: 'Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', pendek: 'Empat Jalan', tanya: 'Di manakah sebuah negeri mencari rajanya?', radio: 'Empat Jalan ke Takhta', tempoh: 342, kulit: '01-gunung-jerai' }
+/* Rekod lama menggunakan nombor bab sahaja. Tukar sekali kepada kod seperti "t2-bab-5" supaya markah pelajar kekal. */
+if (!ambil('versi', 0)) {
+  const kod = n => `t2-bab-${n}`, L = {}, awal = { j: 6, e: 7, k: 8 };
+  for (const [k, v] of Object.entries(ambil('latihan', {}))) { const u = /^uji(?:-(\d))?$/.exec(k); L[u ? `${kod(u[1] || 5)}:uji` : k.includes(':') ? k : `${kod(k[1] === '-' ? awal[k[0]] : 5)}:${k}`] = v; }
+  simpan('latihan', L);
+  simpan('salah', ambil('salah', []).map(x => typeof x === 'number' ? `${kod(x < 100 ? 5 : Math.floor(x / 100))}:${x % 100}` : x));
+  simpan('tempat', Object.fromEntries(Object.entries(ambil('tempat', {})).map(([k, v]) => [/^\d$/.test(k) ? kod(k) : k, v])));
+  for (const k of ['bab', 'episod']) if (typeof ambil(k) === 'number') simpan(k, kod(ambil(k)));
+  for (const n of [5, 6, 7, 8]) { const a = n === 5 ? 'radio' : 'radio-' + n, m = ambil(a); if (m) simpan('radio-' + kod(n), m); simpan(a); }
+  simpan('harian'); simpan('versi', 2);
+}
+/* Bab semasa: data-bab pada <html>, kemudian ?bab= pada alamat, kemudian bab terakhir yang dibuka. */
+const BAB_ASAL = Object.keys(BAB)[0], UMUM = 'utama' in document.documentElement.dataset;
+const KOD = [document.documentElement.dataset.bab, new URLSearchParams(location.search).get('bab')?.replace(/^\d+$/, 't2-bab-$&'), ambil('bab'), BAB_ASAL].find(k => BAB[k]);
+/* Bab yang dibuka sebelum ini, untuk halaman utama dan menu. Kosong bagi pelajar baharu. */
+const TERAKHIR = UMUM ? [ambil('bab')].find(k => BAB[k]) : KOD;
+if (!UMUM) simpan('bab', KOD);
+const M = BAB[KOD].media;
+/* Tingkatan pilihan pelajar */
+const TK = () => TINGKATAN[ambil('tingkatan')] ? +ambil('tingkatan') : BAB[TERAKHIR || BAB_ASAL].t;
+const skrip = src => new Promise((ya, tidak) => { const s = document.createElement('script'); s.src = src; s.onload = ya; s.onerror = tidak; document.body.append(s); });
+const muatData = kod => window.SOALAN?.[kod] ? Promise.resolve() : skrip(`data/${kod}.js`);
+
+/* Baris lima tingkatan. f(t) dipanggil apabila tingkatan ditukar. */
+const barisTingkatan = (bekas, kini, f) => {
+  bekas.className = 'tingkat'; bekas.setAttribute('role', 'group'); bekas.setAttribute('aria-label', 'Pilih tingkatan');
+  bekas.innerHTML = '<span>Tingkatan</span>' + Object.keys(TINGKATAN).map(t => `<button aria-label="Tingkatan ${t}" aria-pressed="${+t === kini}">${t}</button>`).join('');
+  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { tekan(bekas, i); f(i + 1); }; });
 };
-const NO = [document.documentElement.dataset.bab, new URLSearchParams(location.search).get('bab'), ambil('bab', 5), 5].map(Number).find(n => BAB[n]);
-if (!document.documentElement.dataset.utama) simpan('bab', NO);
-const M = `media/bab-${NO}/`;
-/* Pilihan bab pada halaman yang dikongsi oleh semua bab */
-const pilihBab = bekas => { bekas.className = 'tab tukar'; bekas.setAttribute('role', 'navigation'); bekas.setAttribute('aria-label', 'Pilih bab'); bekas.innerHTML = Object.entries(BAB).map(([n, b]) => `<a href="?bab=${n}" ${+n === NO ? 'aria-current="page"' : ''}>Bab ${n}: ${b.pendek}</a>`).join(''); };
+/* Pilihan tingkatan dan bab pada halaman yang dikongsi: Tonton, Radio dan Latihan */
+const pilihBab = bekas => {
+  bekas.className = 'tukar'; bekas.setAttribute('role', 'navigation'); bekas.setAttribute('aria-label', 'Pilih tingkatan dan bab');
+  bekas.innerHTML = '<div></div><div class="tab"></div>';
+  const lukis = t => { bekas.lastChild.innerHTML = siapDalam(t).map(k => `<a href="?bab=${k}" ${k === KOD ? 'aria-current="page"' : ''}>Bab ${BAB[k].no}: ${BAB[k].pendek}</a>`).join('') || `<p>Akan datang. Kandungan Tingkatan ${t} sedang disediakan. <a href="tingkatan.html?t=${t}">Lihat senarai bab</a></p>`; };
+  barisTingkatan(bekas.firstChild, BAB[KOD].t, lukis); lukis(BAB[KOD].t);
+  const kini = bekas.querySelector('[aria-current]'); if (kini) bekas.lastChild.scrollLeft = kini.offsetLeft - bekas.lastChild.offsetLeft - 60;   /* bab semasa sentiasa kelihatan */
+};
+/* Kad bab yang siap, dengan rekod pelajar */
+const rakBab = (bekas, t) => {
+  const rekod = ambil('latihan', {}), salah = ambil('salah', []);
+  bekas.className = 'rak-bab';
+  bekas.innerHTML = siapDalam(t).map(k => {
+    const b = BAB[k], uji = rekod[k + ':uji'], cuba = Object.keys(rekod).filter(r => r.startsWith(k + ':') && r !== k + ':uji').length, silap = salah.filter(s => String(s).startsWith(k + ':')).length;
+    return `<li><a class="muka-bab" href="${k}.html" aria-label="Buka Bab ${b.no}"><img src="${b.media}${b.muka}-kecil.webp" alt="" loading="lazy"></a><div><p class="nota">Bab ${b.no}</p><h3><a href="${k}.html">${b.nama}</a></h3><p>${b.tanya}</p>
+      <p class="rekod">${uji !== undefined ? `Peperiksaan terbaik: <b>${uji}%</b>` : 'Peperiksaan belum dicuba'}<br>${cuba ? `${cuba} daripada ${b.topik} topik latihan dicuba` : `${b.topik} topik latihan`}</p>
+      <div class="baris"><a class="butang" href="${k}.html">Belajar</a><a href="galeri.html?bab=${k}">Tonton</a><a href="podcast.html?bab=${k}">Radio</a><a href="latihan.html?bab=${k}">Latihan</a></div>
+      ${silap ? `<a class="ulang" href="latihan.html?bab=${k}#salah">Ulang ${silap} soalan yang pernah salah</a>` : ''}</div></li>`;
+  }).join('');
+  bekas.hidden = !bekas.innerHTML;
+};
+/* Senarai bab yang akan datang */
+const babNanti = (bekas, t) => {
+  const x = TINGKATAN[t], l = x.bab.map((b, i) => [b, i + 1]).filter(([b]) => !b.nama);
+  bekas.innerHTML = l.length ? `<h3>Akan datang</h3>${x.sementara ? '<p class="nota">Senarai ini sementara dan akan disahkan dengan buku teks.</p>' : ''}<ol class="bab">${l.map(([b, n]) => `<li><div><b>${n}</b><span>${b}</span></div></li>`).join('')}</ol>` : '';
+};
 /* Gambar yang bergerak apabila kelihatan. Jika klip belum ada, gambar pegun digunakan. */
 const klip = (nama, alt, kelas = '') => `<video class="klip ${kelas}" data-src="${M}${nama}.mp4" poster="${M}${nama}-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="${alt}"></video>`;
 const isiJulat = r => r.style.setProperty('--isi', (r.value - r.min) / (r.max - r.min) * 100 + '%');
 
-const buku = {
-  2: ['Kerajaan Alam Melayu', 'Sistem Pemerintahan dan Kegiatan Ekonomi Masyarakat Kerajaan Alam Melayu', 'Sosiobudaya Masyarakat Kerajaan Alam Melayu', 'Agama, Kepercayaan dan Keunikan Warisan Masyarakat Kerajaan Alam Melayu', 'Kesultanan Melayu Melaka', 'Kesultanan Johor Riau', 'Kesultanan Melayu Pahang, Perak, Terengganu dan Selangor', 'Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', 'Warisan Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', 'Sarawak dan Sabah'],
-  3: ['Kedatangan Kuasa Barat', 'Pentadbiran Negeri-negeri Selat', 'Pentadbiran Negeri-negeri Melayu Bersekutu', 'Pentadbiran Negeri-negeri Melayu Tidak Bersekutu', 'Pentadbiran Barat di Sarawak dan Sabah', 'Kesan Pentadbiran Barat Terhadap Ekonomi dan Sosial', 'Penentangan Masyarakat Tempatan', 'Kebijaksanaan Raja dan Pembesar Melayu Menangani Cabaran Barat'],
-  4: ['Warisan Negara Bangsa', 'Kebangkitan Nasionalisme', 'Konflik Dunia dan Pendudukan Jepun di Negara Kita', 'Era Peralihan Kuasa British di Negara Kita', 'Persekutuan Tanah Melayu 1948', 'Ancaman Komunis dan Perisytiharan Darurat', 'Usaha ke Arah Kemerdekaan', 'Pilihan Raya', 'Perlembagaan Persekutuan Tanah Melayu 1957', 'Pemasyhuran Kemerdekaan']
-};
-const senaraiBab = () => {
-  const papar = t => {
-    $('tab').innerHTML = [2, 3, 4, 5].map(n => `<button role="tab" id="t${n}" aria-controls="bab" aria-selected="${n === t}" ${n === 5 ? 'disabled' : ''}>Tingkatan ${n}${n === 5 ? ' (akan datang)' : ''}</button>`).join('');
-    $('bab').innerHTML = buku[t].map((nama, i) => t === 2 && BAB[i + 1] ? `<li><a class="buka" href="bab-${i + 1}.html"><b>${i + 1}</b><span>${nama}</span><small>Buka bab</small></a></li>` : `<li><div><b>${i + 1}</b><span>${nama}</span><small>Akan datang</small></div></li>`).join('');
-  };
-  $('tab').onclick = e => { const b = e.target.closest('button'); if (b) { papar(+b.id[1]); $(b.id).focus(); } };
-  papar(2);
-};
+/* Luar talian, hanya gambar kecil sesuatu bab yang pasti ada. Gunakannya apabila gambar besar gagal dimuatkan. */
+addEventListener('error', e => { const g = e.target; if (g.tagName === 'IMG' && /\/bab-\d+\/[\w-]+\.webp$/.test(g.src) && !g.src.endsWith('-kecil.webp')) g.src = g.src.replace('.webp', '-kecil.webp'); }, true);
 
 /* Navigasi yang sama pada semua halaman */
 const kepalaLaman = kini => {
   const j = document.createElement('nav');
   j.className = 'nav'; j.setAttribute('aria-label', 'Utama');
-  j.innerHTML = `<div class="isi"><a class="jenama" href="index.html" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[[`bab-${NO}.html`, 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
+  j.innerHTML = `<div class="isi"><a class="jenama" href="${kini === 'index.html' ? kini : 'utama.html'}" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[['utama.html', 'Utama', 'M3 11l9-8 9 8M5.500 9v11h13V9M10 20v-6h4v6'], ['tingkatan.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
   document.body.prepend(j);
 };
 
@@ -196,7 +228,7 @@ const pemain = (bekas, { fail, label, henti = [] }) => {
 /* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat. */
 const radio = (() => {
   const a = new Audio(), dengar = new Set();
-  const ep = /podcast/.test(location.pathname) ? NO : ambil('episod', 5), EP = `media/podcast-bab-${ep}`, KUNCI = ep === 5 ? 'radio' : 'radio-' + ep;
+  const ep = /podcast/.test(location.pathname) ? KOD : BAB[ambil('episod')] ? ambil('episod') : BAB_ASAL, EP = BAB[ep].media + 'radio', KUNCI = 'radio-' + ep;
   let muzik = ambil('muzik', true), mula = false, simpanan = 0;
   a.preload = 'none';
   const maklum = () => dengar.forEach(f => f());
@@ -219,7 +251,7 @@ const radio = (() => {
   a.ontimeupdate = () => { if (a.currentTime) { simpanan = a.currentTime; simpan(KUNCI, Math.floor(a.currentTime)); } maklum(); };
   a.onplay = a.onpause = maklum; a.onended = () => { simpan(KUNCI, 0); maklum(); };
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio Jendela', album: `Tingkatan 2, Bab ${ep}`, artwork: [{ src: `media/bab-${ep}/${BAB[ep].kulit}-kecil.webp`, sizes: '800x450', type: 'image/webp' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio Jendela', album: `Tingkatan ${BAB[ep].t}, Bab ${BAB[ep].no}`, artwork: [{ src: `${BAB[ep].media}${BAB[ep].kulit}-kecil.webp`, sizes: '800x450', type: 'image/webp' }] });
     [['play', () => r.main()], ['pause', () => a.pause()], ['seekbackward', () => r.ke(r.masa - 15)], ['seekforward', () => r.ke(r.masa + 15)]].forEach(([n, f]) => navigator.mediaSession.setActionHandler(n, f));
   }
   return r;
@@ -238,10 +270,11 @@ const radioMini = () => {
 
 /* Bar kemajuan membaca dan bahagian semasa pada halaman bab */
 const subLaman = () => {
-  const pautan = [...document.querySelectorAll('.sub a')], bhg = pautan.map(a => document.querySelector(a.hash));
+  const pautan = [...document.querySelectorAll('.sub a')], bhg = pautan.map(a => document.querySelector(a.hash)); let akhir = -1;
   const tatal = () => {
     $('kemajuan').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
     let kini = -1; bhg.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * .45) kini = i; });
+    if (kini >= 0 && kini !== akhir) { akhir = kini; simpan('tempat', { ...ambil('tempat', {}), [KOD]: [pautan[kini].hash, pautan[kini].textContent] }); }
     pautan.forEach((a, i) => { if (a.classList.toggle('aktif', i === kini) && a.offsetLeft) a.parentNode.scrollLeft = a.offsetLeft - 60; });
   };
   addEventListener('scroll', tatal, { passive: true }); tatal();
@@ -260,6 +293,17 @@ const klipHidup = async (akar = document) => {
 
 /* Aplikasi: pemasangan, luar talian dan simpanan podcast */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+/* Gambar bab yang dibuka dimuatkan di belakang tabir supaya pelajaran itu lengkap tanpa internet.
+   Bab lain tidak disimpan, supaya telefon tidak penuh. */
+if (!UMUM && 'serviceWorker' in navigator && !navigator.connection?.saveData) navigator.serviceWorker.ready.then(async () => {
+  if (!navigator.serviceWorker.controller) await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+  const { v, gambar } = await (await fetch(M + 'senarai.json')).json(), simpanan = await caches.open('js-bab'), baharu = ambil('gambar', {})[KOD] !== v;
+  let cukup = true;
+  for (const u of [`${KOD}.html`, `data/${KOD}.js`, M + 'hidup.json', M + 'radio.json', ...gambar.map(x => M + x)]) {
+    try { if (baharu || !await simpanan.match(new URL(u, location.href).pathname)) { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await simpanan.put(new URL(u, location.href).pathname, r); else cukup = false; } } catch { cukup = false; }
+  }
+  if (cukup) simpan('gambar', { ...ambil('gambar', {}), [KOD]: v });
+}).catch(() => {});
 {
   const papar = () => {
     let d = document.querySelector('.luar');

@@ -1,5 +1,5 @@
-/* Enjin soalan yang dikongsi oleh semua bab. Soalan disimpan dalam bank-<bab>.js. */
-const { bank: BANK, esei: ESEI, topik: NAMA_TOPIK, menu: MENU, ujian: GAMBAR_UJIAN } = window.SOALAN[NO];
+/* Enjin soalan yang dikongsi oleh semua bab. Soalan disimpan dalam data/<kod bab>.js. */
+const { bank: BANK, esei: ESEI, topik: NAMA_TOPIK, menu: MENU, ujian: GAMBAR_UJIAN } = window.SOALAN[KOD];
 const kocok = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* Empat soalan bagi setiap topik, supaya setiap kertas seimbang */
 const kertasUjian = () => kocok(Object.keys(NAMA_TOPIK).flatMap(t => kocok(BANK.filter(s => s.topik === t)).slice(0, 4)));

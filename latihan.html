@@ -31,33 +31,30 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="kandungan.js"></script>
 <script src="laman.js"></script>
-<script src="bank-5.js"></script>
-<script src="bank-6.js"></script>
-<script src="bank-7.js"></script>
-<script src="bank-8.js"></script>
-<script src="soalan.js"></script>
 <script>
-{
+muatData(KOD).then(() => skrip('soalan.js')).then(() => {
   kepalaLaman('latihan.html');
-  pilihBab($('tukar')); $('nama-bab').textContent = `Tingkatan 2, Bab ${NO}: ${BAB[NO].nama}.`;
-  const TP = MENU, UJI = NO === 5 ? 'uji' : 'uji-' + NO, silap = () => { const s = ambil('salah', []); return BANK.filter(x => s.includes(x.id)); };
+  pilihBab($('tukar')); $('nama-bab').textContent = `Tingkatan ${BAB[KOD].t}, Bab ${BAB[KOD].no}: ${BAB[KOD].nama}.`;
+  const TP = MENU, UJI = KOD + ':uji', silap = () => { const s = ambil('salah', []); return BANK.filter(x => s.includes(x.id)); };
   const menu = () => {
     $('lembar').hidden = true; $('pilih').hidden = false;
     const rekod = ambil('latihan', {}), salah = silap();
-    $('pilih').innerHTML = `<div class="topik"><button data-m="uji"><img src="${M}${GAMBAR_UJIAN}-kecil.webp" alt=""><span><b>Peperiksaan</b>20 soalan, 20 minit. Jawapan ditunjukkan selepas dihantar.${rekod[UJI] !== undefined ? ` Markah terbaik: ${rekod[UJI]}%` : ''}</span></button>${TP.map(t => { const n = BANK.filter(s => s.topik === t[1]).length; return `<button data-t="${t[1]}"><img src="${M}${t[0]}-kecil.webp" alt=""><span><b>${t[2]}</b>${n} soalan.${rekod[t[1]] !== undefined ? ` Terbaik: ${rekod[t[1]]}%` : ' Belum dicuba'}</span></button>`; }).join('')}</div>${salah.length ? `<div class="baris" style="margin-top:20px"><button class="butang" data-m="salah">Ulang ${salah.length} soalan yang pernah salah</button></div>` : ''}`;
+    $('pilih').innerHTML = `<div class="topik"><button data-m="uji"><img src="${M}${GAMBAR_UJIAN}-kecil.webp" alt=""><span><b>Peperiksaan</b>20 soalan, 20 minit. Jawapan ditunjukkan selepas dihantar.${rekod[UJI] !== undefined ? ` Markah terbaik: ${rekod[UJI]}%` : ''}</span></button>${TP.map(t => { const n = BANK.filter(s => s.topik === t[1]).length; return `<button data-t="${t[1]}"><img src="${M}${t[0]}-kecil.webp" alt=""><span><b>${t[2]}</b>${n} soalan.${rekod[KOD + ':' + t[1]] !== undefined ? ` Terbaik: ${rekod[KOD + ':' + t[1]]}%` : ' Belum dicuba'}</span></button>`; }).join('')}</div>${salah.length ? `<div class="baris" style="margin-top:20px"><button class="butang" data-m="salah">Ulang ${salah.length} soalan yang pernah salah</button></div>` : ''}`;
   };
   const buka = (soalan, pilihan) => { $('pilih').hidden = true; $('lembar').hidden = false; main($('kad'), soalan, { ...pilihan, keluar: menu }); scrollTo({ top: $('lembar').offsetTop - 90, behavior: 'smooth' }); };
   $('pilih').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.t) buka(kocok(BANK.filter(s => s.topik === b.dataset.t)), { rekod: b.dataset.t });
+    if (b.dataset.t) buka(kocok(BANK.filter(s => s.topik === b.dataset.t)), { rekod: KOD + ':' + b.dataset.t });
     else if (b.dataset.m === 'salah') buka(kocok(silap()), {});
     else buka(kertasUjian(), { ujian: 20, rekod: UJI });
   };
   menu();
+  if (location.hash === '#salah' && silap().length) buka(kocok(silap()), {});
   $('esei').innerHTML = ESEI.map(([s, m, j]) => `<li style="list-style:none"><h3>${s}</h3><p class="nota">${m} markah</p><details><summary>Lihat cadangan jawapan</summary><ul>${j.map(x => `<li style="display:list-item;border:0;padding:2px 0">${x}</li>`).join('')}</ul></details></li>`).join('');
   radioMini();
-}
+});
 </script>
 </body>
 </html>

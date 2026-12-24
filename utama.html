@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ms" data-utama>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utama | Jendela Sejarah</title>
+<meta name="description" content="Sambung belajar, soalan hari ini dan semua bab.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="jalur kain" id="sambung"><div class="isi">
+  <h1 class="salam" id="salam"></h1>
+  <div class="meja-utama"><div class="kiri-utama"><a class="sambung" id="kad-sambung"></a><div class="cepat" id="cepat"></div></div>
+    <div class="lembar harian"><h2>Soalan hari ini</h2><div id="harian"></div></div></div>
+</div></section>
+<div class="ukir"></div>
+<section class="jalur kertas" id="bab-siap"><div class="isi">
+  <div class="kepala"><h2>Pilih bab</h2><div id="tingkat"></div><p id="rumusan"></p></div>
+  <ul id="rak"></ul><div class="nanti" id="nanti"></div>
+</div></section>
+<div class="ukir"></div>
+<section class="jalur kain" id="masa"><div class="isi">
+  <div class="kepala"><h2>Kembara masa</h2><p>Sembilan detik daripada empat bab. Lihat bagaimana kisahnya bersambung.</p></div>
+  <div id="mesin"></div>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="kandungan.js"></script>
+<script src="laman.js"></script>
+<script>
+{
+  kepalaLaman('utama.html');
+  const rekod = ambil('latihan', {});
+
+  /* Sambung di tempat terakhir */
+  const k = TERAKHIR || BAB_ASAL, b = BAB[k], tempat = ambil('tempat', {})[k], uji = rekod[k + ':uji'];
+  $('salam').textContent = TERAKHIR ? 'Sambung kisah kamu' : 'Mulakan kisah pertama kamu';
+  $('kad-sambung').href = `${k}.html${tempat ? tempat[0] : ''}`;
+  $('kad-sambung').innerHTML = `<img src="${b.media}${b.luas}.webp" alt=""><div><p>Tingkatan ${b.t}, Bab ${b.no}${tempat ? `. Berhenti di: ${tempat[1]}` : ''}</p><h2>${b.nama}</h2><p>${b.tanya}</p><span class="butang">${TERAKHIR ? 'Sambung' : 'Mula'} Bab ${b.no}</span></div>`;
+  $('cepat').innerHTML = [['podcast', b.kulit, 'Radio', b.radio], ['latihan', b.latih, 'Latihan', uji !== undefined ? `Markah terbaik: ${uji}%` : 'Cuba 20 soalan dalam 20 minit']].map(([u, g, t, n]) => `<a href="${u}.html?bab=${k}"><img src="${b.media}${g}-kecil.webp" alt=""><span><b>${t} Bab ${b.no}</b>${n}</span></a>`).join('');
+
+  /* Bab bagi tingkatan yang dipilih */
+  const lukis = t => {
+    const n = siapDalam(t).length;
+    $('rumusan').textContent = `${TINGKATAN[t].tema}. ${n ? `${n} daripada ${TINGKATAN[t].bab.length} bab sudah siap.` : 'Kandungannya sedang disediakan.'}`;
+    rakBab($('rak'), t); babNanti($('nanti'), t);
+  };
+  barisTingkatan($('tingkat'), TK(), t => { simpan('tingkatan', t); lukis(t); }); lukis(TK());
+
+  /* Satu soalan setiap hari, sama untuk semua pelajar pada hari itu. Hanya data satu bab dimuatkan. */
+  {
+    const h = new Date(), hari = Math.floor(Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) / 864e5), semua = Object.keys(BAB), kb = semua[hari % semua.length];
+    muatData(kb).then(() => {
+      const S = window.SOALAN[kb].bank.filter(s => s.p), s = S[hari * 7 % S.length], g = hari % 4, p = [...s.p.slice(4 - g), ...s.p.slice(0, 4 - g)], betul = p.indexOf(s.p[0]);
+      $('harian').innerHTML = `<img src="${BAB[kb].media}${s.g}-kecil.webp" alt=""><h3>${s.s}</h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p>`;
+      const bk = $('harian').querySelector('.pilihan'), m = $('harian').querySelector('.maklum');
+      const papar = ok => { m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${ok ? 'Betul!' : 'Belum tepat'}</b>${s.x} Soalan baharu menunggu esok.`; };
+      soalan(bk, p, betul, (ok, i) => { papar(ok); simpan('harian', [hari, s.id, i]); if (!ok) simpan('salah', [...new Set([...ambil('salah', []), s.id])]); lukis(TK()); });
+      const lama = ambil('harian', []);
+      if (lama[0] === hari && lama[1] === s.id) { [...bk.children].forEach(x => { x.disabled = true; }); bk.children[betul].classList.add('betul'); if (lama[2] !== betul) bk.children[lama[2]].classList.add('salah'); papar(lama[2] === betul); }
+    }).catch(() => { $('harian').innerHTML = '<p>Soalan hari ini memerlukan internet. Cuba lagi kemudian.</p>'; });
+  }
+
+  mesinMasa($('mesin'), [
+    ['630', 'Kedah diasaskan', 'Pada sekitar tahun ini, Maharaja Derbar Raja tiba dari Parsi dan dilantik menjadi Raja Kedah.', 't2/bab-8/02-maharaja-derbar-raja', '50% 20%'],
+    ['1400', 'Melaka diasaskan', 'Sekitar tahun ini, Parameswara mengasaskan Melaka di muara Sungai Bertam.', 't2/bab-5/02-parameswara'],
+    ['1470', 'Pahang diasaskan', 'Raja Muhammad dari Melaka menjadi Sultan Muhammad Shah dan memerintah dari Pekan.', 't2/bab-7/04-pekan'],
+    ['1511', 'Melaka jatuh', 'Portugis menyerang pada 25 Julai, 10 Ogos dan 24 Ogos.', 't2/bab-5/39-jambatan-melaka'],
+    ['1528', 'Johor Riau dan Perak bermula', 'Dua putera Sultan Mahmud Shah mengasaskan kerajaan baharu di Johor dan Perak.', 't2/bab-6/04-perahu-ke-johor'],
+    ['1708', 'Terengganu diasaskan', 'Tun Zainal Abidin tiba bersama 80 orang pengiring dari Patani.', 't2/bab-7/14-lapan-puluh-pengiring'],
+    ['1766', 'Selangor diasaskan', 'Raja Lumu ditabalkan oleh Sultan Perak sebagai Sultan Salehuddin Shah.', 't2/bab-7/20-raja-lumu'],
+    ['1773', 'Negeri Sembilan diasaskan', 'Raja Melewar memerintah dari Seri Menanti.', 't2/bab-8/17-seri-menanti'],
+    ['1843', 'Perlis diiktiraf', 'Syed Hussin Jamalullail menjadi pemerintah dengan pusat di Arau.', 't2/bab-8/24-arau']
+  ].map(d => { d[3] = '../../' + d[3]; return d; }), 1);
+  radioMini();
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
  "short_name": "Sejarah",
  "description": "Tonton, dengar, teroka dan uji Sejarah KSSM.",
  "lang": "ms",
- "start_url": "index.html",
+ "start_url": "utama.html",
  "scope": "./",
  "id": "jendela-sejarah",
  "display": "standalone",

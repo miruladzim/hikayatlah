@@ -2,7 +2,7 @@
    s: soalan, p: pilihan (jawapan betul sentiasa yang pertama, susunan dikocok), x: penjelasan, g: gambar.
    susun: peristiwa atau langkah dalam turutan yang betul. kuiz: digunakan dalam kuiz di hujung pelajaran. */
 window.SOALAN = window.SOALAN || {};
-window.SOALAN[7] = {
+window.SOALAN['t2-bab-7'] = {
   topik: { 'e-asas': 'Pahang dan Perak', 'e-timur': 'Terengganu dan Selangor', 'e-perintah': 'Pemerintahan', 'e-adat': 'Undang-undang dan adat', 'e-surat': 'Persuratan dan ekonomi' },
   menu: [['04-pekan', 'e-asas', 'Pahang dan Perak'], ['15-tanjung-baru', 'e-timur', 'Terengganu dan Selangor'], ['24-pembesar-empat', 'e-perintah', 'Sistem pemerintahan'], ['28-berendoi', 'e-adat', 'Undang-undang dan adat'], ['33-bidor-kupang', 'e-surat', 'Persuratan dan ekonomi']],
   ujian: '10-alat-kebesaran',
@@ -59,10 +59,14 @@ window.SOALAN[7] = {
     { topik: 'e-surat', g: '34-lombong-timah', s: 'Apakah kegiatan ekonomi utama di Selangor dan Perak?', p: ['Perlombongan bijih timah', 'Penanaman teh', 'Pembuatan sutera', 'Perlombongan arang batu'], x: 'Bijih timah turut menjadi hasil dagangan utama di pelabuhan.' },
     { topik: 'e-surat', g: '16-kuala-terengganu', s: 'Pada abad ke-18, pelabuhan manakah yang menjadi pelabuhan entrepot?', p: ['Kuala Terengganu', 'Pekan', 'Tanah Abang', 'Jugra'], x: 'Emas, bijih timah, kain sutera, senjata, gula dan hasil hutan didagangkan di sini.' },
     { topik: 'e-surat', g: '18-lada-hitam', s: 'Apakah tanaman yang diusahakan di Terengganu pada abad ke-18?', p: ['Lada hitam', 'Getah', 'Kelapa sawit', 'Kopi'], x: 'Terengganu juga menjalankan perlombongan emas.' }
-  ].map((s, i) => ({ ...s, id: 700 + i })),
+  ].map((s, i) => ({ ...s, id: 't2-bab-7:' + i })),
   esei: [
     ['Jelaskan bagaimana Kesultanan Perak meneruskan warisan Kesultanan Melayu Melaka.', 6, ['Pengasasnya, Raja Muzaffar, ialah putera Sultan Mahmud Shah dari Melaka.', 'Baginda membawa alat kebesaran seperti Pedang Cura Si Manja Kini, cap mohor, nobat dan Surat Ciri.', 'Perak mengekalkan Sistem Pembesar Empat Lipatan dan undang-undang bertulis yang berasaskan Hukum Kanun Melaka.']],
     ['Huraikan bukti bahawa pelabuhan dan ekonomi penting kepada Perak, Terengganu dan Selangor.', 8, ['Perak dan Selangor mempunyai kedudukan yang strategik di Selat Melaka.', 'Kuala Selangor, Pangkalan Batu dan Kuala Sungai Perak menjadi pusat dagang dari abad ke-17 hingga ke-19.', 'Kuala Terengganu menjadi pelabuhan entrepot pada abad ke-18.', 'Syahbandar menguruskan pelabuhan dengan sistem cukai yang cekap.', 'Mata wang seperti bidor, pitis dan kupang emas digunakan untuk berniaga.']],
     ['Pada pendapat kamu, bagaimanakah murid boleh membantu memelihara warisan Kesultanan Melayu?', 6, ['Melawat muzium, istana dan tapak sejarah serta menjaga kebersihannya.', 'Membaca karya seperti Misa Melayu dan cerita Sang Kancil, kemudian berkongsi kisahnya.', 'Mempelajari adat, bahasa Melayu dan tulisan Jawi.', 'Menghasilkan video, poster atau pameran sekolah tentang warisan negeri sendiri.']]
   ]
 };
+Object.assign(window.SOALAN['t2-bab-7'], {
+  radio: { episod: 3, watak: 'Puteh', cerita: 'Dua orang pembesar meredah laut untuk mencari seorang putera raja. Ikut Aina dan Zul ke empat takhta baharu, dan dengar bagaimana pedang, nobat dan sebuah cap menghidupkan semula warisan Melaka.', gambar: ['01-empat-perahu', '03-armada-pahang', '08-merentas-selat', '10-alat-kebesaran', '14-lapan-puluh-pengiring', '21-nobat', '31-misa-melayu', '36-murid-muzium'] },
+  galeri: [['02-perpisahan-melaka', 'Perpisahan di Melaka'], ['03-armada-pahang', 'Belayar ke Pahang'], ['04-pekan', 'Pekan'], ['05-siam-menyerang', 'Siam menyerang'], ['06-pertabalan-1884', 'Pahang, 1884'], ['07-kampar', 'Bersemayam di Kampar'], ['08-merentas-selat', 'Meredah Selat Melaka'], ['09-raja-muzaffar', 'Menjemput Raja Muzaffar'], ['10-alat-kebesaran', 'Alat kebesaran'], ['11-tanah-abang', 'Tanah Abang'], ['12-mestika-embun', 'Mestika Embun'], ['13-raja-kuning', 'Raja Kuning'], ['14-lapan-puluh-pengiring', '80 orang pengiring'], ['15-tanjung-baru', 'Tanjung Baru'], ['16-kuala-terengganu', 'Kuala Terengganu'], ['17-istana-maziah', 'Istana Maziah'], ['18-lada-hitam', 'Lada hitam'], ['19-perantau-bugis', 'Orang Bugis di Selangor'], ['20-raja-lumu', 'Raja Lumu menghadap'], ['21-nobat', 'Nobat'], ['22-kuala-selangor', 'Kuala Selangor'], ['23-kereta-api', 'Landasan kereta api'], ['24-pembesar-empat', 'Pembesar empat'], ['25-tengkolok', 'Empat tengkolok'], ['26-hukum-kanun-pahang', 'Hukum Kanun Pahang'], ['27-soal-jawab', '99 soalan'], ['28-berendoi', 'Berendoi'], ['29-pelamin', 'Di atas pelamin'], ['30-ulama', 'Belajar agama'], ['31-misa-melayu', 'Malam hikayat'], ['32-sang-kancil', 'Sang Kancil'], ['33-bidor-kupang', 'Bidor dan kupang'], ['34-lombong-timah', 'Mendulang timah'], ['35-padi-selangor', 'Sawah di Selangor'], ['01-empat-perahu', 'Empat perahu'], ['36-murid-muzium', 'Kini giliran kamu']]
+});

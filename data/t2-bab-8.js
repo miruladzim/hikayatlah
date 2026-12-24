@@ -2,7 +2,7 @@
    s: soalan, p: pilihan (jawapan betul sentiasa yang pertama, susunan dikocok), x: penjelasan, g: gambar.
    susun: peristiwa atau langkah dalam turutan yang betul. kuiz: digunakan dalam kuiz di hujung pelajaran. */
 window.SOALAN = window.SOALAN || {};
-window.SOALAN[8] = {
+window.SOALAN['t2-bab-8'] = {
   topik: { 'k-kedah': 'Kedah', 'k-kelantan': 'Kelantan', 'k-ns': 'Negeri Sembilan', 'k-perlis': 'Perlis', 'k-hubung': 'Hubungan dan perdagangan' },
   menu: [['02-maharaja-derbar-raja', 'k-kedah', 'Kedah'], ['10-long-yunus', 'k-kelantan', 'Kelantan'], ['14-empat-penghulu', 'k-ns', 'Negeri Sembilan'], ['22-bunga-emas', 'k-perlis', 'Perlis'], ['30-lembah-bujang', 'k-hubung', 'Hubungan dan perdagangan']],
   ujian: '35-empat-negeri',
@@ -57,10 +57,14 @@ window.SOALAN[8] = {
     { topik: 'k-hubung', g: '34-dinar-kijang', s: 'Apakah mata wang yang digunakan dalam perdagangan di Kelantan sejak tahun 1181?', p: ['Dinar', 'Bidor', 'Katun', 'Tampang'], x: 'Pangkalan Galoh, atau Pangkalan Permata, dibina di Sungai Kelantan.' },
     { topik: 'k-hubung', g: '29-sungai-linggi', s: 'Barang apakah yang diperdagangkan oleh Negeri Sembilan dengan Johor dan Melaka?', p: ['Bijih timah, sirih, kayu gaharu dan kapur barus', 'Beras, garam dan gajah', 'Emas dan sutera', 'Ikan kering dan papan'], x: 'Pedagang Rembau menguasai perdagangan dengan pedagang luar.' },
     { topik: 'k-hubung', g: '35-empat-negeri', s: 'Susun pengasasan empat kerajaan ini mengikut turutan masa.', susun: ['Kedah', 'Kelantan', 'Negeri Sembilan', 'Perlis'], x: 'Sekitar 630 M, 1762, 1773 dan 1843.' }
-  ].map((s, i) => ({ ...s, id: 800 + i })),
+  ].map((s, i) => ({ ...s, id: 't2-bab-8:' + i })),
   esei: [
     ['Terangkan cara Negeri Sembilan memperoleh pemerintahnya yang pertama.', 6, ['Pada tahun 1770, Penghulu Luak Sungai Ujong, Jelebu, Johol dan Rembau bermuafakat.', 'Mereka menghantar utusan ke Minangkabau di Sumatera untuk menjemput seorang anak raja.', 'Raja Minangkabau mengutuskan Raja Melewar, yang mengasaskan kerajaan berpusat di Seri Menanti pada tahun 1773.']],
     ['Huraikan cara kerajaan-kerajaan ini menjalinkan hubungan diplomatik.', 8, ['Melalui pengiktirafan. Contohnya, Sultan Terengganu mengiktiraf Kelantan pada tahun 1775.', 'Melalui bantuan pertahanan. Terengganu dan Reman membantu Long Yunus.', 'Melalui perkahwinan diraja. Onang Kening dari Kelantan dikahwinkan dengan Sultan Mahmud Shah dari Melaka.', 'Melalui penghantaran bunga emas kepada Siam sebagai tanda persahabatan.']],
     ['Pada pendapat kamu, mengapakah hubungan baik dengan jiran penting kepada negara kita hari ini?', 6, ['Menjamin keselamatan dan keamanan sempadan.', 'Menggalakkan perdagangan dan pelancongan.', 'Memudahkan kerjasama ketika berlaku bencana.', 'Mengukuhkan kedudukan negara, misalnya melalui ASEAN.']]
   ]
 };
+Object.assign(window.SOALAN['t2-bab-8'], {
+  radio: { episod: 4, watak: 'Buyung', cerita: 'Di laut? Di antara dua kota yang bermusuhan? Atau di tanah nenek moyang? Aina dan Zul membongkar empat cara negeri-negeri ini menemui rajanya, dan sepohon bunga emas yang menjaga keselamatan.', gambar: ['01-gunung-jerai', '02-maharaja-derbar-raja', '07-che-siti-wan-kembang', '10-long-yunus', '15-utusan-minangkabau', '16-raja-melewar', '22-bunga-emas', '36-murid-gunung-jerai'] },
+  galeri: [['01-gunung-jerai', 'Kapal dari Parsi'], ['02-maharaja-derbar-raja', 'Maharaja Derbar Raja'], ['03-nobat-parsi', 'Nobat dari Parsi'], ['04-sungai-mas', 'Sungai Mas'], ['05-kota-siputih', 'Kota Siputih'], ['06-alor-setar', 'Balai Besar'], ['07-che-siti-wan-kembang', 'Che Siti Wan Kembang'], ['08-puteri-saadong', 'Puteri Saadong'], ['09-dua-kota', 'Kelantan terbelah dua'], ['26-bantuan-tentera', 'Bantuan sahabat'], ['10-long-yunus', 'Long Yunus'], ['11-masjid-kampung-laut', 'Masjid Kampung Laut'], ['12-kota-bharu', 'Kota Bharu'], ['13-minangkabau-merantau', 'Merantau'], ['14-empat-penghulu', 'Empat Penghulu Luak'], ['15-utusan-minangkabau', 'Utusan ke Minangkabau'], ['16-raja-melewar', 'Raja Melewar'], ['17-seri-menanti', 'Seri Menanti'], ['18-undang-memilih', 'Undang Yang Empat'], ['19-kota-kayang', 'Kota Kayang'], ['20-empat-bahagian', 'Dipecahkan kepada empat'], ['21-syed-hussin', 'Syed Hussin Jamalullail'], ['24-arau', 'Arau'], ['22-bunga-emas', 'Bunga emas'], ['23-perarakan-bunga-emas', 'Perjalanan ke Siam'], ['25-utusan-diraja', 'Utusan diraja'], ['27-perkahwinan-diraja', 'Perkahwinan diraja'], ['28-penuntut-agama', 'Penuntut agama'], ['29-sungai-linggi', 'Sungai Linggi'], ['30-lembah-bujang', 'Lembah Bujang'], ['31-gajah-gading', 'Gajah dan gading'], ['32-pangkalan-galoh', 'Pangkalan Galoh'], ['33-perahu-sagor', 'Perahu Sagor'], ['34-dinar-kijang', 'Dinar dan kijang'], ['35-empat-negeri', 'Empat negeri'], ['36-murid-gunung-jerai', 'Kini giliran kamu']]
+});

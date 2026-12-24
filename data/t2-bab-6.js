@@ -2,7 +2,7 @@
    s: soalan, p: pilihan (jawapan betul sentiasa yang pertama, susunan dikocok), x: penjelasan, g: gambar.
    susun: peristiwa atau langkah dalam turutan yang betul. kuiz: digunakan dalam kuiz di hujung pelajaran. */
 window.SOALAN = window.SOALAN || {};
-window.SOALAN[6] = {
+window.SOALAN['t2-bab-6'] = {
   topik: { 'j-asas': 'Pengasasan', 'j-cabaran': 'Cabaran', 'j-strategi': 'Strategi', 'j-dagang': 'Perdagangan', 'j-surat': 'Persuratan' },
   menu: [['06-pancang-kayu', 'j-asas', 'Pengasasan'], ['13-tiga-segi', 'j-cabaran', 'Cabaran'], ['09-sungai-sempit', 'j-strategi', 'Strategi dan persahabatan'], ['22-lada-gaharu', 'j-dagang', 'Pelabuhan dan perdagangan'], ['26-tun-seri-lanang', 'j-surat', 'Persuratan Melayu']],
   ujian: '27-sulalatus-salatin',
@@ -57,10 +57,14 @@ window.SOALAN[6] = {
     { topik: 'j-surat', g: '29-pulau-penyengat', s: 'Siapakah pengarang Tuhfat al-Nafis dan Gurindam Dua Belas?', p: ['Raja Ali Haji', 'Tun Seri Lanang', 'Tun Hisap Misai', 'Bukhari al-Jauhari'], x: 'Raja Ali Haji juga mengarang Salasilah Melayu dan Bugis.' },
     { topik: 'j-surat', g: '27-sulalatus-salatin', s: 'Siapakah penulis Tajul Salatin atau Mahkota Raja-Raja?', p: ['Bukhari al-Jauhari', 'Raja Ahmad', 'Raja Ali Haji', 'Tun Seri Lanang'], x: 'Tajul Salatin antara karya yang tersohor pada zaman Kesultanan Johor Riau.' },
     { topik: 'j-surat', g: '29-pulau-penyengat', s: 'Dua tempat manakah yang penting dalam perkembangan persuratan Johor Riau?', p: ['Batu Sawar dan Pulau Penyengat', 'Pekan Tua dan Tungkal', 'Klang dan Naning', 'Jambi dan Inderagiri'], x: 'Kedua-dua tempat ini melahirkan karya persuratan berkaitan kerajaan Melayu.' }
-  ].map((s, i) => ({ ...s, id: 600 + i })),
+  ].map((s, i) => ({ ...s, id: 't2-bab-6:' + i })),
   esei: [
     ['Terangkan tiga strategi Kesultanan Johor Riau untuk mengekalkan kedaulatannya.', 6, ['Memindahkan pusat pemerintahan, misalnya ke Sayong Pinang yang sungainya sempit.', 'Membina kota pertahanan seperti Kota Kara yang dipagari pancang kayu setinggi 12 meter.', 'Menjalinkan persahabatan dengan Belanda melalui perjanjian pada tahun 1606 untuk menghadapi Portugis dan Acheh.']],
     ['Mengapakah pelabuhan Johor Riau menjadi tumpuan pedagang?', 8, ['Kedudukannya strategik, dengan Sungai Johor yang lebar dan dalam.', 'Pelabuhan menyediakan gudang bawah tanah dan pegawai terlatih.', 'Orang Laut mengawal keselamatan dan menunjukkan arah kepada kapal.', 'Cukai pelabuhan berpatutan, dan pedagang dilindungi melalui Sistem Naungan.', 'Terdapat kemudahan membaiki dan membina kapal bersaiz kecil.']],
     ['Pada pendapat kamu, bagaimanakah kita dapat memartabatkan karya persuratan Melayu hari ini?', 6, ['Membaca dan berkongsi karya agung dengan rakan.', 'Menghasilkan karya itu semula dalam bentuk filem, komik, lagu atau animasi.', 'Mendigitalkan dan menterjemahkan naskhah supaya dapat dibaca di seluruh dunia.', 'Melawat dan menyokong perpustakaan serta muzium.']]
   ]
 };
+Object.assign(window.SOALAN['t2-bab-6'], {
+  radio: { episod: 2, watak: 'Melur', cerita: 'Kotanya dibakar dan rajanya diburu. Tetapi kerajaan ini asyik bangun semula. Ikut Aina dan Zul mudik ke sungai yang sempit, naik kapal Belanda, dan masuk ke pelabuhan dengan ratusan kapal.', gambar: ['19-pelabuhan-riau', '03-raja-ali', '09-sungai-sempit', '13-tiga-segi', '24-orang-laut', '26-tun-seri-lanang', '30-raja-kechil', '34-murid-sungai'] },
+  galeri: [['03-raja-ali', 'Raja Ali'], ['04-perahu-ke-johor', 'Perahu ke Johor'], ['05-himpun-rakyat', 'Menghimpun rakyat'], ['06-pancang-kayu', 'Pancang 12 meter'], ['01-kota-kara', 'Kota Kara'], ['07-meriam-kota', 'Mengawal sungai'], ['08-armada-portugis', 'Layar Portugis'], ['02-kota-terbakar', 'Kota Kara musnah'], ['09-sungai-sempit', 'Sungai yang sempit'], ['10-kapal-tersangkut', 'Kapal yang terlalu besar'], ['11-kota-sayong', 'Kota Sayong'], ['12-johor-lama', 'Johor Lama'], ['13-tiga-segi', 'Perang Tiga Segi'], ['14-armada-acheh', 'Armada Acheh'], ['15-kapal-oranje', 'Di atas kapal Oranje'], ['16-meterai', 'Meterai perjanjian'], ['17-gali-parit', 'Menggali parit'], ['18-melaka-1641', 'Melaka, 1641'], ['19-pelabuhan-riau', 'Pelabuhan Riau'], ['20-gudang-bawah-tanah', 'Gudang bawah tanah'], ['21-mas-kupang-katun', 'Mas, kupang dan katun'], ['22-lada-gaharu', 'Lada dan gaharu'], ['23-pedagang-beras', 'Pedagang beras'], ['24-orang-laut', 'Orang Laut'], ['25-bina-kapal', 'Membina kapal'], ['26-tun-seri-lanang', 'Tun Seri Lanang'], ['27-sulalatus-salatin', 'Sulalatus Salatin'], ['28-hikayat-hang-tuah', 'Hikayat Hang Tuah'], ['29-pulau-penyengat', 'Pulau Penyengat'], ['30-raja-kechil', 'Raja Kechil'], ['31-opu-bugis', 'Lima bersaudara Bugis'], ['32-sultan-sulaiman', 'Sultan Sulaiman'], ['33-perjanjian-1824', 'Garisan tahun 1824'], ['34-murid-sungai', 'Sungai Johor hari ini']]
+});

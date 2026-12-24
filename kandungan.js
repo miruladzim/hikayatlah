@@ -1,0 +1,26 @@
+/* Kandungan laman, disusun ikut tingkatan dan bab.
+   Bab yang belum siap ialah teks biasa. Bab yang siap ialah objek, dengan halaman t<T>-bab-<N>.html,
+   data data/t<T>-bab-<N>.js dan media media/t<T>/bab-<N>/. sementara: senarai bab belum disahkan dengan buku teks. */
+const TINGKATAN = {
+  1: { tema: 'Dari gua prasejarah ke tamadun dunia', sementara: true, bab: [
+    'Mengenali Sejarah', 'Zaman Air Batu', 'Zaman Prasejarah', 'Mengenali Tamadun', 'Tamadun Awal Dunia', 'Peningkatan Tamadun Yunani dan Rom', 'Peningkatan Tamadun India dan China', 'Tamadun Islam dan Sumbangannya'] },
+  2: { tema: 'Kerajaan Alam Melayu dan kesultanannya', bab: [
+    'Kerajaan Alam Melayu', 'Sistem Pemerintahan dan Kegiatan Ekonomi Masyarakat Kerajaan Alam Melayu', 'Sosiobudaya Masyarakat Kerajaan Alam Melayu', 'Agama, Kepercayaan dan Keunikan Warisan Masyarakat Kerajaan Alam Melayu',
+    { nama: 'Kesultanan Melayu Melaka', pendek: 'Melaka', tanya: 'Mengapakah kota sehebat ini jatuh?', radio: 'Kota yang Tidak Pernah Tidur', tempoh: 394, kulit: '33-empayar-melaka', muka: '38-tentera-bergajah', luas: '01-pelabuhan', latih: '20-alat-timbang', topik: 5 },
+    { nama: 'Kesultanan Johor Riau', pendek: 'Johor Riau', tanya: 'Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat?', radio: 'Kerajaan yang Enggan Mati', tempoh: 392, kulit: '19-pelabuhan-riau', muka: '30-raja-kechil', luas: '12-johor-lama', latih: '16-meterai', topik: 5 },
+    { nama: 'Kesultanan Melayu Pahang, Perak, Terengganu dan Selangor', pendek: 'Empat Takhta', tanya: 'Apabila sebuah kota jatuh, ke manakah warisannya pergi?', radio: 'Empat Takhta, Satu Warisan', tempoh: 390, kulit: '01-empat-perahu', muka: '08-merentas-selat', luas: '16-kuala-terengganu', latih: '26-hukum-kanun-pahang', topik: 5 },
+    { nama: 'Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', pendek: 'Empat Jalan', tanya: 'Di manakah sebuah negeri mencari rajanya?', radio: 'Empat Jalan ke Takhta', tempoh: 342, kulit: '01-gunung-jerai', muka: '16-raja-melewar', luas: '30-lembah-bujang', latih: '28-penuntut-agama', topik: 5 },
+    'Warisan Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', 'Sarawak dan Sabah'] },
+  3: { tema: 'Kedatangan kuasa Barat dan penentangan masyarakat tempatan', bab: [
+    'Kedatangan Kuasa Barat', 'Pentadbiran Negeri-negeri Selat', 'Pentadbiran Negeri-negeri Melayu Bersekutu', 'Pentadbiran Negeri-negeri Melayu Tidak Bersekutu', 'Pentadbiran Barat di Sarawak dan Sabah', 'Kesan Pentadbiran Barat Terhadap Ekonomi dan Sosial', 'Penentangan Masyarakat Tempatan', 'Kebijaksanaan Raja dan Pembesar Melayu Menangani Cabaran Barat'] },
+  4: { tema: 'Perjuangan menuju kemerdekaan', bab: [
+    'Warisan Negara Bangsa', 'Kebangkitan Nasionalisme', 'Konflik Dunia dan Pendudukan Jepun di Negara Kita', 'Era Peralihan Kuasa British di Negara Kita', 'Persekutuan Tanah Melayu 1948', 'Ancaman Komunis dan Perisytiharan Darurat', 'Usaha ke Arah Kemerdekaan', 'Pilihan Raya', 'Perlembagaan Persekutuan Tanah Melayu 1957', 'Pemasyhuran Kemerdekaan'] },
+  5: { tema: 'Membina Malaysia dan masa hadapannya', sementara: true, bab: [
+    'Kedaulatan Negara', 'Perlembagaan Persekutuan', 'Raja Berperlembagaan dan Demokrasi Berparlimen', 'Sistem Persekutuan', 'Pembentukan Malaysia', 'Cabaran Selepas Pembentukan Malaysia', 'Membina Kesejahteraan Negara', 'Membina Kemakmuran Negara', 'Dasar Luar Malaysia', 'Kecemerlangan Malaysia di Persada Dunia'] }
+};
+/* Bab yang siap, dengan kod seperti "t2-bab-5" */
+const BAB = {};
+for (const [t, x] of Object.entries(TINGKATAN)) x.bab.forEach((b, i) => {
+  if (b.nama) BAB[`t${t}-bab-${i + 1}`] = { ...b, t: +t, no: i + 1, media: `media/t${t}/bab-${i + 1}/` };
+});
+const siapDalam = t => Object.keys(BAB).filter(k => BAB[k].t === +t);

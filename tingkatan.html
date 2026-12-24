@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ms" data-utama>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tingkatan | Jendela Sejarah</title>
+<meta name="description" content="Semua bab Sejarah KSSM bagi satu tingkatan.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="muka-tingkatan"><img id="gambar" alt=""><div class="isi"><h1 id="nama"></h1><p id="tema"></p></div></header>
+<section class="jalur kertas"><div class="isi">
+  <div class="kepala"><div id="tingkat"></div><p id="rumusan"></p></div>
+  <ul id="rak"></ul><div class="nanti" id="nanti"></div>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="kandungan.js"></script>
+<script src="laman.js"></script>
+<script>
+{
+  kepalaLaman('tingkatan.html');
+  const minta = new URLSearchParams(location.search).get('t');
+  const lukis = t => {
+    const x = TINGKATAN[t], n = siapDalam(t).length;
+    simpan('tingkatan', t); history.replaceState(null, '', `?t=${t}`);
+    document.title = `Tingkatan ${t} | Jendela Sejarah`; $('nama').textContent = `Tingkatan ${t}`; $('tema').textContent = x.tema + '.'; $('gambar').src = `media/tingkatan/t${t}.webp`;
+    $('rumusan').innerHTML = n ? `${n} daripada ${x.bab.length} bab sudah siap. Setiap bab ada video, radio, pelajaran dan latihan.` : `Video, radio, pelajaran dan latihan untuk ${x.bab.length} bab ini sedang disediakan. Sementara itu, cuba <a href="?t=${BAB[BAB_ASAL].t}">Tingkatan ${BAB[BAB_ASAL].t}</a> yang sudah boleh dibuka.`;
+    rakBab($('rak'), t); babNanti($('nanti'), t);
+  };
+  const mula = TINGKATAN[minta] ? +minta : TK();
+  barisTingkatan($('tingkat'), mula, lukis); lukis(mula); radioMini();
+}
+</script>
+</body>
+</html>
