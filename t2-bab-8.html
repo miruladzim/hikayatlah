@@ -15,9 +15,9 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=bb93c776">
-<script src="kandungan.js?v=bb93c776"></script>
-<script src="laman.js?v=bb93c776"></script>
+<link rel="stylesheet" href="style.css?v=9475591b">
+<script src="kandungan.js?v=9475591b"></script>
+<script src="laman.js?v=9475591b"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
@@ -27,11 +27,17 @@
 </header>
 <script>jendela()</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
-  <a href="#video">Tonton</a><a href="#kedah">Kedah</a><a href="#kelantan">Kelantan</a><a href="#ns">Negeri Sembilan</a><a href="#perlis">Perlis</a><a href="#hubungan">8.2 Hubungan</a><a href="#dagang">Dagang</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
+  <a href="#buku">Buku cerita</a><a href="#video">Tonton</a><a href="#kedah">Kedah</a><a href="#kelantan">Kelantan</a><a href="#ns">Negeri Sembilan</a><a href="#perlis">Perlis</a><a href="#hubungan">8.2 Hubungan</a><a href="#dagang">Dagang</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
 <main>
+<section class="jalur kain" id="buku"><div class="isi">
+  <div class="kepala"><h2>Buku cerita</h2><p>Selak halamannya, atau baca pada skrin penuh.</p></div>
+  <div id="cerita"></div>
+</div></section>
+<div class="ukir"></div>
+
 <section class="jalur kain" id="video"><div class="isi">
-  <div class="kepala"><h2>Empat jalan ke takhta</h2><p>Di manakah sebuah negeri mencari rajanya? Tonton kisahnya dahulu. Video akan berhenti tiga kali untuk kamu menjawab.</p></div>
+  <div class="kepala"><h2>Empat jalan ke takhta</h2><p>Di manakah sebuah negeri mencari rajanya? Sekarang, tonton kisahnya. Video akan berhenti tiga kali untuk kamu menjawab.</p></div>
   <div id="pemain"></div>
 </div></section>
 <div class="ukir"></div>
@@ -148,10 +154,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-8.js?v=bb93c776"></script>
-<script src="soalan.js?v=bb93c776"></script>
+<script src="data/t2-bab-8.js?v=9475591b"></script>
+<script src="soalan.js?v=9475591b"></script>
 <script>
 {
+  bukuCerita($('cerita'));
   pemain($('pemain'), { fail: 'media/t2/bab-8/kisah', label: 'Empat jalan ke takhta, video cerita Bab 8', henti: [
     [51.9, 'Siapakah yang melantik Maharaja Derbar Raja menjadi Raja Kedah?', ['Raja Siam', 'Tan Dermadewa dan Tun Perkasa', 'Undang Yang Empat'], 1, 'Kedua-duanya ketua orang Melayu di Kedah.'],
     [140.2, 'Apakah yang dilakukan oleh empat Penghulu Luak?', ['Berperang sesama sendiri', 'Berpindah ke Kedah', 'Bersepakat menjemput anak raja Minangkabau'], 2, 'Pada tahun 1770, mereka menghantar utusan ke Sumatera.'],

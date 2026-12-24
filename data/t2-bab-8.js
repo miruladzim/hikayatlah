@@ -65,6 +65,23 @@ window.SOALAN['t2-bab-8'] = {
   ]
 };
 Object.assign(window.SOALAN['t2-bab-8'], {
+  /* Buku cerita: diringkaskan daripada skrip video. Bilangan babak mesti ganjil supaya halaman akhir berada di sebelah kanan. */
+  buku: { tajuk: 'Empat Jalan ke Takhta', tamat: 'Suatu hari nanti kamu juga mungkin memimpin. Siapakah yang akan berdiri di sebelah kamu?' },
+  kisah: [
+    ['35-empat-negeri', 'Bayangkan sebuah negeri yang mencari seorang raja. Di manakah hendak mencarinya? Di seberang laut? Atau dalam satu rundingan pada waktu malam?'],
+    ['01-gunung-jerai', 'Sekitar tahun 630 Masihi, sebuah kapal dari Parsi tiba di Kuala Sungai Merbok. Gunung Jerai menjulang di hadapannya.'],
+    ['02-maharaja-derbar-raja', 'Dua orang ketua Melayu, Tan Dermadewa dan Tun Perkasa, melantik tetamu itu menjadi Raja Kedah. Namanya Maharaja Derbar Raja, raja yang datang dari laut.'],
+    ['03-nobat-parsi', 'Baginda membawa nobat dari Parsi, dan pusat kerajaannya di Sungai Mas. Inilah kerajaan yang terawal di negara kita.'],
+    ['07-che-siti-wan-kembang', 'Di Kelantan, legenda menyebut dua orang raja perempuan: Che Siti Wan Kembang dengan kijang kesayangannya, dan Puteri Saadong yang pernah ditawan dan dibawa ke Siam.'],
+    ['09-dua-kota', 'Pada tahun 1670, Raja Bahar mangkat. Kelantan terbelah dua, Barat dan Timur.'],
+    ['10-long-yunus', 'Hampir seratus tahun kemudian, bangkit Long Yunus. Dengan bantuan Terengganu dan Reman, baginda menyatukan kedua-dua wilayah itu. Tahun 1762, Kelantan bersatu!'],
+    ['14-empat-penghulu', 'Di Negeri Sembilan, empat orang Penghulu Luak bersepakat: Sungai Ujong, Jelebu, Johol dan Rembau. Mereka menghantar utusan ke Minangkabau.'],
+    ['16-raja-melewar', 'Utusan itu menjemput seorang anak raja. Pada tahun 1773, Raja Melewar memerintah di Seri Menanti. Inilah raja yang dijemput.'],
+    ['21-syed-hussin', 'Perlis dahulu sebahagian daripada Kedah. Pada tahun 1839, wilayah itu dipecahkan kepada empat. Perlis ditadbir oleh Syed Hussin Jamalullail, yang diiktiraf sebagai pemerintah empat tahun kemudian.'],
+    ['23-perarakan-bunga-emas', 'Sebuah negeri juga perlu pandai bersahabat. Setiap tiga tahun, sepohon bunga emas dihantar ke Bangkok, tanda persahabatan dan jaminan keselamatan.'],
+    ['33-perahu-sagor', 'Sungai menjadi jalan raya mereka. Di Lembah Bujang, Perahu Sagor yang ditebuk daripada batang balak membawa hasil ke pelabuhan.'],
+    ['25-utusan-diraja', 'Empat jalan yang berbeza, tetapi rahsianya sama. Mereka berunding. Mereka bersahabat. Mereka tidak berdiri seorang diri.']
+  ],
   radio: { episod: 4, watak: 'Buyung', cerita: 'Di laut? Di antara dua kota yang bermusuhan? Atau di tanah nenek moyang? Aina dan Zul membongkar empat cara negeri-negeri ini menemui rajanya, dan sepohon bunga emas yang menjaga keselamatan.', gambar: ['01-gunung-jerai', '02-maharaja-derbar-raja', '07-che-siti-wan-kembang', '10-long-yunus', '15-utusan-minangkabau', '16-raja-melewar', '22-bunga-emas', '36-murid-gunung-jerai'] },
   galeri: [['01-gunung-jerai', 'Kapal dari Parsi'], ['02-maharaja-derbar-raja', 'Maharaja Derbar Raja'], ['03-nobat-parsi', 'Nobat dari Parsi'], ['04-sungai-mas', 'Sungai Mas'], ['05-kota-siputih', 'Kota Siputih'], ['06-alor-setar', 'Balai Besar'], ['07-che-siti-wan-kembang', 'Che Siti Wan Kembang'], ['08-puteri-saadong', 'Puteri Saadong'], ['09-dua-kota', 'Kelantan terbelah dua'], ['26-bantuan-tentera', 'Bantuan sahabat'], ['10-long-yunus', 'Long Yunus'], ['11-masjid-kampung-laut', 'Masjid Kampung Laut'], ['12-kota-bharu', 'Kota Bharu'], ['13-minangkabau-merantau', 'Merantau'], ['14-empat-penghulu', 'Empat Penghulu Luak'], ['15-utusan-minangkabau', 'Utusan ke Minangkabau'], ['16-raja-melewar', 'Raja Melewar'], ['17-seri-menanti', 'Seri Menanti'], ['18-undang-memilih', 'Undang Yang Empat'], ['19-kota-kayang', 'Kota Kayang'], ['20-empat-bahagian', 'Dipecahkan kepada empat'], ['21-syed-hussin', 'Syed Hussin Jamalullail'], ['24-arau', 'Arau'], ['22-bunga-emas', 'Bunga emas'], ['23-perarakan-bunga-emas', 'Perjalanan ke Siam'], ['25-utusan-diraja', 'Utusan diraja'], ['27-perkahwinan-diraja', 'Perkahwinan diraja'], ['28-penuntut-agama', 'Penuntut agama'], ['29-sungai-linggi', 'Sungai Linggi'], ['30-lembah-bujang', 'Lembah Bujang'], ['31-gajah-gading', 'Gajah dan gading'], ['32-pangkalan-galoh', 'Pangkalan Galoh'], ['33-perahu-sagor', 'Perahu Sagor'], ['34-dinar-kijang', 'Dinar dan kijang'], ['35-empat-negeri', 'Empat negeri'], ['36-murid-gunung-jerai', 'Kini giliran kamu']]
 });

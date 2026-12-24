@@ -273,24 +273,92 @@ const pemain = (bekas, { fail, label, henti = [] }) => {
   return v;
 };
 
-/* Kisah bergambar: gambar dan ayat yang boleh dileret. babak: [[gambar, teks], ...] */
-const kisahGambar = (bekas, babak) => {
-  bekas.className = 'kisah-gambar';
-  bekas.innerHTML = `<div class="skrin">${babak.map(b => `<img alt="" data-src="${M}${b[0]}.webp">`).join('')}<p aria-live="polite"></p></div><div class="kemudi"><button class="anak" aria-label="Babak sebelumnya">${IKON.kiri}</button><div class="titik" aria-hidden="true">${'<i></i>'.repeat(babak.length)}</div><button class="butang">Seterusnya</button></div>`;
-  const g = [...bekas.querySelectorAll('img')], p = bekas.querySelector('p'), titik = [...bekas.querySelectorAll('.titik i')], [undur, maju] = bekas.querySelectorAll('button'), sk = bekas.querySelector('.skrin');
-  let k = -1;
-  const muat = i => { if (g[i] && !g[i].src) g[i].src = g[i].dataset.src; };
-  const pergi = i => {
-    if (i < 0) return; if (i >= babak.length) i = 0;
-    k = i; muat(k); muat(k + 1); g.forEach((x, j) => x.classList.toggle('ada', j === k)); titik.forEach((x, j) => x.classList.toggle('isi', j <= k));
-    p.textContent = babak[k][1]; p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
-    undur.disabled = !k; maju.textContent = k === babak.length - 1 ? 'Mula semula' : 'Seterusnya'; bekas.setAttribute('aria-label', `Kisah bergambar, babak ${k + 1} daripada ${babak.length}`);
+/* Buku cerita: helaian kertas yang melentur, sebagai buku dua muka, satu muka (telefon) dan skrin penuh.
+   Halaman: kulit, nota, tajuk, babak (bilangan ganjil), tamat. */
+const bukuCerita = (() => {
+  const N = 16, TENANG = matchMedia('(prefers-reduced-motion: reduce)'), licin = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  let ac;
+  const desir = () => { try {   /* bunyi kertas yang perlahan */
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => {});
+    const n = ac.sampleRate * .32 | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n) ** 2;
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = .7; f.frequency.setValueAtTime(1500, ac.currentTime); f.frequency.linearRampToValueAtTime(3800, ac.currentTime + .3); g.gain.value = .06; s.connect(f).connect(g).connect(ac.destination); s.start();
+  } catch { /* tanpa bunyi */ } };
+  const buat = (el, laman, { ukur, kemas }) => {
+    let satu, W, T, kini = 0, helai = null, x0 = null, t0, pid;   /* kini = muka kanan (dua muka) atau muka semasa (satu muka) */
+    const muka = (i, sisi) => laman[i] ? `<div class="bk-isi ${laman[i][0] || sisi}">${laman[i][1]}</div>` : '', langkah = () => satu ? 1 : 2, boleh = a => a > 0 ? kini + langkah() < laman.length : kini > 0;
+    const lukis = (kr, kn) => { el.innerHTML = (satu ? '' : `<div class="bk-muka kiri">${muka(kr, 'genap')}</div>`) + `<div class="bk-muka kanan">${muka(kn, 'ganjil')}</div><div class="bk-bayang kn"></div>${satu ? '' : '<div class="bk-bayang kr"></div>'}`; };
+    const tengah = i => { el.style.translate = !satu && i === 0 ? '-25% 0' : '0 0'; };
+    const diam = () => { helai = null; lukis(kini - 1, kini); tengah(kini); kemas(kini, satu, boleh);
+      for (let i = kini + 1; i < kini + 4; i++) { const m = /src="([^"]+)"/.exec(laman[i]?.[1] || ''); if (m) new Image().src = m[1]; } };
+    const angkat = arah => {
+      const j = arah > 0 ? kini : kini - langkah(), depan = muka(j, 'ganjil'), belakang = satu ? '<div class="bk-isi"></div>' : muka(j + 1, 'genap');
+      if (arah > 0) lukis(kini - 1, kini + langkah()); else lukis(kini - 3, kini);
+      tengah(arah > 0 ? kini + langkah() : j);
+      const h = document.createElement('div'), w = W / N, J = []; h.className = 'bk-helai'; h.setAttribute('aria-hidden', 'true'); el.append(h);
+      for (let i = 0, ibu = h; i < N; i++) {
+        const s = document.createElement('div'); s.className = 'bk-jalur'; s.style.cssText = `width:${w + 1}px;left:${i ? w : 0}px`;
+        s.innerHTML = `<div class="bk-sisi a">${depan}</div><div class="bk-sisi b">${belakang}</div>`;
+        s.querySelector('.a .bk-isi').style.left = -i * w + 'px'; s.querySelector('.b .bk-isi').style.left = -(N - 1 - i) * w + 'px';
+        ibu.append(s); ibu = s; J.push(s);
+      }
+      helai = { arah, J, p: 0, kn: el.querySelector('.bk-bayang.kn'), kr: el.querySelector('.bk-bayang.kr') }; letak(arah > 0 ? 0 : 1);
+    };
+    /* Tepi luar mendahului tulang buku, jadi kertas kelihatan melentur */
+    const letak = p => {
+      helai.p = p; let dulu = 0, gd = 0;
+      helai.J.forEach((s, i) => { const a = -180 * licin(p * 1.45 - .45 * (1 - i / (N - 1))), g = Math.sin(-a * Math.PI / 180) * .3; s.style.transform = `rotateY(${a - dulu}deg)`; s.style.setProperty('--g0', i ? gd : g); s.style.setProperty('--g1', g); dulu = a; gd = g; });
+      const b = Math.sin(p * Math.PI); helai.kn.style.opacity = b * .75; if (helai.kr) helai.kr.style.opacity = p > .5 ? b * .6 : 0;
+    };
+    const habis = ya => {
+      const h = helai, dari = h.p, ke = (h.arah > 0) === ya ? 1 : 0, ms = TENANG.matches ? 1 : 180 + 620 * Math.abs(ke - dari), mula = performance.now(); h.jalan = true; if (ya) desir(); else tengah(kini);
+      const f = t => { if (helai !== h) return; const k = Math.min(1, Math.max(0, (t - mula) / ms)); letak(dari + (ke - dari) * (1 - (1 - k) ** 2.2)); if (k < 1) requestAnimationFrame(f); else { if (ya) kini += h.arah * langkah(); diam(); } }; requestAnimationFrame(f);
+    };
+    const selak = a => { if (!helai && boleh(a)) { angkat(a); habis(true); } };
+    const lepas = e => {
+      if (x0 === null || e.pointerId !== pid) return; const d = e.clientX - x0, siap = e.type === 'pointerup'; x0 = null;
+      if (helai && !helai.jalan) { const r = helai.arah > 0 ? helai.p : 1 - helai.p; habis(siap && (r > .3 || (r > .04 && e.timeStamp - t0 < 280))); }
+      else if (!helai && siap && Math.abs(d) < 8) { const b = el.getBoundingClientRect(); selak(e.clientX < b.left + b.width * (satu ? .3 : .5) ? -1 : 1); }
+    };
+    el.className = 'bk'; el.tabIndex = 0; el.setAttribute('role', 'group');
+    el.onpointerdown = e => { if (helai || e.button || e.target.closest('a')) return; x0 = e.clientX; t0 = e.timeStamp; pid = e.pointerId; };
+    addEventListener('pointermove', e => {
+      if (x0 === null || e.pointerId !== pid) return; const d = e.clientX - x0;
+      if (!helai) { if (Math.abs(d) < 8 || !boleh(d < 0 ? 1 : -1)) return; angkat(d < 0 ? 1 : -1); }
+      if (helai.jalan) return; const r = Math.max(0, Math.min(1, -d * helai.arah / (W * (satu ? .95 : 1.7)))); letak(helai.arah > 0 ? r : 1 - r);
+    });
+    addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas);
+    el.onkeydown = e => { const a = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (a) { e.preventDefault(); selak(a); } };
+    const saiz = () => {
+      const u = ukur(); if (!u.l || (u.l === W && u.t === T && u.satu === satu)) return;
+      ({ satu, l: W, t: T } = u); if (!satu) kini += kini % 2; el.classList.toggle('satu', satu); el.style.setProperty('--l', W + 'px'); el.style.setProperty('--t', T + 'px'); x0 = null; diam();
+    };
+    addEventListener('resize', saiz);
+    return { selak, saiz, get kini() { return kini; }, get satu() { return satu; }, ke(i) { kini = satu ? i : i + i % 2; if (W) diam(); } };
   };
-  bekas.setAttribute('role', 'group'); undur.onclick = () => pergi(k - 1); maju.onclick = () => pergi(k + 1);
-  bekas.onkeydown = e => { if (e.key === 'ArrowRight' && k < babak.length - 1) pergi(k + 1); if (e.key === 'ArrowLeft') pergi(k - 1); };
-  let x0; sk.onpointerdown = e => { x0 = e.clientX; }; sk.onpointerup = e => { const d = e.clientX - x0; if (Math.abs(d) > 45 && (d > 0 || k < babak.length - 1)) pergi(k + (d < 0 ? 1 : -1)); };
-  pergi(0);
-};
+  return bekas => {
+    const { buku: B, kisah: K } = window.SOALAN[KOD], besar = innerWidth * devicePixelRatio > 900, X = BAB[KOD], sambung = bekas.closest('main > section')?.nextElementSibling?.nextElementSibling?.id;
+    const kulit = b => ['kulit', `<img src="${M}${X.kulit}${b ? '' : '-kecil'}.webp" alt=""><div class="bk-kata"><h3>${B.tajuk}</h3><p>${X.tanya}</p></div>`];
+    const babak = b => K.map(([g, t], i) => ['', `<img src="${M}${g}${b ? '' : '-kecil'}.webp" alt=""><div class="bk-kata"><p>${t}</p><small>${i + 1}</small></div>`]);
+    const tamat = ['polos', `<div class="bk-kata"><h3>${B.tamat}</h3><a class="butang" href="latihan.html?bab=${KOD}">Uji diri kamu</a><a class="butang kosong" href="${sambung && /t\d-bab/.test(location.pathname) ? '#' + sambung : KOD + '.html'}">Terus belajar</a></div>`];
+    bekas.className = 'cerita';
+    bekas.innerHTML = `<div class="bk-pentas"><div></div></div><div class="bk-kawal"><button class="anak" aria-label="Halaman sebelumnya">${IKON.kiri}</button><output aria-live="polite"></output><button class="anak" aria-label="Halaman seterusnya">${IKON.kanan}</button></div><button class="butang">Baca skrin penuh</button>
+      <dialog class="bk-penuh" aria-label="${B.tajuk}, skrin penuh"><div class="bk-jalan" aria-hidden="true">${'<i></i>'.repeat(K.length + 2)}</div><button class="bk-tutup" aria-label="Tutup skrin penuh">${IKON.tutup}</button><div></div></dialog>`;
+    const pentas = bekas.firstChild, [undur, maju] = bekas.querySelectorAll('.anak'), no = bekas.querySelector('output'), dlg = bekas.querySelector('dialog'), jalan = [...dlg.firstChild.children];
+    const L1 = [kulit(0), ['polos', `<div class="bk-kata"><p>${B.nota || 'Cerita ini diringkaskan. Suasana ialah gambaran pencerita, dan faktanya dirujuk daripada buku teks.'}</p></div>`], ['polos', `<div class="bk-kata"><h3>${B.tajuk}</h3><p>Tingkatan ${X.t}, Bab ${X.no}</p></div>`], ...babak(0), tamat];
+    const kecil = buat(pentas.firstChild, L1, {
+      ukur: () => { const w = pentas.clientWidth, satu = w < 640, l = Math.floor(satu ? Math.min(w - 8, 400) : Math.min(w / 2, 470, Math.max(300, (innerHeight - 260) / 1.18))); return { satu, l: w ? l : 0, t: Math.round(l * (satu ? 1.36 : 1.18)) }; },
+      kemas: (k, satu, boleh) => { no.textContent = k ? `${Math.min(k + (satu ? 1 : 2), L1.length)} / ${L1.length}` : 'Buka buku'; undur.disabled = !boleh(-1); maju.disabled = !boleh(1); }
+    });
+    const L2 = [kulit(besar), ...babak(besar), tamat], penuh = buat(dlg.lastChild, L2, { ukur: () => ({ satu: true, l: dlg.clientWidth, t: dlg.clientHeight }), kemas: k => jalan.forEach((x, i) => x.classList.toggle('isi-ya', i <= k)) });
+    pentas.firstChild.setAttribute('aria-label', `Buku cerita ${B.tajuk}. Guna anak panah untuk menyelak.`); dlg.lastChild.setAttribute('aria-label', 'Buku cerita. Guna anak panah untuk menyelak.');
+    undur.onclick = () => kecil.selak(-1); maju.onclick = () => kecil.selak(1); kecil.saiz();
+    /* Kedua-dua paparan membuka babak yang sama */
+    bekas.querySelector(':scope > .butang').onclick = () => { dlg.showModal(); document.documentElement.classList.add('kunci'); penuh.saiz(); penuh.ke(Math.max(0, kecil.kini - (kecil.satu ? 2 : 3))); dlg.lastChild.focus({ preventScroll: true }); };
+    bekas.querySelector('.bk-tutup').onclick = () => dlg.close();
+    dlg.onclose = () => { document.documentElement.classList.remove('kunci'); kecil.ke(penuh.kini ? penuh.kini + 2 : 0); };
+    dlg.addEventListener('click', e => { if (e.target.closest('a')) dlg.close(); });
+  };
+})();
 
 /* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat.
    Semasa radio berbunyi, halaman seterusnya dibuka dalam bingkai di atas halaman ini (lihat bukaBingkai), supaya bunyinya tidak terputus.

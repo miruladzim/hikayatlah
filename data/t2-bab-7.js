@@ -67,6 +67,23 @@ window.SOALAN['t2-bab-7'] = {
   ]
 };
 Object.assign(window.SOALAN['t2-bab-7'], {
+  /* Buku cerita: diringkaskan daripada skrip video. Bilangan babak mesti ganjil supaya halaman akhir berada di sebelah kanan. */
+  buku: { tajuk: 'Empat Takhta, Satu Warisan', tamat: 'Warisan itu kini sampai ke tangan kamu. Apakah yang akan kamu jaga?' },
+  kisah: [
+    ['08-merentas-selat', 'Bayangkan sebuah perahu meredah hujan di Selat Melaka. Di dalamnya, dua orang pembesar dari Perak. Mereka mencari seorang putera raja.'],
+    ['02-perpisahan-melaka', 'Kita undur dahulu ke tahun 1470. Melaka sedang gemilang. Sultan Mansur Shah menghantar puteranya, Raja Muhammad, jauh ke timur bersama bangsawan Melaka.'],
+    ['04-pekan', 'Di Pekan, berhampiran Kuala Sungai Pahang, baginda menjadi Sultan Muhammad Shah. Inilah takhta yang pertama.'],
+    ['05-siam-menyerang', 'Pada zaman Sultan Abdul Jamil Shah, Siam datang menyerang. Melaka menghantar bantuan. Mereka berdiri bersama, dan Pahang tidak tumbang.'],
+    ['07-kampar', 'Tetapi Melaka pula yang jatuh. Sultan Mahmud Shah berundur ke Kampar, Sumatera. Dua orang pembesar Perak, Tun Saban dan Nakhoda Kassim, datang menjemput Raja Muzaffar.'],
+    ['10-alat-kebesaran', 'Lihat apa yang baginda bawa: Pedang Cura Si Manja Kini, sebilah keris, cap mohor, nobat dan Surat Ciri. Inilah tanda kebesaran seorang raja.'],
+    ['11-tanah-abang', 'Tahun 1528. Di Tanah Abang, di tepi Sungai Perak, berdirilah takhta yang kedua. Tok Temong menghadiahkan sebutir batu geliga bernama Mestika Embun.'],
+    ['13-raja-kuning', 'Hampir dua ratus tahun berlalu. Di Patani, Raja Kuning menyiapkan kelengkapan untuk putera angkatnya, Tun Zainal Abidin. Seramai 80 orang mengiringi perjalanan itu.'],
+    ['15-tanjung-baru', 'Tahun 1708. Di Tanjung Baru, Kuala Berang, berdirilah takhta yang ketiga. Terengganu!'],
+    ['20-raja-lumu', 'Raja Lumu, putera Daeng Chelak, menghadap Sultan Perak. Baginda datang bukan untuk berperang. Baginda memohon pengiktirafan.'],
+    ['21-nobat', 'Dengar nobat itu. Pada tahun 1766, Raja Lumu ditabalkan sebagai Sultan Salehuddin Shah. Selangor menjadi takhta yang keempat.'],
+    ['27-soal-jawab', 'Tetapi warisan bukan sekadar takhta. Hukum Kanun Pahang ada 92 fasal. Di Perak, undang-undangnya ditulis sebagai 99 soalan dengan 99 jawapan.'],
+    ['06-pertabalan-1884', 'Hari ini, takhta Perak, Terengganu dan Selangor masih diwarisi oleh keturunan pengasasnya. Pahang pula bangkit dengan kesultanan baharu pada tahun 1884.']
+  ],
   radio: { episod: 3, watak: 'Puteh', cerita: 'Dua orang pembesar meredah laut untuk mencari seorang putera raja. Ikut Aina dan Zul ke empat takhta baharu, dan dengar bagaimana pedang, nobat dan sebuah cap menghidupkan semula warisan Melaka.', gambar: ['01-empat-perahu', '03-armada-pahang', '08-merentas-selat', '10-alat-kebesaran', '14-lapan-puluh-pengiring', '21-nobat', '31-misa-melayu', '36-murid-muzium'] },
   galeri: [['02-perpisahan-melaka', 'Perpisahan di Melaka'], ['03-armada-pahang', 'Belayar ke Pahang'], ['04-pekan', 'Pekan'], ['05-siam-menyerang', 'Siam menyerang'], ['06-pertabalan-1884', 'Pahang, 1884'], ['07-kampar', 'Bersemayam di Kampar'], ['08-merentas-selat', 'Meredah Selat Melaka'], ['09-raja-muzaffar', 'Menjemput Raja Muzaffar'], ['10-alat-kebesaran', 'Alat kebesaran'], ['11-tanah-abang', 'Tanah Abang'], ['12-mestika-embun', 'Mestika Embun'], ['13-raja-kuning', 'Raja Kuning'], ['14-lapan-puluh-pengiring', '80 orang pengiring'], ['15-tanjung-baru', 'Tanjung Baru'], ['16-kuala-terengganu', 'Kuala Terengganu'], ['17-istana-maziah', 'Istana Maziah'], ['18-lada-hitam', 'Lada hitam'], ['19-perantau-bugis', 'Orang Bugis di Selangor'], ['20-raja-lumu', 'Raja Lumu menghadap'], ['21-nobat', 'Nobat'], ['22-kuala-selangor', 'Kuala Selangor'], ['23-kereta-api', 'Landasan kereta api'], ['24-pembesar-empat', 'Pembesar empat'], ['25-tengkolok', 'Empat tengkolok'], ['26-hukum-kanun-pahang', 'Hukum Kanun Pahang'], ['27-soal-jawab', '99 soalan'], ['28-berendoi', 'Berendoi'], ['29-pelamin', 'Di atas pelamin'], ['30-ulama', 'Belajar agama'], ['31-misa-melayu', 'Malam hikayat'], ['32-sang-kancil', 'Sang Kancil'], ['33-bidor-kupang', 'Bidor dan kupang'], ['34-lombong-timah', 'Mendulang timah'], ['35-padi-selangor', 'Sawah di Selangor'], ['01-empat-perahu', 'Empat perahu'], ['36-murid-muzium', 'Kini giliran kamu']]
 });

@@ -15,9 +15,9 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=bb93c776">
-<script src="kandungan.js?v=bb93c776"></script>
-<script src="laman.js?v=bb93c776"></script>
+<link rel="stylesheet" href="style.css?v=9475591b">
+<script src="kandungan.js?v=9475591b"></script>
+<script src="laman.js?v=9475591b"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
@@ -27,13 +27,12 @@
 </header>
 <script>jendela()</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
-  <a href="#video">Kisah</a><a href="#warisan">9.1 Warisan</a><a href="#adat">Adat istiadat</a><a href="#undang">Undang-undang</a><a href="#surat">Persuratan</a><a href="#seni">Kesenian</a><a href="#perpatih">9.2 Adat Perpatih</a><a href="#takhta">Pemerintahan</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
+  <a href="#video">Buku cerita</a><a href="#warisan">9.1 Warisan</a><a href="#adat">Adat istiadat</a><a href="#undang">Undang-undang</a><a href="#surat">Persuratan</a><a href="#seni">Kesenian</a><a href="#perpatih">9.2 Adat Perpatih</a><a href="#takhta">Pemerintahan</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
 <main>
 <section class="jalur kain" id="video"><div class="isi">
-  <div class="kepala"><h2>Peti pusaka</h2><p>Apakah yang tinggal apabila zaman berlalu? Ikut kisah bergambar ini dahulu.</p></div>
+  <div class="kepala"><h2>Peti pusaka</h2><p>Apakah yang tinggal apabila zaman berlalu? Selak buku ini dahulu, atau baca pada skrin penuh.</p></div>
   <div id="kisah"></div>
-  <p class="nota" style="margin-top:14px">Peti ini rekaan pencerita. Warisan di dalamnya benar.</p>
 </div></section>
 <div class="ukir"></div>
 
@@ -152,11 +151,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-9.js?v=bb93c776"></script>
-<script src="soalan.js?v=bb93c776"></script>
+<script src="data/t2-bab-9.js?v=9475591b"></script>
+<script src="soalan.js?v=9475591b"></script>
 <script>
 {
-  kisahGambar($('kisah'), window.SOALAN[KOD].kisah);
+  bukuCerita($('kisah'));
   const buku = (g, t) => `<div class="buku"><img src="${M}${g}-kecil.webp" alt="" loading="lazy"><div>${t}</div></div>`;
 
   const PETI = [

@@ -15,9 +15,9 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=bb93c776">
-<script src="kandungan.js?v=bb93c776"></script>
-<script src="laman.js?v=bb93c776"></script>
+<link rel="stylesheet" href="style.css?v=9475591b">
+<script src="kandungan.js?v=9475591b"></script>
+<script src="laman.js?v=9475591b"></script>
 </head>
 <body>
 <script>kepalaLaman('galeri.html')</script>
@@ -42,7 +42,7 @@ halamanBab(() => {
   document.title = `${kisah} | HikayatLah`; $('tajuk').textContent = kisah; $('tajuk-galeri').textContent = `Galeri ${BAB[KOD].pendek}`;
   $('tanya').textContent = `${BAB[KOD].tanya} ${adaVideo(KOD) ? 'Kecilkan lampu, hidupkan bunyi, dan ikut kisahnya.' : 'Videonya sedang disediakan. Ikut kisah bergambarnya dahulu.'}`;
   $('belajar').textContent = `Belajar Bab ${BAB[KOD].no}`; $('belajar').href = `${KOD}.html`;
-  if (adaVideo(KOD)) pemain($('pemain'), { fail: M + 'kisah', label: kisah }); else kisahGambar($('pemain'), window.SOALAN[KOD].kisah);
+  if (adaVideo(KOD)) pemain($('pemain'), { fail: M + 'kisah', label: kisah }); else bukuCerita($('pemain'));
   const G = window.SOALAN[KOD].galeri;
   $('grid').innerHTML = G.map(([n, t]) => `<button>${klip(n, '')}<span>${t}</span></button>`).join('');
   let kini = 0;

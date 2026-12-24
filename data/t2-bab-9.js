@@ -65,7 +65,8 @@ window.SOALAN['t2-bab-9'] = {
   ]
 };
 Object.assign(window.SOALAN['t2-bab-9'], {
-  /* Digunakan sementara video dan radio belum dirakam */
+  /* Buku cerita. Bilangan babak mesti ganjil supaya halaman akhir berada di sebelah kanan. */
+  buku: { tajuk: 'Peti Pusaka', nota: 'Peti ini rekaan pencerita. Warisan di dalamnya benar.', tamat: 'Peti itu kini milik kamu.' },
   kisah: [
     ['01-peti-pusaka', 'Bayangkan sebuah peti kayu di dalam istana lama. Raja silih berganti. Kota dibina, kemudian ditinggalkan. Tetapi isi peti ini terus diwariskan.'],
     ['02-balairung', 'Buka penutupnya. Di atas sekali, ada takhta. Di Kedah dan Kelantan, pemerintahnya bergelar Sultan. Di Perlis, gelarannya Raja.'],

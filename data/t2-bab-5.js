@@ -64,6 +64,23 @@ SOALAN['t2-bab-5'] = {
 ]
 };
 Object.assign(window.SOALAN['t2-bab-5'], {
+  /* Buku cerita: diringkaskan daripada skrip video. Bilangan babak mesti ganjil supaya halaman akhir berada di sebelah kanan. */
+  buku: { tajuk: 'Kota yang Tidak Pernah Tidur', tamat: 'Apabila tiba giliran kamu menjaga negara ini, adakah kamu akan bersatu?' },
+  kisah: [
+    ['07-serangan-portugis', 'Ogos 1511. Langit Melaka menjadi merah. Meriam berdentum dari laut, dan gajah perang mara di darat. Bagaimanakah kota sehebat ini boleh jatuh?'],
+    ['08-kampung-nelayan', 'Untuk tahu jawapannya, kita kembali ke sekitar tahun 1400. Tiada istana. Tiada kota. Hanya sebuah kampung nelayan yang sunyi.'],
+    ['09-perahu-tiba', 'Lalu, sebuah angkatan perahu muncul dari balik kabus. Di hadapannya berdiri Parameswara, seorang putera dari Palembang.'],
+    ['11-bukit-pertahanan', 'Orang lain melihat lumpur dan hutan bakau. Baginda melihat sebuah kerajaan. Dari bukitnya, musuh kelihatan dari jauh. Muaranya pula tetap tenang ketika monsun mengamuk.'],
+    ['15-kapal-berdatangan', 'Satu kapal datang. Kemudian sepuluh. Kain dari India, tembikar dari China, serta rempah, timah dan emas dari Alam Melayu.'],
+    ['19-ramai-bahasa', 'Berdirilah di pasarnya, dan dengarlah. Sebanyak 84 bahasa dituturkan di pelabuhan ini.'],
+    ['03-syahbandar', 'Mengapakah pedagang percaya kepada Melaka? Kerana di sini ada syahbandar. Timbangan diperiksa, cukai dikira, dan yang menipu dihakimi.'],
+    ['23-bendahara', 'Di istana, empat pembesar berdiri di sisi sultan: Bendahara, Penghulu Bendahari, Temenggung dan Laksamana. Undang-undangnya ditulis dalam Hukum Kanun Melaka.'],
+    ['29-masjid', 'Pada tahun 1414, Sultan Iskandar Shah memeluk Islam. Masjid didirikan, dan tulisan Jawi berkembang. Kampung nelayan itu kini sebuah empayar.'],
+    ['34-pembesar-bertelagah', 'Tetapi musuh paling bahaya tidak datang dari laut. Ia tumbuh di dalam istana: rasuah, pilih kasih, dan pembesar yang bertelagah sesama sendiri.'],
+    ['38-tentera-bergajah', '25 Julai 1511. Portugis menyerang, dan Melaka melawan dengan perahu berapi serta meriam. Pada 10 Ogos, mereka datang lagi. Tentera bergajah mara!'],
+    ['40-kota-jatuh', 'Pahlawan Melaka tidak gentar. Tetapi askar upahan tidak setia, dan rakyat tidak lagi bersatu. Pada 24 Ogos 1511, Melaka jatuh.'],
+    ['46-serang-balas', 'Sultan Mahmud Shah menyerang balas tiga kali, tetapi gagal. Kota boleh ditawan. Warisan, tidak. Kesultanan Johor Riau menyambung perjuangannya.']
+  ],
   radio: { episod: 1, watak: 'Awang', cerita: 'Aina dan Zul membawa kamu ke pelabuhan yang didatangi pedagang dari seluruh dunia. Di sebalik kemegahannya, ada satu misteri. Bagaimanakah kota sehebat itu boleh jatuh?', gambar: ['33-empayar-melaka', '08-kampung-nelayan', '19-ramai-bahasa', '15-kapal-berdatangan', '34-pembesar-bertelagah', '45-perahu-berapi', '40-kota-jatuh', '44-giliran-kamu'] },
   galeri: [['08-kampung-nelayan', 'Kampung nelayan'], ['09-perahu-tiba', 'Perahu dari Palembang'], ['10-potret-parameswara', 'Parameswara'], ['11-bukit-pertahanan', 'Bukit pertahanan'], ['12-pokok-bakau', 'Hutan bakau'], ['13-muara-terlindung', 'Muara yang tenang'], ['14-membina-melaka', 'Membina Melaka'], ['15-kapal-berdatangan', 'Kapal berdatangan'], ['01-pelabuhan', 'Pelabuhan Melaka'], ['16-pedagang-kain', 'Pedagang kain'], ['17-tembikar-china', 'Tembikar dari China'], ['18-rempah-timah-emas', 'Rempah, timah dan emas'], ['19-ramai-bahasa', '84 bahasa'], ['20-alat-timbang', 'Alat timbang'], ['21-mengira-cukai', 'Mengira cukai'], ['04-istana', 'Balairung istana'], ['23-bendahara', 'Bendahara'], ['24-penghulu-bendahari', 'Penghulu Bendahari'], ['25-temenggung', 'Temenggung'], ['26-laksamana', 'Laksamana'], ['27-hukum-kanun', 'Hukum Kanun Melaka'], ['28-sultan-dan-ulama', 'Sultan dan ulama'], ['29-masjid', 'Masjid'], ['30-tulisan-jawi', 'Belajar menulis'], ['31-ilmu-tersebar', 'Ilmu belayar'], ['32-armada-zheng-he', 'Armada Zheng He'], ['06-utusan-china', 'Payung kuning'], ['33-empayar-melaka', 'Empayar Melaka'], ['34-pembesar-bertelagah', 'Pembesar bertelagah'], ['35-rasuah', 'Rasuah'], ['36-kapal-di-kaki-langit', 'Layar asing'], ['37-meriam', 'Meriam Portugis'], ['45-perahu-berapi', 'Perahu berapi'], ['38-tentera-bergajah', 'Tentera bergajah'], ['39-jambatan-melaka', 'Mempertahankan kota'], ['40-kota-jatuh', 'Melaka jatuh'], ['41-sultan-berundur', 'Sultan berundur'], ['46-serang-balas', 'Menyerang semula'], ['42-johor-riau', 'Johor Riau'], ['43-melaka-hari-ini', 'Melaka hari ini'], ['44-giliran-kamu', 'Giliran kamu']]
 });

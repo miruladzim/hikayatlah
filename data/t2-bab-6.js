@@ -65,6 +65,23 @@ window.SOALAN['t2-bab-6'] = {
   ]
 };
 Object.assign(window.SOALAN['t2-bab-6'], {
+  /* Buku cerita: diringkaskan daripada skrip video. Bilangan babak mesti ganjil supaya halaman akhir berada di sebelah kanan. */
+  buku: { tajuk: 'Kerajaan yang Enggan Mati', tamat: 'Apabila kamu jatuh nanti, adakah kamu juga akan bangun?' },
+  kisah: [
+    ['02-kota-terbakar', 'Tahun 1535. Kota kayu itu terbakar. Dari jauh, musuh menyangka kerajaan ini sudah tamat. Mereka silap.'],
+    ['03-raja-ali', 'Kita kembali ke tahun 1528. Sultan Mahmud Shah telah mangkat. Tetapi baginda meninggalkan seorang putera, Raja Ali. Ibunya, Tun Fatimah.'],
+    ['04-perahu-ke-johor', 'Putera itu menjadi Sultan Alauddin Riayat Shah I. Baginda tidak mewarisi sebuah kota. Baginda mewarisi satu harapan.'],
+    ['01-kota-kara', 'Bendahara menghimpunkan rakyat di pesisir Sungai Johor. Pancang kayu setinggi 12 meter didirikan. Lahirlah Kota Kara, di Pekan Tua.'],
+    ['09-sungai-sempit', 'Pada tahun 1535, Portugis memusnahkan Kota Kara. Baginda mudik ke Sayong Pinang, ke sungai yang begitu sempit sehingga kapal perang musuh sukar melintasinya.'],
+    ['12-johor-lama', 'Musuh ada kapal yang besar. Johor ada akal. Pada tahun 1540, baginda membina semula di Johor Lama.'],
+    ['13-tiga-segi', 'Kini tiga kuasa berebut satu laut: Johor, Portugis dan Acheh. Serangan dibalas serangan. Orang memanggilnya Perang Tiga Segi, atau Perang Seratus Tahun.'],
+    ['15-kapal-oranje', 'Johor memerlukan sahabat. Pada 17 Mei 1606, di atas kapal bernama Oranje, sultan dan laksamana Belanda menandatangani perjanjian.'],
+    ['18-melaka-1641', 'Mereka mengepung Melaka bersama-sama. Orang Johor menggali parit dan mengangkut senjata. Pada Januari 1641, Portugis di Melaka tewas.'],
+    ['19-pelabuhan-riau', 'Lihatlah pelabuhannya sekarang: 500 hingga 600 buah kapal! Orang Laut memandu kapal dengan selamat, dan barang disimpan di gudang bawah tanah.'],
+    ['27-sulalatus-salatin', 'Di sini, pena juga berkuasa. Pada tahun 1612, Tun Seri Lanang menyusun semula Sulalatus Salatin, kisah raja-raja Melayu. Kota boleh terbakar. Cerita, tidak.'],
+    ['31-opu-bugis', 'Tahun 1718, Raja Kechil datang menuntut kerajaan. Raja Sulaiman meminta bantuan lima bersaudara Bugis. Pada 4 Oktober 1722, Raja Kechil dikalahkan.'],
+    ['33-perjanjian-1824', 'Pada tahun 1824, Inggeris dan Belanda membahagikan empayar ini di atas kertas. Tetapi rahsia Johor Riau bukan temboknya. Rahsianya, mereka sentiasa bangun semula.']
+  ],
   radio: { episod: 2, watak: 'Melur', cerita: 'Kotanya dibakar dan rajanya diburu. Tetapi kerajaan ini asyik bangun semula. Ikut Aina dan Zul mudik ke sungai yang sempit, naik kapal Belanda, dan masuk ke pelabuhan dengan ratusan kapal.', gambar: ['19-pelabuhan-riau', '03-raja-ali', '09-sungai-sempit', '13-tiga-segi', '24-orang-laut', '26-tun-seri-lanang', '30-raja-kechil', '34-murid-sungai'] },
   galeri: [['03-raja-ali', 'Raja Ali'], ['04-perahu-ke-johor', 'Perahu ke Johor'], ['05-himpun-rakyat', 'Menghimpun rakyat'], ['06-pancang-kayu', 'Pancang 12 meter'], ['01-kota-kara', 'Kota Kara'], ['07-meriam-kota', 'Mengawal sungai'], ['08-armada-portugis', 'Layar Portugis'], ['02-kota-terbakar', 'Kota Kara musnah'], ['09-sungai-sempit', 'Sungai yang sempit'], ['10-kapal-tersangkut', 'Kapal yang terlalu besar'], ['11-kota-sayong', 'Kota Sayong'], ['12-johor-lama', 'Johor Lama'], ['13-tiga-segi', 'Perang Tiga Segi'], ['14-armada-acheh', 'Armada Acheh'], ['15-kapal-oranje', 'Di atas kapal Oranje'], ['16-meterai', 'Meterai perjanjian'], ['17-gali-parit', 'Menggali parit'], ['18-melaka-1641', 'Melaka, 1641'], ['19-pelabuhan-riau', 'Pelabuhan Riau'], ['20-gudang-bawah-tanah', 'Gudang bawah tanah'], ['21-mas-kupang-katun', 'Mas, kupang dan katun'], ['22-lada-gaharu', 'Lada dan gaharu'], ['23-pedagang-beras', 'Pedagang beras'], ['24-orang-laut', 'Orang Laut'], ['25-bina-kapal', 'Membina kapal'], ['26-tun-seri-lanang', 'Tun Seri Lanang'], ['27-sulalatus-salatin', 'Sulalatus Salatin'], ['28-hikayat-hang-tuah', 'Hikayat Hang Tuah'], ['29-pulau-penyengat', 'Pulau Penyengat'], ['30-raja-kechil', 'Raja Kechil'], ['31-opu-bugis', 'Lima bersaudara Bugis'], ['32-sultan-sulaiman', 'Sultan Sulaiman'], ['33-perjanjian-1824', 'Garisan tahun 1824'], ['34-murid-sungai', 'Sungai Johor hari ini']]
 });
