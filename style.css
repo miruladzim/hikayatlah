@@ -394,7 +394,8 @@ button, a, input, summary { touch-action: manipulation; -webkit-tap-highlight-co
 .tangga li:nth-child(2) { --n: 1; } .tangga li:nth-child(3) { --n: 2; } .tangga li:nth-child(4) { --n: 3; } .tangga li:nth-child(5) { --n: 4; } .tangga li:nth-child(6) { --n: 5; } .tangga li:nth-child(7) { --n: 6; }
 .rak.lapan { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rak.lapan i { aspect-ratio: 2; }
 @media (max-width: 1000px) { .ruang i { font-size: 12.5px; padding: 2px; } }
-@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pintu.besar h3 { font-size: 29px; } }
+@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .pintu.besar h3 { font-size: 25px; } .pintu.besar div { padding-inline: 14px; } }
+@media (min-width: 641px) and (max-width: 999px) { .pintu.besar a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .muat { grid-template-columns: minmax(0, 1fr); } .ruang i { min-height: 60px; font-size: 12.5px; } .tangga li { margin-left: calc((var(--n, 0)) * 3.5%); padding: 10px 14px; } }
 
 /* Bab 8: sembilan negeri dan bunga emas */
@@ -480,3 +481,20 @@ button, a, input, summary { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* Telefon: daun sempit dengan nisbah sebenar, bukan daun lebar yang dihimpit */
 @media (max-width: 640px) and (orientation: portrait) { .daun.kiri { background-image: url(media/ui/daun-kiri-sempit.webp); } .daun.kanan { background-image: url(media/ui/daun-kanan-sempit.webp); } .terbuka .daun.kiri { transform: rotateY(-88deg); } .terbuka .daun.kanan { transform: rotateY(88deg); } }
+
+/* Kisah bergambar: digunakan sehingga video bab dirakam */
+.kisah-gambar { border: 6px solid var(--emas); background: var(--songket-tua); color: #fff3dc; } #pemain.kisah-gambar { max-width: max(640px, calc((100svh - 230px) * 16 / 9)); margin: auto; }
+.kisah-gambar .skrin { position: relative; aspect-ratio: 16/9; overflow: hidden; touch-action: pan-y; } .kisah-gambar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s; user-select: none; -webkit-user-drag: none; } .kisah-gambar img.ada { opacity: 1; animation: hanyut 22s ease-in-out infinite alternate; }
+.kisah-gambar .skrin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(30 4 11 / .93), rgb(30 4 11 / .55) 30%, rgb(30 4 11 / 0) 62%); }
+.kisah-gambar p { position: absolute; z-index: 1; left: clamp(18px, 4vw, 48px); right: clamp(18px, 4vw, 48px); bottom: clamp(16px, 3vw, 34px); max-width: 50ch; font-size: clamp(20px, 2.1vw, 28px); font-weight: 500; line-height: 1.38; color: #fff3dc; animation: masuk .5s; }
+.kisah-gambar .kemudi { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(14px, 3vw, 28px); } .kisah-gambar .anak { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--emas); background: none; color: var(--emas); display: grid; place-items: center; } .kisah-gambar .anak:disabled { opacity: .35; } .kisah-gambar .anak svg { width: 21px; }
+.titik { display: flex; flex: 1; gap: 5px; max-width: 420px; } .titik i { flex: 1; height: 4px; background: #6b4a40; transition: background .3s; } .titik .isi { background: var(--emas); max-width: none; margin: 0; }
+@media (max-width: 640px) { .kisah-gambar .skrin { aspect-ratio: auto; } .kisah-gambar img { position: relative; inset: auto; aspect-ratio: 4/3; height: auto; display: none; } .kisah-gambar img.ada { display: block; } .kisah-gambar .skrin::after { display: none; } .kisah-gambar p { position: static; max-width: none; padding: 18px 16px 6px; min-height: 9.6em; font-size: 19px; } .kisah-gambar .butang { padding: 8px 18px; } }
+
+/* Bab 9: istiadat dan takhta dari bawah */
+.istiadat { align-content: start; } .turutan { list-style: none; counter-reset: s; padding: 0; display: grid; gap: 7px; } .turutan li { counter-increment: s; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px; border: 2px dashed #b99b62; font-weight: 700; line-height: 1.25; } .turutan li::before { content: counter(s); font: 700 24px var(--tajuk); color: var(--merah); } .turutan .siap { border: 2px solid var(--daun); background: #d8f0dc; animation: lonjak .45s var(--lompat); }
+.barang .goyang { animation: geleng .4s; border-color: var(--merah); }
+.menara { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; justify-items: center; } .menara li { width: var(--l); min-height: 54px; padding: 7px 10px; display: grid; place-content: center; text-align: center; line-height: 1.2; border: 2px dashed #b99b62; color: transparent; transition: transform .8s cubic-bezier(.5, 0, .8, .4), opacity .8s, background .3s; } .menara b { font: 700 21px/1.1 var(--tajuk); } .menara span { font-size: 16px; }
+.menara .ada { border: 2px solid var(--emas); background: var(--songket); color: #fff3dc; animation: jatuh .45s var(--lompat); } .menara .ada b { color: var(--emas-muda); } .menara li:last-child.ada { background: var(--merah); }
+.runtuh .menara li { transform: translateY(70px) rotate(-9deg); opacity: .28; } .runtuh .menara li:nth-child(even) { transform: translate(24px, 84px) rotate(12deg); } .runtuh .menara li:last-child { transform: none; opacity: .25; background: none; border-style: dashed; color: transparent; }
+.tanya-takhta { display: grid; gap: 14px; } .serang.dua-kad { grid-template-columns: 1fr 1fr; } @media (max-width: 640px) { .serang.dua-kad { grid-template-columns: minmax(0, 1fr); } }

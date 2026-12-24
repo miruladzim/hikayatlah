@@ -10,7 +10,9 @@ const TINGKATAN = {
     { nama: 'Kesultanan Johor Riau', pendek: 'Johor Riau', tanya: 'Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat?', radio: 'Kerajaan yang Enggan Mati', tempoh: 392, kulit: '19-pelabuhan-riau', muka: '30-raja-kechil', luas: '12-johor-lama', latih: '16-meterai', main: '02-kota-terbakar', topik: 5 },
     { nama: 'Kesultanan Melayu Pahang, Perak, Terengganu dan Selangor', pendek: 'Empat Takhta', tanya: 'Apabila sebuah kota jatuh, ke manakah warisannya pergi?', radio: 'Empat Takhta, Satu Warisan', tempoh: 390, kulit: '01-empat-perahu', muka: '08-merentas-selat', luas: '16-kuala-terengganu', latih: '26-hukum-kanun-pahang', main: '10-alat-kebesaran', topik: 5 },
     { nama: 'Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', pendek: 'Empat Jalan', tanya: 'Di manakah sebuah negeri mencari rajanya?', radio: 'Empat Jalan ke Takhta', tempoh: 342, kulit: '01-gunung-jerai', muka: '16-raja-melewar', luas: '30-lembah-bujang', latih: '28-penuntut-agama', main: '14-empat-penghulu', topik: 5 },
-    'Warisan Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', 'Sarawak dan Sabah'] },
+    /* Belum dirakam: tiada radio, dan video: 0. Kisah bergambar digunakan dahulu. */
+    { nama: 'Warisan Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis', pendek: 'Peti Pusaka', tanya: 'Apakah yang tinggal apabila zaman berlalu?', video: 0, kulit: '01-peti-pusaka', muka: '23-wayang-kulit', luas: '18-tebar-layar', latih: '13-penulis-1821', main: '28-ibu-soko', permainan: ['kes'], topik: 5 },
+    'Sarawak dan Sabah'] },
   3: { tema: 'Kedatangan kuasa Barat dan penentangan masyarakat tempatan', bab: [
     'Kedatangan Kuasa Barat', 'Pentadbiran Negeri-negeri Selat', 'Pentadbiran Negeri-negeri Melayu Bersekutu', 'Pentadbiran Negeri-negeri Melayu Tidak Bersekutu', 'Pentadbiran Barat di Sarawak dan Sabah', 'Kesan Pentadbiran Barat Terhadap Ekonomi dan Sosial', 'Penentangan Masyarakat Tempatan', 'Kebijaksanaan Raja dan Pembesar Melayu Menangani Cabaran Barat'] },
   4: { tema: 'Perjuangan menuju kemerdekaan', bab: [
@@ -23,4 +25,5 @@ const BAB = {};
 for (const [t, x] of Object.entries(TINGKATAN)) x.bab.forEach((b, i) => {
   if (b.nama) BAB[`t${t}-bab-${i + 1}`] = { ...b, t: +t, no: i + 1, media: `media/t${t}/bab-${i + 1}/` };
 });
+const adaVideo = k => BAB[k].video !== 0, adaRadio = k => !!BAB[k]?.radio, permainanBab = k => BAB[k].permainan || ['kes', 'perahu', 'negeri'];
 const siapDalam = t => Object.keys(BAB).filter(k => BAB[k].t === +t);

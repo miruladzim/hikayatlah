@@ -15,26 +15,26 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12f41525">
+<link rel="stylesheet" href="style.css?v=431a0c86">
 </head>
 <body>
 <main>
 <section class="jalur kain"><div class="isi">
-  <div class="kepala"><h1>Balai permainan</h1><p><span id="nama-bab"></span> Tiga permainan, tiga cara untuk mengingati kisahnya.</p></div>
+  <div class="kepala"><h1>Balai permainan</h1><p><span id="nama-bab"></span> Belajar sambil bermain, supaya kisahnya kekal dalam ingatan.</p></div>
   <div id="tukar"></div>
   <ul class="main-tiga" id="main"></ul>
   <p class="nota" style="margin-top:40px">Dialog, bangunan dan angka dalam permainan ialah rekaan. Nama, tahun dan tempat dirujuk daripada kandungan bab.</p>
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=12f41525"></script>
-<script src="laman.js?v=12f41525"></script>
-<script src="permainan/aras.js?v=12f41525"></script>
+<script src="kandungan.js?v=431a0c86"></script>
+<script src="laman.js?v=431a0c86"></script>
+<script src="permainan/aras.js?v=431a0c86"></script>
 <script>
 {
   kepalaLaman('permainan.html'); pilihBab($('tukar'));
   const b = BAB[KOD]; $('nama-bab').textContent = `Tingkatan ${b.t}, Bab ${b.no}: ${b.nama}.`;
-  $('main').innerHTML = PERMAINAN.map(([j, n, t, l, m]) => {
+  $('main').innerHTML = PERMAINAN.filter(([j]) => permainanBab(KOD).includes(j)).map(([j, n, t, l, m]) => {
     const u = `permainan/${j}.html?bab=${KOD}`, tajuk = j === 'kes' ? KES[b.no].tajuk : j === 'negeri' ? NEGERI[b.no].tajuk : n, sudah = mainSelesai(j, KOD);
     return `<li><a class="layar-kecil" href="${u}" tabindex="-1" aria-hidden="true"><img src="${gambarMain(j, KOD)}" alt=""></a><div><h2>${tajuk}</h2><p>${t}</p><p class="nota">Kira-kira ${m}. Melatih: ${l.toLowerCase()}.${sudah ? ' <b>Sudah selesai.</b>' : ''}</p><a class="butang" href="${u}">${sudah ? 'Main lagi' : 'Mula main'}</a></div></li>`;
   }).join('');

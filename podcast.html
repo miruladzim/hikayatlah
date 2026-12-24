@@ -15,7 +15,7 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12f41525">
+<link rel="stylesheet" href="style.css?v=431a0c86">
 </head>
 <body>
 <main>
@@ -40,10 +40,15 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=12f41525"></script>
-<script src="laman.js?v=12f41525"></script>
+<script src="kandungan.js?v=431a0c86"></script>
+<script src="laman.js?v=431a0c86"></script>
 <script>
 halamanBab('podcast.html', () => { simpan('radio-tutup', false);
+  if (!adaRadio(KOD)) {   /* episod belum dirakam */
+    const ada = Object.keys(BAB).filter(adaRadio).at(-1), t = $('radio');
+    t.insertAdjacentHTML('afterend', `<div class="lembar tulis"><h2>Episod Bab ${BAB[KOD].no} belum dirakam</h2><p>Aina dan Zul sedang menyediakannya. Sementara itu, ikut kisah bergambarnya, atau dengar episod yang lain.</p><div class="baris"><a class="butang" href="galeri.html?bab=${KOD}">Buka kisah bergambar</a><a class="butang kosong" href="?bab=${ada}">Dengar ${BAB[ada].radio}</a></div></div>`);
+    t.remove(); document.querySelectorAll('main > *').forEach((x, i) => { if (i) x.remove(); }); return;
+  }
   const E = window.SOALAN[KOD].radio;
   $('tajuk').textContent = BAB[KOD].radio; $('watak').textContent = E.watak; $('cerita').textContent = E.cerita; $('episod').textContent = `Episod ${E.episod}, Tingkatan ${BAB[KOD].t} Bab ${BAB[KOD].no}`; $('kedudukan').max = BAB[KOD].tempoh;
   $('siaran').insertAdjacentHTML('afterbegin', E.gambar.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));

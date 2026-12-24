@@ -73,7 +73,7 @@ const rakBab = (bekas, t) => {
     const b = BAB[k], uji = rekod[k + ':uji'], cuba = Object.keys(rekod).filter(r => r.startsWith(k + ':') && r !== k + ':uji').length, silap = salah.filter(s => String(s).startsWith(k + ':')).length;
     return `<li><a class="muka-bab" href="${k}.html" aria-label="Buka Bab ${b.no}"><img src="${b.media}${b.muka}-kecil.webp" alt="" loading="lazy"></a><div><p class="nota">Bab ${b.no}</p><h3><a href="${k}.html">${b.nama}</a></h3><p>${b.tanya}</p>
       <p class="rekod">${uji !== undefined ? `Peperiksaan terbaik: <b>${uji}%</b>` : 'Peperiksaan belum dicuba'}<br>${cuba ? `${cuba} daripada ${b.topik} topik latihan dicuba` : `${b.topik} topik latihan`}</p>
-      <div class="baris"><a class="butang" href="${k}.html">Belajar</a><a href="galeri.html?bab=${k}">Tonton</a><a href="podcast.html?bab=${k}">Radio</a><a href="latihan.html?bab=${k}">Latihan</a><a href="permainan.html?bab=${k}">Main</a></div>
+      <div class="baris"><a class="butang" href="${k}.html">Belajar</a><a href="galeri.html?bab=${k}">Tonton</a>${adaRadio(k) ? `<a href="podcast.html?bab=${k}">Radio</a>` : ''}<a href="latihan.html?bab=${k}">Latihan</a><a href="permainan.html?bab=${k}">Main</a></div>
       ${silap ? `<a class="ulang" href="latihan.html?bab=${k}#salah">Ulang ${silap} soalan yang pernah salah</a>` : ''}</div></li>`;
   }).join('');
   bekas.hidden = !bekas.innerHTML;
@@ -96,7 +96,7 @@ const PERMAINAN = [['kes', 'Kes Sejarah', 'Suluh tempat kejadian, cari petunjuk 
   ['negeri', 'Bina Negeri', 'Bina pelabuhan, sawah dan kota, kemudian hadapi peristiwa sebenar.', 'Kronologi dan sebab-akibat', '6 minit']];
 const mainSelesai = (jenis, kod) => { try { return !!JSON.parse(localStorage.getItem('permainan'))?.[`${jenis}:${kod}`]; } catch { return false; } };
 const gambarMain = (jenis, kod) => jenis === 'kes' ? `${BAB[kod].media}${BAB[kod].main}-kecil.webp` : `permainan/${jenis}.webp`;
-const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTML = PERMAINAN.map(([j, n, , l]) => `<a href="permainan/${j}.html?bab=${kod}"><img src="${gambarMain(j, kod)}" alt="" loading="lazy"><span><b>${n}</b>${mainSelesai(j, kod) ? 'Selesai. Main lagi?' : l}</span></a>`).join(''); };
+const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTML = PERMAINAN.filter(([j]) => permainanBab(kod).includes(j)).map(([j, n, , l]) => `<a href="permainan/${j}.html?bab=${kod}"><img src="${gambarMain(j, kod)}" alt="" loading="lazy"><span><b>${n}</b>${mainSelesai(j, kod) ? 'Selesai. Main lagi?' : l}</span></a>`).join(''); };
 
 /* Navigasi yang sama pada semua halaman */
 const kepalaLaman = kini => {
@@ -249,10 +249,29 @@ const pemain = (bekas, { fail, label, henti = [] }) => {
   return v;
 };
 
+/* Kisah bergambar: gambar dan ayat yang boleh dileret. babak: [[gambar, teks], ...] */
+const kisahGambar = (bekas, babak) => {
+  bekas.className = 'kisah-gambar';
+  bekas.innerHTML = `<div class="skrin">${babak.map(b => `<img alt="" data-src="${M}${b[0]}.webp">`).join('')}<p aria-live="polite"></p></div><div class="kemudi"><button class="anak" aria-label="Babak sebelumnya">${IKON.kiri}</button><div class="titik" aria-hidden="true">${'<i></i>'.repeat(babak.length)}</div><button class="butang">Seterusnya</button></div>`;
+  const g = [...bekas.querySelectorAll('img')], p = bekas.querySelector('p'), titik = [...bekas.querySelectorAll('.titik i')], [undur, maju] = bekas.querySelectorAll('button'), sk = bekas.querySelector('.skrin');
+  let k = -1;
+  const muat = i => { if (g[i] && !g[i].src) g[i].src = g[i].dataset.src; };
+  const pergi = i => {
+    if (i < 0) return; if (i >= babak.length) i = 0;
+    k = i; muat(k); muat(k + 1); g.forEach((x, j) => x.classList.toggle('ada', j === k)); titik.forEach((x, j) => x.classList.toggle('isi', j <= k));
+    p.textContent = babak[k][1]; p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+    undur.disabled = !k; maju.textContent = k === babak.length - 1 ? 'Mula semula' : 'Seterusnya'; bekas.setAttribute('aria-label', `Kisah bergambar, babak ${k + 1} daripada ${babak.length}`);
+  };
+  bekas.setAttribute('role', 'group'); undur.onclick = () => pergi(k - 1); maju.onclick = () => pergi(k + 1);
+  bekas.onkeydown = e => { if (e.key === 'ArrowRight' && k < babak.length - 1) pergi(k + 1); if (e.key === 'ArrowLeft') pergi(k - 1); };
+  let x0; sk.onpointerdown = e => { x0 = e.clientX; }; sk.onpointerup = e => { const d = e.clientX - x0; if (Math.abs(d) > 45 && (d > 0 || k < babak.length - 1)) pergi(k + (d < 0 ? 1 : -1)); };
+  pergi(0);
+};
+
 /* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat. */
 const radio = (() => {
   const a = new Audio(), dengar = new Set();
-  const ep = /podcast/.test(location.pathname) ? KOD : BAB[ambil('episod')] ? ambil('episod') : BAB_ASAL, EP = BAB[ep].media + 'radio', KUNCI = 'radio-' + ep;
+  const ep = /podcast/.test(location.pathname) && adaRadio(KOD) ? KOD : adaRadio(ambil('episod')) ? ambil('episod') : BAB_ASAL, EP = BAB[ep].media + 'radio', KUNCI = 'radio-' + ep;
   let muzik = ambil('muzik', true), mula = false, simpanan = 0;
   a.preload = 'none';
   const maklum = () => dengar.forEach(f => f());
@@ -323,7 +342,7 @@ if (!UMUM && 'serviceWorker' in navigator && !navigator.connection?.saveData) na
   if (!navigator.serviceWorker.controller) await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
   const { v, gambar } = await (await fetch(M + 'senarai.json')).json(), simpanan = await caches.open('js-bab'), baharu = ambil('gambar', {})[KOD] !== v;
   let cukup = true;
-  for (const u of [`${KOD}.html`, `data/${KOD}.js`, M + 'hidup.json', M + 'radio.json', ...gambar.map(x => M + x)]) {
+  for (const u of [`${KOD}.html`, `data/${KOD}.js`, M + 'hidup.json', ...(adaRadio(KOD) ? [M + 'radio.json'] : []), ...gambar.map(x => M + x)]) {
     try { if (baharu || !await simpanan.match(new URL(u, location.href).pathname)) { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await simpanan.put(new URL(u, location.href).pathname, r); else cukup = false; } } catch { cukup = false; }
   }
   if (cukup) simpan('gambar', { ...ambil('gambar', {}), [KOD]: v });

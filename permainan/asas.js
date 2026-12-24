@@ -27,4 +27,4 @@ const BABNO = Object.keys(KES).find(b => new URLSearchParams(location.search).ge
 const selesai = nama => { try { const r = JSON.parse(localStorage.getItem('permainan')) || {}; r[`${nama}:t2-bab-${BABNO}`] = 1; localStorage.setItem('permainan', JSON.stringify(r)); } catch {} };
 const BALAI = `../permainan.html?bab=t2-bab-${BABNO}`;
 document.querySelector('.atas a').href = BALAI;
-const PAUTAN = `<p>${KES[+BABNO + 1] ? `<a href="?bab=t2-bab-${+BABNO + 1}">Main Bab ${+BABNO + 1}</a><br>` : ''}<a href="${BALAI}">Pilih permainan lain</a></p>`;
+const PAUTAN = `<p>${(/negeri/.test(location.pathname) ? NEGERI : /perahu/.test(location.pathname) ? PERAHU : KES)[+BABNO + 1] ? `<a href="?bab=t2-bab-${+BABNO + 1}">Main Bab ${+BABNO + 1}</a><br>` : ''}<a href="${BALAI}">Pilih permainan lain</a></p>`;

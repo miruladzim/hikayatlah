@@ -1,4 +1,4 @@
-/* Kandungan ketiga-tiga permainan bagi Bab 5 hingga Bab 8, Tingkatan 2.
+/* Kandungan permainan bagi Bab 5 hingga Bab 9, Tingkatan 2. Bab 9 mempunyai Kes Sejarah sahaja.
    Nama, tahun, tempat dan barang dirujuk daripada kandungan laman yang disemak dengan Buku Teks Sejarah Tingkatan 2 (DBP, 2017).
    Dialog, bangunan dan angka permainan ialah rekaan. */
 /* kes.babak: t = [x%, y%, kata petunjuk atau null, penjelasan]. dalam = [[jauh di atas, dekat di bawah], [[x%, y%, lebar, tinggi, kedalaman 0 hingga 1], ...]] untuk kesan 3D. kes.ayat: kedudukan ganjil ialah ruang kosong. */
@@ -73,7 +73,25 @@ const KES = {
         [11, 80, null, 'Gendang dipalu untuk menyambut ketibaan raja.']] }],
     ayat: ['', 'Empat Penghulu Luak', ' bersepakat mencari seorang raja. Mereka menghantar utusan ke ', 'Minangkabau', ' untuk menjemput seorang ', 'anak raja', '. Pada tahun ', '1773', ', ', 'Raja Melewar', ' memerintah di ', 'Seri Menanti', '.'],
     palsu: { 'Parsi': 'Dari Parsi datangnya Maharaja Derbar Raja, pengasas Kedah.', '1762': 'Pada tahun 1762, Long Yunus menyatukan Kelantan.', 'Long Yunus': 'Long Yunus menyatukan Kelantan.' },
-    akhir: 'Kamu memulihkan kisah penubuhan Negeri Sembilan', penting: 'Raja tidak merebut takhta. Baginda dijemput melalui permuafakatan. Hingga kini, pemilihan Yamtuan ditentukan oleh Undang Yang Empat.' }
+    akhir: 'Kamu memulihkan kisah penubuhan Negeri Sembilan', penting: 'Raja tidak merebut takhta. Baginda dijemput melalui permuafakatan. Hingga kini, pemilihan Yamtuan ditentukan oleh Undang Yang Empat.' },
+  9: { tajuk: 'Kes Takhta dari Bawah', mula: 'Sebuah takhta kuning masih kosong di Negeri Sembilan. Siapakah yang memilih pemiliknya? Jejaknya tidak bermula di istana, tetapi di sebuah rumah kampung.',
+    babak: [
+      { g: 'bab-9/28-ibu-soko', dalam: [[0.15,0.6], [[30,40,14,26,0.6],[76,18,14,14,0.1],[60,45,16,18,0.55],[14,70,16,32,0.95],[55,76,30,28,1]]], alt: 'Seorang wanita tua menceritakan sejarah keluarga kepada kanak-kanak', arah: 'Di rumah ini, seorang wanita menghafal segala-galanya. Siapakah beliau?', t: [
+        [30, 26, 'Ibu Soko', 'Mereka memanggil saya Ibu Soko. Saya menghafal adat dan asal usul keluarga ini.'],
+        [77, 47, 'suku ibu', 'Kami menjadi anggota suku ibu. Begitulah adat kami.'],
+        [77, 17, null, 'Bumbungnya melentik. Rumah pusaka ini akan diwarisi oleh anak perempuan.']] },
+      { g: 'bab-9/34-memilih-buapak', dalam: [[0.2,0.6], [[30,48,18,24,0.6],[57,48,12,22,0.6],[82,48,16,24,0.65],[20,85,22,26,1],[70,85,14,24,1],[92,75,14,34,0.95]]], alt: 'Sebuah keluarga besar bermuafakat di bawah rumah', arah: 'Orang ramai berkumpul di bawah rumah. Siapakah yang mereka lantik?', t: [
+        [57, 40, 'Buapak', 'Saya terima amanah ini. Mulai hari ini, saya Buapak yang mengetuai Perut kita.'],
+        [81, 40, 'Lembaga', 'Selepas ini, para Buapak akan melantik seorang Lembaga untuk mengetuai Suku.'],
+        [26, 40, null, 'Setiap orang boleh bersuara. Tiada siapa yang dipaksa.']] },
+      { g: 'bab-9/35-undang-yang-empat', dalam: [[0.15,0.55], [[57,30,14,20,0.1],[33,60,14,28,0.7],[70,60,14,26,0.7],[10,60,14,34,0.95],[93,60,12,34,0.95],[52,85,12,12,0.9]]], alt: 'Empat orang Undang bermesyuarat di hadapan takhta kosong', arah: 'Akhirnya, takhta itu! Siapakah yang memilih, dan siapakah yang akan duduk di atasnya?', t: [
+        [33, 38, 'Undang Yang Empat', 'Kami Undang dari Sungai Ujong, Jelebu, Johol dan Rembau.'],
+        [57, 32, 'Yamtuan Besar', 'Takhta ini disediakan untuk Yamtuan Besar.'],
+        [92, 38, 'permuafakatan', 'Kami tidak berebut. Keputusan ini dibuat melalui permuafakatan.'],
+        [52, 84, null, 'Kain kuning di atas dulang. Warna ini dikaitkan dengan raja.']] }],
+    ayat: ['Dalam Adat Perpatih, setiap anak menjadi anggota ', 'suku ibu', '. Adat dan asal usul keluarga dihafal oleh ', 'Ibu Soko', '. Anak buah melantik ', 'Buapak', ', dan Buapak melantik ', 'Lembaga', '. Di peringkat tertinggi, ', 'Undang Yang Empat', ' memilih ', 'Yamtuan Besar', ' melalui ', 'permuafakatan', '.'],
+    palsu: { 'Menteri Besar': 'Menteri Besar mengetuai Majlis Mesyuarat Kerajaan Negeri.', 'Awang Batil': 'Awang Batil ialah penglipur lara di Perlis.', 'keris kuasa': 'Keris kuasa dikucup dalam istiadat pertabalan Sultan atau Raja.' },
+    akhir: 'Kamu memulihkan kisah takhta yang dibina dari bawah', penting: 'Kuasa di sini bermula dengan keluarga. Tanpa Ibu Soko, tiada pelantikan pemimpin adat yang boleh dilaksanakan.' }
 };
 const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera' };
 /* bukan: hanya barang yang pasti tidak dikaitkan dengan tempat itu dalam bab ini, dan mesti ada dalam senarai ok tempat lain */
