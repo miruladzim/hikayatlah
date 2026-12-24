@@ -32,7 +32,9 @@ if (!UMUM) simpan('bab', KOD);
 const M = BAB[KOD].media;
 /* Tingkatan pilihan pelajar */
 const TK = () => TINGKATAN[ambil('tingkatan')] ? +ambil('tingkatan') : BAB[TERAKHIR || BAB_ASAL].t;
-const skrip = src => new Promise((ya, tidak) => { const s = document.createElement('script'); s.src = src; s.onload = ya; s.onerror = tidak; document.body.append(s); });
+/* Skrip yang dimuatkan kemudian menggunakan versi yang sama dengan laman.js */
+const VERSI_LAMAN = new URL(document.currentScript.src).search;
+const skrip = src => new Promise((ya, tidak) => { const s = document.createElement('script'); s.src = src + VERSI_LAMAN; s.onload = ya; s.onerror = tidak; document.body.append(s); });
 const muatData = kod => window.SOALAN?.[kod] ? Promise.resolve() : skrip(`data/${kod}.js`);
 
 /* Baris lima tingkatan. f(t) dipanggil apabila tingkatan ditukar. */
