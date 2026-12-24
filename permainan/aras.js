@@ -1,19 +1,19 @@
 /* Kandungan ketiga-tiga permainan bagi Bab 5 hingga Bab 8, Tingkatan 2.
    Nama, tahun, tempat dan barang dirujuk daripada kandungan laman yang disemak dengan Buku Teks Sejarah Tingkatan 2 (DBP, 2017).
    Dialog, bangunan dan angka permainan ialah rekaan. */
-/* kes.babak: t = [x%, y%, kata petunjuk atau null, penjelasan]. kes.ayat: kedudukan ganjil ialah ruang kosong. */
+/* kes.babak: t = [x%, y%, kata petunjuk atau null, penjelasan]. dalam = [[jauh di atas, dekat di bawah], [[x%, y%, lebar, tinggi, kedalaman 0 hingga 1], ...]] untuk kesan 3D. kes.ayat: kedudukan ganjil ialah ruang kosong. */
 const KES = {
   5: { tajuk: 'Kes Kota yang Tewas', mula: 'Ogos 1511. Kota yang pernah disinggahi kapal dari seluruh dunia kini sunyi. Siapakah yang menjatuhkannya? Musuh di luar, atau retak di dalam?',
     babak: [
-      { g: 'bab-5/34-pembesar-bertelagah', alt: 'Pembesar Melaka bertelagah di balai istana', arah: 'Di dalam istana, ada sesuatu yang tidak kena. Siapakah yang bertelagah?', t: [
+      { g: 'bab-5/34-pembesar-bertelagah', dalam: [[0.25,0.55], [[50,45,14,20,0.05],[16,60,20,30,0.75],[83,60,20,30,0.75],[10,92,15,14,1],[90,92,15,14,1]]], alt: 'Pembesar Melaka bertelagah di balai istana', arah: 'Di dalam istana, ada sesuatu yang tidak kena. Siapakah yang bertelagah?', t: [
         [33, 42, 'pembesar', 'Kamu yang bersalah! Tidak, kamu! Para pembesar bersaing merebut kuasa.'],
         [95, 48, 'Askar upahan', 'Askar upahan datang dari luar. Mereka tidak taat setia kepada Melaka.'],
         [50, 50, null, 'Takhta di tengah balai, tetapi semua orang sibuk menuding jari.']] },
-      { g: 'bab-5/45-perahu-berapi', alt: 'Perahu berapi menghala ke armada musuh pada waktu malam', arah: 'Layar asing muncul di kaki langit. Siapakah mereka, dan siapakah ketuanya?', t: [
+      { g: 'bab-5/45-perahu-berapi', dalam: [[0,0.75], [[8,40,14,22,0.4],[31,72,15,14,0.95],[60,55,8,10,0.55],[85,78,20,24,1]]], alt: 'Perahu berapi menghala ke armada musuh pada waktu malam', arah: 'Layar asing muncul di kaki langit. Siapakah mereka, dan siapakah ketuanya?', t: [
         [82, 23, 'Portugis', 'Itu armada Portugis. Mereka mahu menguasai Melaka.'],
         [65, 24, 'Alfonso de Albuquerque', 'Kapal ketua mereka. Alfonso de Albuquerque memimpin serangan ini.'],
         [31, 72, null, 'Perahu berapi! Inilah antara strategi Melaka untuk menghadapi musuh.']] },
-      { g: 'bab-5/40-kota-jatuh', alt: 'Kota Melaka yang sunyi dengan payung kuning yang rosak', arah: 'Kota sudah sunyi. Berapa kali diserang, dan bilakah ia jatuh?', t: [
+      { g: 'bab-5/40-kota-jatuh', dalam: [[0,0.8], [[70,25,16,14,0.12],[10,45,14,35,0.7],[95,62,10,30,0.85],[57,77,12,18,1]]], alt: 'Kota Melaka yang sunyi dengan payung kuning yang rosak', arah: 'Kota sudah sunyi. Berapa kali diserang, dan bilakah ia jatuh?', t: [
         [43, 49, 'tiga kali', 'Portugis menyerang tiga kali. Dalam serangan ketiga, kota ini tewas.'],
         [57, 76, '24 Ogos 1511', 'Payung diraja ini ditinggalkan pada 24 Ogos 1511.'],
         [70, 24, null, 'Istana sudah kosong. Sultan Mahmud Shah berundur, tetapi baginda tidak menyerah.']] }],
@@ -22,16 +22,16 @@ const KES = {
     akhir: 'Kamu memulihkan kisah kejatuhan Melaka', penting: 'Meriam Portugis memang kuat, tetapi Melaka sudah lemah dari dalam. Perpecahan memudahkan musuh.' },
   6: { tajuk: 'Kes Kota yang Hilang', mula: 'Tahun 1535. Sebuah kota kayu terbakar, dan rajanya lenyap pada waktu malam. Ke manakah baginda pergi? Mengapakah musuh tidak dapat mengejar?',
     babak: [
-      { g: 'bab-6/02-kota-terbakar', alt: 'Rakyat berundur dengan perahu sambil melihat kota terbakar', arah: 'Api di kaki langit. Kota manakah ini, dan siapakah yang menyerang?', t: [
+      { g: 'bab-6/02-kota-terbakar', dalam: [[0,0.7], [[80,27,20,14,0.12],[8,30,12,28,0.75],[67,52,13,12,0.5],[28,62,28,36,1]]], alt: 'Rakyat berundur dengan perahu sambil melihat kota terbakar', arah: 'Api di kaki langit. Kota manakah ini, dan siapakah yang menyerang?', t: [
         [78, 27, 'Kota Kara', 'Itu Kota Kara di Pekan Tua, pusat pemerintahan kita yang pertama.'],
         [27, 40, '1535', 'Tahun 1535 tidak akan kami lupakan. Tetapi kami akan bangkit semula.'],
         [67, 52, 'Portugis', 'Portugis yang memusnahkannya! Cepat, dayung!'],
         [50, 65, null, 'Jangan takut. Raja kita masih selamat.']] },
-      { g: 'bab-6/09-sungai-sempit', alt: 'Perahu diraja melalui sungai yang sempit di dalam hutan', arah: 'Jejak baginda menuju ke dalam hutan. Mengapakah tempat ini dipilih?', t: [
+      { g: 'bab-6/09-sungai-sempit', dalam: [[0.25,0.6], [[68,48,10,12,0.15],[36,52,20,24,0.7],[88,50,14,40,0.85],[10,65,16,35,1]]], alt: 'Perahu diraja melalui sungai yang sempit di dalam hutan', arah: 'Jejak baginda menuju ke dalam hutan. Mengapakah tempat ini dipilih?', t: [
         [36, 42, 'Sayong Pinang', 'Perahu diraja mudik ke Sayong Pinang.'],
         [62, 76, 'sempit', 'Sungai ini sempit. Kapal perang musuh sukar melintasinya.'],
         [85, 42, null, 'Akar dan pokok melindungi laluan ini daripada pandangan.']] },
-      { g: 'bab-6/12-johor-lama', alt: 'Pelabuhan Johor Lama yang sibuk dengan kota di atas bukit', arah: 'Beberapa tahun kemudian, sebuah pelabuhan hidup semula. Di manakah ini?', t: [
+      { g: 'bab-6/12-johor-lama', dalam: [[0,0.75], [[45,18,22,14,0.2],[85,38,14,18,0.35],[12,45,13,30,0.6],[83,75,10,18,0.9],[23,80,22,22,0.95],[96,95,12,12,1]]], alt: 'Pelabuhan Johor Lama yang sibuk dengan kota di atas bukit', arah: 'Beberapa tahun kemudian, sebuah pelabuhan hidup semula. Di manakah ini?', t: [
         [48, 16, 'Johor Lama', 'Pusat pemerintahan baharu ini terletak di Johor Lama.'],
         [82, 72, '1540', 'Sejak tahun 1540, pusat pemerintahan berpindah ke sini. Pedagang pun kembali.'],
         [86, 38, null, 'Sungai di sini lebar dan dalam, sesuai untuk kapal dagang.']] }],
@@ -40,16 +40,16 @@ const KES = {
     akhir: 'Kamu menjejaki perjalanan Kesultanan Johor Riau', penting: 'Berundur tidak bermakna menyerah. Pusat pemerintahan dipindahkan sebagai strategi pertahanan, kemudian perdagangan dihidupkan semula.' },
   7: { tajuk: 'Kes Putera dari Kampar', mula: 'Melaka sudah jatuh, tetapi alat kebesarannya tidak dijumpai oleh musuh. Siapakah yang membawanya, dan ke manakah warisan itu pergi?',
     babak: [
-      { g: 'bab-7/07-kampar', alt: 'Seorang raja tua memandang laut ketika matahari terbenam', arah: 'Seorang raja memandang ke laut. Di manakah baginda, dan siapakah yang datang?', t: [
+      { g: 'bab-7/07-kampar', dalam: [[0.05,0.4], [[22,35,14,25,0.75],[43,55,15,38,0.95],[20,78,20,25,1],[90,88,14,14,1]]], alt: 'Seorang raja tua memandang laut ketika matahari terbenam', arah: 'Seorang raja memandang ke laut. Di manakah baginda, dan siapakah yang datang?', t: [
         [43, 33, 'Kampar', 'Inilah Kampar di Sumatera. Sultan Mahmud Shah bersemayam di sini.'],
         [87, 56, 'Tun Saban', 'Tetamu dari Perak! Tun Saban datang bersama Nakhoda Kassim.'],
         [22, 38, 'Raja Muzaffar', 'Mereka mahu menjemput putera sultan, Raja Muzaffar.']] },
-      { g: 'bab-7/10-alat-kebesaran', alt: 'Gendang nobat, pedang, keris, cap mohor dan surat di dalam perahu', arah: 'Sebuah perahu membawa muatan yang luar biasa. Apakah nama pedang ini?', t: [
+      { g: 'bab-7/10-alat-kebesaran', dalam: [[0.05,0.9], [[28,35,24,24,0.6],[45,57,34,10,0.82],[40,72,26,12,0.9],[51,84,9,12,1],[78,77,15,12,1]]], alt: 'Gendang nobat, pedang, keris, cap mohor dan surat di dalam perahu', arah: 'Sebuah perahu membawa muatan yang luar biasa. Apakah nama pedang ini?', t: [
         [42, 57, 'Cura Si Manja Kini', 'Pedang ini bernama Cura Si Manja Kini.'],
         [20, 34, null, 'Nobat dimainkan dalam istiadat diraja.'],
         [51, 84, null, 'Cap mohor. Dengan cap ini, titah raja diperakui.'],
         [78, 76, null, 'Inilah Surat Ciri, antara alat kebesaran yang dibawa.']] },
-      { g: 'bab-7/11-tanah-abang', alt: 'Perahu tiba di istana kayu di tepi Sungai Perak', arah: 'Perahu tiba di tepi Sungai Perak. Bila, dan di manakah takhta ini didirikan?', t: [
+      { g: 'bab-7/11-tanah-abang', dalam: [[0.05,0.6], [[75,40,22,26,0.5],[10,10,20,14,0.7],[20,75,22,22,0.95],[31,68,7,20,1],[93,78,12,15,0.9]]], alt: 'Perahu tiba di istana kayu di tepi Sungai Perak', arah: 'Perahu tiba di tepi Sungai Perak. Bila, dan di manakah takhta ini didirikan?', t: [
         [74, 36, 'Tanah Abang', 'Istana di Tanah Abang, di pesisir Sungai Perak.'],
         [33, 70, '1528', 'Tahun 1528. Hari ini, sebuah kesultanan bermula.'],
         [92, 76, null, 'Sungai membekalkan makanan dan menjadi jalan raya.']] }],
@@ -58,15 +58,15 @@ const KES = {
     akhir: 'Kamu memulihkan kisah pengasasan Kesultanan Perak', penting: 'Sebuah kota boleh ditawan, tetapi warisan boleh dibawa. Alat kebesaran menjadi tanda bahawa kesultanan Melaka diteruskan.' },
   8: { tajuk: 'Kes Takhta Kosong', mula: 'Tahun 1770. Negeri ini belum mempunyai raja sendiri. Siapakah yang akan duduk di takhta, dan siapakah yang memilih baginda?',
     babak: [
-      { g: 'bab-8/14-empat-penghulu', alt: 'Empat orang penghulu berunding pada waktu malam', arah: 'Malam, tahun 1770. Siapakah yang berunding di sini?', t: [
+      { g: 'bab-8/14-empat-penghulu', dalam: [[0.1,0.5], [[35,48,16,34,0.6],[68,50,14,28,0.6],[52,78,8,14,0.75],[13,65,20,40,1],[88,62,20,38,1]]], alt: 'Empat orang penghulu berunding pada waktu malam', arah: 'Malam, tahun 1770. Siapakah yang berunding di sini?', t: [
         [34, 38, 'Empat Penghulu Luak', 'Kami Penghulu Luak Sungai Ujong, Jelebu, Johol dan Rembau. Kami perlu mencari seorang raja.'],
         [52, 76, null, 'Pelita masih menyala. Mereka berunding hingga jauh malam. Inilah semangat permuafakatan.'],
         [79, 24, null, 'Bumbung melentik seperti tanduk. Gaya rumah ini memberi bayangan tentang asal-usul penduduknya.']] },
-      { g: 'bab-8/15-utusan-minangkabau', alt: 'Utusan menghadap di hadapan istana Minangkabau', arah: 'Utusan sudah tiba di seberang. Di manakah tempat ini, dan apakah permintaan mereka?', t: [
+      { g: 'bab-8/15-utusan-minangkabau', dalam: [[0.02,0.6], [[75,35,28,32,0.45],[76,48,10,22,0.6],[12,60,13,32,0.85],[33,60,10,32,1],[95,85,12,18,1]]], alt: 'Utusan menghadap di hadapan istana Minangkabau', arah: 'Utusan sudah tiba di seberang. Di manakah tempat ini, dan apakah permintaan mereka?', t: [
         [70, 27, 'Minangkabau', 'Istana ini terletak di Minangkabau, Sumatera. Ramai penduduk luak berasal dari sini.'],
         [33, 52, 'anak raja', 'Kami membawa pesan daripada para penghulu. Izinkan kami menjemput seorang anak raja.'],
         [25, 33, null, 'Payung kuning. Warna ini dikaitkan dengan raja.']] },
-      { g: 'bab-8/16-raja-melewar', alt: 'Raja Melewar menunggang kuda putih dan disambut rakyat', arah: 'Rakyat bersorak! Siapakah yang tiba, bila, dan ke manakah baginda menuju?', t: [
+      { g: 'bab-8/16-raja-melewar', dalam: [[0,0.7], [[38,18,18,14,0.65],[48,55,18,40,0.85],[10,72,14,26,1],[85,65,16,30,1]]], alt: 'Raja Melewar menunggang kuda putih dan disambut rakyat', arah: 'Rakyat bersorak! Siapakah yang tiba, bila, dan ke manakah baginda menuju?', t: [
         [41, 36, 'Raja Melewar', 'Inilah Raja Melewar, pengasas kerajaan Negeri Sembilan.'],
         [85, 60, '1773', 'Ingat tahun ini baik-baik: 1773. Baginda memakai gelaran Yamtuan Seri Menanti.'],
         [80, 34, 'Seri Menanti', 'Di sanalah Seri Menanti, pusat kerajaan baharu.'],
@@ -103,40 +103,40 @@ const PERAHU = {
    Zaman yang mempunyai peta sendiri bermula dengan tanah baharu dan bekalan awal. */
 const NEGERI = {
   5: { tajuk: 'Bina Negeri: Melaka', belajar: 'Pelabuhan membawa kekayaan dan kota membawa pertahanan. Tetapi sejarah Melaka menunjukkan bahawa kota yang kuat pun boleh tewas apabila pemimpinnya tidak bersatu.', zaman: [
-    { t: '1400', tajuk: 'Sebuah muara', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', siap: s => s.ada('pelabuhan') && s.beras >= 12,
+    { t: '1400', tajuk: 'Sebuah muara', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
       peta: ['..h..~hh', '....~~.h', '....~...', 'bb..~~..', 'b..I.~..', '.....~~.', '..~~~~~~', '~~~~~~~~'], laut: [[7.5, 0, 7.6], [6.5, 2.4, 7.6]],
       mula: 'Sekitar tahun 1400, hanya ada sebuah perkampungan nelayan di muara Sungai Bertam. Parameswara, putera dari Palembang, melihat sebuah kerajaan. Kamu pembesar baginda. Mulakan!', akhir: 'Pelabuhan pertama sudah siap. Dalam sejarah sebenar, muara Melaka terlindung daripada angin monsun, jadi kapal dapat berlabuh dengan selamat.', petua: 'Bina pelabuhan di tepi air dan sawah di tepi sungai.' },
-    { t: '1414', tajuk: 'Cahaya Islam', had: 7, bina: ['sawah', 'pelabuhan', 'masjid'], m: 'Bina sebuah masjid. Tambah pelabuhan dan sawah untuk membiayainya.', siap: s => s.ada('masjid'),
+    { t: '1414', tajuk: 'Cahaya Islam', had: 7, bina: ['sawah', 'pelabuhan', 'masjid'], m: 'Bina sebuah masjid. Tambah pelabuhan dan sawah untuk membiayainya.', capai: s => [['Masjid', s.bil('masjid'), 1]],
       mula: 'Tahun 1414. Sultan Iskandar Shah memeluk Islam, diikuti oleh para pembesar dan rakyat. Kota ini memerlukan tempat beribadat dan menuntut ilmu.', akhir: 'Masjid kamu sudah berdiri. Dalam sejarah sebenar, Islam menjadi agama rasmi pada zaman Sultan Muzaffar Shah. Madrasah, masjid dan surau menjadi tempat belajar.', petua: 'Pelabuhan memberikan emas pada setiap giliran. Bina lebih banyak pelabuhan dahulu.' },
-    { t: '1511', tajuk: 'Layar di kaki langit', had: 7, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 12 pertahanan sebelum Portugis menyerang.', siap: s => s.tahan >= 12,
+    { t: '1511', tajuk: 'Layar di kaki langit', had: 7, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 12 pertahanan sebelum Portugis menyerang.', capai: s => [['Pertahanan', s.tahan, 12]], musuh: 1,
       mula: 'Portugis datang dengan kapal perang dan meriam. Alfonso de Albuquerque mengetuai mereka. Bukit membantu pertahanan. Bersedialah!', akhir: 'Dalam permainan ini, kota kamu bertahan. Dalam sejarah sebenar, Melaka jatuh pada 24 Ogos 1511. Pembesar berpecah dan askar upahan tidak setia. Tembok sahaja tidak cukup.', petua: 'Bina kota di atas bukit untuk mendapat pertahanan yang lebih tinggi.' }] },
   6: { tajuk: 'Bina Negeri: Johor Riau', belajar: 'Kerajaan ini kehilangan kota, tetapi bukan harapan. Pusat pemerintahan berpindah mengikut keperluan: bertahan apabila diserang, berdagang apabila selamat.', zaman: [
-    { t: '1528', tajuk: 'Warisan Melaka', had: 5, awal: [14, 6], bina: ['sawah', 'pelabuhan', 'kota'], m: 'Bina satu kota, satu pelabuhan dan kumpul 12 beras.', siap: s => s.ada('kota') && s.ada('pelabuhan') && s.beras >= 12,
+    { t: '1528', tajuk: 'Warisan Melaka', had: 5, awal: [14, 6], bina: ['sawah', 'pelabuhan', 'kota'], m: 'Bina satu kota, satu pelabuhan dan kumpul 12 beras.', capai: s => [['Kota', s.bil('kota'), 1], ['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
       peta: ['hhb.~.hb', 'h...~~.h', '.....~..', '..I..~~.', '.h....~.', 'b....~~.', '...~~~~~', 'bh.~~~~~'], laut: [[7.5, 3.4, 7.6], [6.5, 3.4, 7.6]],
       mula: 'Melaka sudah jatuh, tetapi warisnya masih ada. Sultan Alauddin Riayat Shah I mahu membuka negeri di pesisir Sungai Johor. Himpunkan rakyat dan bina kota!', akhir: 'Negeri baharu sudah bermula. Dalam sejarah sebenar, Kota Kara di Pekan Tua dibina pada tahun 1528 dan dipagari pancang kayu setinggi 12 meter.', petua: 'Kota memerlukan beras juga. Bina sawah di tepi sungai.' },
-    { t: '1535', tajuk: 'Kota Kara musnah', had: 7, bina: ['sawah', 'pelabuhan', 'kota'], runtuh: 'kota', m: 'Semua kota kamu musnah. Bina semula 8 pertahanan.', siap: s => s.tahan >= 8,
+    { t: '1535', tajuk: 'Kota Kara musnah', had: 7, bina: ['sawah', 'pelabuhan', 'kota'], runtuh: 'kota', m: 'Semua kota kamu musnah. Bina semula 8 pertahanan.', capai: s => [['Pertahanan', s.tahan, 8]], musuh: 1,
       mula: 'Portugis menyerang! Kota Kara dimusnahkan. Rakyat selamat, tetapi semua kota perlu dibina semula. Adakah kamu akan menyerah?', akhir: 'Kamu bangkit semula! Dalam sejarah sebenar, sultan berundur ke Sayong Pinang. Sungainya sempit, jadi kapal perang musuh sukar melintasinya.', petua: 'Kutip emas daripada pelabuhan, kemudian bina kota di atas bukit.' },
-    { t: '1540', tajuk: 'Johor Lama', had: 9, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Miliki tiga pelabuhan dan kumpul 20 emas.', siap: s => s.bil('pelabuhan') >= 3 && s.emas >= 20,
+    { t: '1540', tajuk: 'Johor Lama', had: 9, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Miliki tiga pelabuhan dan kumpul 20 emas.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 3], ['Emas', s.emas, 20]],
       mula: 'Keadaan semakin selamat. Kini tiba masanya untuk berdagang semula. Carilah tepi sungai yang sesuai untuk kapal besar.', akhir: 'Pelabuhan kamu sibuk! Dalam sejarah sebenar, pusat pemerintahan dipindahkan ke Johor Lama pada tahun 1540 kerana sungainya lebar dan dalam.', petua: 'Bina pelabuhan lebih awal supaya emas terkumpul lebih cepat.' }] },
   7: { tajuk: 'Bina Negeri: Empat Takhta', belajar: 'Setiap kesultanan mempunyai kekuatan sendiri. Pahang bersahabat dengan Melaka, Perak dan Selangor kaya dengan bijih timah, dan Terengganu hidup dengan perdagangan.', zaman: [
-    { t: '1470', tajuk: 'Pahang', had: 6, awal: [14, 6], bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 6 pertahanan dan 10 beras.', siap: s => s.tahan >= 6 && s.beras >= 10,
+    { t: '1470', tajuk: 'Pahang', had: 6, awal: [14, 6], bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 6 pertahanan dan 10 beras.', capai: s => [['Pertahanan', s.tahan, 6], ['Beras', s.beras, 10]], musuh: 1,
       peta: ['hh...hhb', 'h.....hb', '....h...', '~~..I...', '.~~....~', '..~~~.~~', 'b...~~~~', 'bb..~~~~'], laut: [[7.5, 4.4, 7.6], [6.5, 4.4, 7.6]],
       mula: 'Sultan Mansur Shah menghantar puteranya, Raja Muhammad, ke Pahang. Baginda ditabalkan sebagai Sultan Muhammad Shah di Pekan. Siam pula menjadi ancaman. Lindungi negeri ini!', akhir: 'Pahang selamat. Dalam sejarah sebenar, Siam menyerang pada zaman Sultan Abdul Jamil Shah, dan Pahang bertahan dengan bantuan Melaka.', petua: 'Dua buah kota sudah mencukupi. Jangan lupa sawah.' },
-    { t: '1528', tajuk: 'Perak', had: 7, awal: [8, 6], bina: ['sawah', 'pelabuhan', 'lombong'], m: 'Bina dua lombong timah dan kumpul 12 emas.', siap: s => s.bil('lombong') >= 2 && s.emas >= 12,
+    { t: '1528', tajuk: 'Perak', had: 7, awal: [8, 6], bina: ['sawah', 'pelabuhan', 'lombong'], m: 'Bina dua lombong timah dan kumpul 12 emas.', capai: s => [['Lombong', s.bil('lombong'), 2], ['Emas', s.emas, 12]],
       peta: ['bbhh..bb', 'b.....hb', '..I.....', '~~~~....', '...~~...', 'h...~~~~', 'hb......', 'bbb...hh'], laut: [[3.5, .3, 3.6], [5.5, 4.4, 7.6]],
       mula: 'Raja Muzaffar tiba dari Kampar dan bersemayam di Tanah Abang, di tepi Sungai Perak. Bukit di sini menyimpan bijih timah.', akhir: 'Timah membawa kekayaan. Dalam sejarah sebenar, perlombongan bijih timah ialah kegiatan utama di Perak, dan bongkah timah dijadikan mata wang bidor.', petua: 'Lombong mesti dibina di atas bukit dan memberikan 4 emas setiap giliran.' },
-    { t: '1708', tajuk: 'Terengganu', had: 7, awal: [8, 4], bina: ['sawah', 'pelabuhan', 'lada'], m: 'Bina dua kebun lada hitam dan dua pelabuhan.', siap: s => s.bil('lada') >= 2 && s.bil('pelabuhan') >= 2,
+    { t: '1708', tajuk: 'Terengganu', had: 7, awal: [8, 4], bina: ['sawah', 'pelabuhan', 'lada'], m: 'Bina dua kebun lada hitam dan dua pelabuhan.', capai: s => [['Kebun lada', s.bil('lada'), 2], ['Pelabuhan', s.bil('pelabuhan'), 2]],
       peta: ['bh...~~~', 'h....~~~', '..I..~~~', '....~~~~', '~~~~~~~~', '....~~~~', 'h....~~~', 'bhh..~~~'], laut: [[4.5, .3, 7.6], [3.5, 4.4, 7.6]],
       mula: 'Tun Zainal Abidin ditabalkan di Tanjung Baru, Kuala Berang, dengan bantuan Raja Patani. Laut terbentang di hadapan. Jadikan negeri ini tumpuan pedagang!', akhir: 'Pedagang mula berdatangan. Dalam sejarah sebenar, lada hitam diusahakan pada abad ke-18, dan Kuala Terengganu menjadi pelabuhan entrepot.', petua: 'Bina satu pelabuhan dahulu, kemudian guna hasilnya untuk kebun lada.' },
-    { t: '1766', tajuk: 'Selangor', had: 7, awal: [10, 4], bina: ['sawah', 'pelabuhan', 'lombong'], m: 'Bina satu lombong, satu pelabuhan dan kumpul 20 beras.', siap: s => s.ada('lombong') && s.ada('pelabuhan') && s.beras >= 20,
+    { t: '1766', tajuk: 'Selangor', had: 7, awal: [10, 4], bina: ['sawah', 'pelabuhan', 'lombong'], m: 'Bina satu lombong, satu pelabuhan dan kumpul 20 beras.', capai: s => [['Lombong', s.bil('lombong'), 1], ['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 20]],
       peta: ['~~~...hb', '~~~....b', '~~...I..', '~~~~~~..', '~~...~~~', '~~~....h', '~~~..h.b', '~~~~..bb'], laut: [[3.5, .3, 5.6], [1.5, .3, 2.6]],
       mula: 'Raja Lumu menghadap Sultan Perak dan ditabalkan sebagai Sultan Salehuddin Shah. Negeri baharu ini memerlukan makanan, perdagangan dan hasil bumi.', akhir: 'Takhta keempat sudah teguh. Dalam sejarah sebenar, Selangor melombong bijih timah, menanam padi, dan menjual lebihannya.', petua: 'Bina sawah di tepi sungai untuk mendapat lebih banyak beras.' }] },
   8: { tajuk: 'Bina Negeri: Kedah', belajar: 'Kedudukan pelabuhan membawa kekayaan, pertahanan melindungi rakyat, dan ibu negeri melambangkan kerajaan yang teguh.', zaman: [
-    { t: '630', tajuk: 'Raja yang datang dari laut', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', siap: s => s.ada('pelabuhan') && s.beras >= 12,
+    { t: '630', tajuk: 'Raja yang datang dari laut', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
       peta: ['bbh..hhb', 'bh....h.', 'h...~~~~', '...~~...', '..I~....', '~~~~....', '~~~...h.', '~~~..hhb'], laut: [[6.5, .1, 2.6], [5.6, .1, 2.6]],
       mula: 'Sekitar tahun 630 M, Maharaja Derbar Raja tiba dari Parsi di Kuala Sungai Merbok. Baginda membina pusat kerajaan di Sungai Mas. Kini kamu pembesar baginda. Bantu negeri ini bermula!', akhir: 'Pelabuhan kamu sudah hidup. Dalam sejarah sebenar, kedudukan Kuala Sungai Merbok yang menghala ke Selat Melaka menarik kedatangan pedagang.', petua: 'Tanpa pelabuhan dan bekalan makanan, negeri sukar berkembang. Cuba bina di tepi sungai.' },
-    { t: '1282', tajuk: 'Ancaman dari luar', had: 5, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 8 pertahanan sebelum ancaman tiba.', siap: s => s.tahan >= 8,
+    { t: '1282', tajuk: 'Ancaman dari luar', had: 5, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 8 pertahanan sebelum ancaman tiba.', capai: s => [['Pertahanan', s.tahan, 8]], musuh: 1,
       mula: 'Ratusan tahun berlalu. Siam dan Acheh mengancam Kedah. Bukit memberikan kedudukan yang baik untuk sebuah kota. Di manakah kamu akan bertahan?', akhir: 'Kota kamu cukup kuat. Dalam sejarah sebenar, Tunku Ahmad membuka Kota Siputih pada tahun 1282 untuk menghadapi ancaman Siam dan Acheh.', petua: 'Musuh sudah kelihatan! Kota di atas bukit memberikan pertahanan yang lebih tinggi.' },
-    { t: '1735', tajuk: 'Ibu negeri baharu', had: 7, bina: ['sawah', 'pelabuhan', 'kota', 'balai'], m: 'Bina Balai Besar. Tambah pelabuhan dan sawah untuk membiayainya.', siap: s => s.ada('balai'),
+    { t: '1735', tajuk: 'Ibu negeri baharu', had: 7, bina: ['sawah', 'pelabuhan', 'kota', 'balai'], m: 'Bina Balai Besar. Tambah pelabuhan dan sawah untuk membiayainya.', capai: s => [['Balai Besar', s.bil('balai'), 1]],
       mula: 'Sultan Muhammad Jiwa Zainal Adilin Mu\'adzam Shah II mahu membina ibu negeri baharu. Sebuah Balai Besar diperlukan sebagai lambangnya.', akhir: 'Balai Besar sudah berdiri! Dalam sejarah sebenar, Balai Besar dibina pada tahun 1735 ketika Alor Setar diisytiharkan sebagai ibu negeri.', petua: 'Perbendaharaan belum mencukupi. Pelabuhan memberikan emas pada setiap giliran.' }] }
 };

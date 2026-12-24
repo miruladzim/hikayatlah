@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><title>Kes Takhta Kosong | Jendela Sejarah</title><meta name="theme-color" content="#2a0710"><link rel="icon" href="../media/ikon/48.png"><link rel="stylesheet" href="gaya.css?v=dd2befff">
+<meta name="robots" content="noindex, nofollow"><title>Kes Takhta Kosong | Jendela Sejarah</title><meta name="theme-color" content="#2a0710"><link rel="icon" href="../media/ikon/48.png"><link rel="stylesheet" href="gaya.css?v=0af8136a">
 <style>
 .main { display: grid; grid-template-rows: auto 1fr auto; }
 .pentas { position: relative; overflow: hidden; display: grid; place-items: center; background: #0d0408; }
 .babak { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc((100dvh - 250px) * 16 / 9)); touch-action: none; cursor: none; overflow: hidden; }
-.babak img { width: 100%; height: 100%; display: block; }
+.babak img { width: 100%; height: 100%; display: block; } .kanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gelap { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 60%), rgb(255 190 90 / .13) 0, rgb(20 6 10 / .12) 13%, rgb(12 3 8 / .87) 27%); transition: opacity .8s; }
 .siap .gelap { opacity: 0; } .siap { cursor: default; }
 .tanda { position: absolute; width: 60px; height: 60px; margin: -30px; border: 0; background: none; border-radius: 50%; cursor: none; padding: 0; }
@@ -35,25 +35,27 @@
 <div class="bawah"><div id="bawah"></div></div>
 <div class="lapis" id="lapis" hidden></div>
 </div>
-<script src="aras.js?v=dd2befff"></script>
-<script src="asas.js?v=dd2befff"></script>
+<script src="aras.js?v=0af8136a"></script>
+<script src="asas.js?v=0af8136a"></script>
+<script src="lapisan.js?v=0af8136a"></script>
 <script>
 const K = KES[BABNO], BABAK = K.babak, AYAT = K.ayat, PALSU = K.palsu;
 document.querySelector('h1').textContent = K.tajuk; document.title = K.tajuk + ' | Jendela Sejarah';
 const semua = BABAK.flatMap(b => b.t.map(t => t[2]).filter(Boolean));
-let no = 0, beg = [];
+let no = 0, beg = [], L = null;
 function lukisBeg() {
   const perlu = BABAK[no].t.map(t => t[2]).filter(Boolean), siap = perlu.every(p => beg.includes(p));
   $('bawah').innerHTML = `<p style="color:var(--muda);margin-bottom:10px">${siap ? 'Semua petunjuk di sini sudah dijumpai.' : BABAK[no].arah}</p>
    <div class="beg">${semua.map(s => beg.includes(s) ? `<span>${s}</span>` : '').join('')}${perlu.filter(p => !beg.includes(p)).map(() => '<span class="kosong">Belum dijumpai</span>').join('')}${siap ? `<button class="butang" id="terus">${no < 2 ? 'Tempat seterusnya' : 'Pulihkan halaman'}</button>` : ''}</div>`;
-  if (siap) { document.querySelector('.babak').classList.add('siap'); $('terus').onclick = () => { bunyi.tekan(); if (++no < 3) babak(); else halaman(); }; }
+  if (siap) { document.querySelector('.babak').classList.add('siap'); if (L) L.terang = 1; $('terus').onclick = () => { bunyi.tekan(); if (++no < 3) babak(); else halaman(); }; }
 }
 function babak() {
   const b = BABAK[no];
   $('pentas').innerHTML = `<div class="babak" id="babak"><img src="${MEDIA}${b.g}.webp" alt="${b.alt}" draggable="false"><div class="gelap"></div>${b.t.map((t, i) => `<button class="tanda" data-i="${i}" style="left:${t[0]}%;top:${t[1]}%" aria-label="Periksa tempat ${i + 1}"></button>`).join('')}<p class="kata" id="kata" role="status">Gerakkan pelita untuk mencari. Tekan apabila ada cahaya emas.</p></div>`;
-  const el = $('babak');
+  const el = $('babak'); L && (L.hidup = false); L = lapisan(el, el.querySelector('img'), b.dalam);
+  const tanda = [...el.querySelectorAll('.tanda')]; if (L) L.gerak = o => tanda.forEach((e, i) => { const d = (L.dalam(b.t[i][0], b.t[i][1]) - .45) * -.0314; e.style.transform = `translate(${o.sx * d * el.clientWidth}px,${o.sy * 1.3 * d * el.clientHeight}px)`; });
   const suluh = (x, y) => {
-    el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%');
+    if (L) { L.x = x / 50 - 1; L.y = y / 50 - 1; } el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%');
     el.querySelectorAll('.tanda').forEach((t, i) => t.classList.toggle('dekat', Math.hypot(b.t[i][0] - x, (b.t[i][1] - y) * .5625) < 11));
   };
   el.onpointermove = el.onpointerdown = e => { const r = el.getBoundingClientRect(); suluh((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); };
