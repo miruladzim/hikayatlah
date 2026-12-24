@@ -233,6 +233,7 @@ const pemain = (bekas, { fail, label, henti = [] }) => {
     <div class="kawal"><button class="main" aria-label="Main">${IKON.main}</button><div class="lorong"><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Kedudukan video"></div><output>0:00</output>
     <button class="laju" aria-label="Kelajuan">1x</button><button class="cc" aria-label="Sarikata" aria-pressed="true">CC</button><button class="bunyi" aria-label="Senyapkan">${IKON.bunyi}</button><button class="penuh" aria-label="Skrin penuh">${IKON.penuh}</button></div>`;
   const q = s => bekas.querySelector(s), v = q('video'), lorong = q('.lorong input'), sari = q('.sarikata span'), soal = q('.soal-video'), sudah = new Set();
+  v.oncontextmenu = e => e.preventDefault();   /* tiada menu "Simpan video" */
   const lukis = () => { lorong.value = v.currentTime; isiJulat(lorong); q('output').textContent = `${jam(v.currentTime)} / ${jam(v.duration || 0)}`; };
   const kunci = k => bekas.querySelectorAll('.kawal button:not(.penuh), .lorong input').forEach(b => b.disabled = k);
   v.onloadedmetadata = () => { lorong.max = v.duration; lukis(); lorong.insertAdjacentHTML('afterend', henti.map(h => `<i style="left:${h[0] / v.duration * 100}%"></i>`).join('')); };
@@ -406,7 +407,7 @@ const klipHidup = async (akar = document) => {
   akar.querySelectorAll('video.klip').forEach(v => { if (ada.some(n => v.dataset.src.endsWith('/' + n + '.mp4'))) o.observe(v); });
 };
 
-/* Aplikasi: pemasangan, luar talian dan simpanan podcast */
+/* Aplikasi: pemasangan, dan pelajaran luar talian. Audio dan video sengaja tidak boleh disimpan. */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 /* Gambar bab yang dibuka dimuatkan di belakang tabir supaya pelajaran itu lengkap tanpa internet.
    Bab lain tidak disimpan, supaya telefon tidak penuh. */
@@ -435,27 +436,4 @@ const pasangAplikasi = () => {
   if (apple) $('cara').textContent = 'Pada iPhone atau iPad, tekan butang Kongsi dalam Safari, kemudian pilih Add to Home Screen. Pelajaran boleh dibuka walaupun tiada internet.';
   $('pasang').hidden = !mintaPasang;
   $('pasang').onclick = async () => { if (!mintaPasang) return; mintaPasang.prompt(); await mintaPasang.userChoice; mintaPasang = null; $('pasang').hidden = true; };
-};
-/* Episod yang disimpan sebelum kandungan disusun ikut tingkatan: pindahkan ke alamat baharu supaya masih boleh dimainkan */
-const pindahRadio = (async () => {
-  if (!('caches' in window) || !await caches.has('js-simpanan')) return;
-  const c = await caches.open('js-simpanan');
-  for (const k of await c.keys()) {
-    const m = /^(.*\/)media\/podcast-bab-(\d+)(-suara)?\.mp3$/.exec(k.url); if (!m) continue;
-    const r = await c.match(k); if (r) await c.put(`${m[1]}media/t2/bab-${m[2]}/radio${m[3] || ''}.mp3`, r);
-    await c.delete(k);
-  }
-})().catch(() => {});
-const simpanLuarTalian = async (b, fail) => {
-  if (!('caches' in window)) { b.hidden = true; return; }
-  await pindahRadio;
-  const c = await caches.open('js-simpanan'), ada = async () => (await Promise.all(fail.map(f => c.match(f)))).every(Boolean);
-  const lukis = x => { b.textContent = x ? 'Disimpan. Tekan untuk buang' : 'Simpan untuk luar talian (9 MB)'; b.disabled = false; };
-  lukis(await ada());
-  b.onclick = async () => {
-    if (await ada()) { await Promise.all(fail.map(f => c.delete(f))); return lukis(false); }
-    b.disabled = true; b.textContent = 'Sedang menyimpan...';
-    try { await Promise.all(fail.map(async f => { const r = await fetch(f); if (!r.ok) throw 0; await c.put(f, r); })); lukis(true); }
-    catch { b.disabled = false; b.textContent = 'Gagal disimpan. Cuba lagi'; }
-  };
 };

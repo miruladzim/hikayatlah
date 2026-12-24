@@ -15,9 +15,9 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2f8eac93">
-<script src="kandungan.js?v=2f8eac93"></script>
-<script src="laman.js?v=2f8eac93"></script>
+<link rel="stylesheet" href="style.css?v=bb93c776">
+<script src="kandungan.js?v=bb93c776"></script>
+<script src="laman.js?v=bb93c776"></script>
 </head>
 <body>
 <script>kepalaLaman('podcast.html')</script>
@@ -45,7 +45,7 @@
 <div class="ukir"></div>
 <section class="jalur kertas"><div class="isi dua" style="align-items:start">
   <div class="tulis"><p class="nota" id="episod"></p><h2 id="tajuk"></h2><p id="cerita"></p><p class="nota"><span id="watak"></span> ialah watak rekaan. Fakta lain dirujuk daripada buku teks. Suara dan muzik dijana dengan AI.</p>
-    <div class="baris"><a class="butang" href="latihan.html">Uji apa yang kamu dengar</a><button class="butang kosong" id="simpan-radio">Simpan untuk luar talian</button></div></div>
+    <div class="baris"><a class="butang" href="latihan.html">Uji apa yang kamu dengar</a></div></div>
   <div><h3 style="margin-bottom:12px">Transkrip</h3><div class="transkrip" id="transkrip" tabindex="0" aria-label="Transkrip"></div></div>
 </div></section>
 </main>
@@ -116,7 +116,6 @@ halamanBab(() => { simpan('radio-tutup', false);
     $('kedudukan').onpointerdown = () => { seret = true; }; $('kedudukan').onpointerup = () => { seret = false; };
     $('kedudukan').oninput = e => { isiJulat(e.target); $('r-masa').textContent = jam(+e.target.value); lindung(+e.target.value); }; $('kedudukan').onchange = e => { seret = false; radio.ke(+e.target.value); };
   }, tiadaData);
-  simpanLuarTalian($('simpan-radio'), [M + 'radio.mp3', M + 'radio-suara.mp3']);
   const putar = 'M12 5v14L3 12zM21 5v14l-9-7z', kunci = (id, d, teks, f) => { $(id).innerHTML = d + `<span>${teks}</span>`; $(id).onpointerdown = ketik; $(id).onclick = f; };
   kunci('r-undur', ikon(putar), '15 saat', () => { kaset.pusing(-1); radio.ke(radio.masa - 15); }); kunci('r-maju', ikon(putar).replace('<path', '<path transform="matrix(-1 0 0 1 24 0)"'), '15 saat', () => { kaset.pusing(1); radio.ke(radio.masa + 15); });
   kunci('r-main', IKON.main, 'Main', radio.togol); kunci('r-jeda', IKON.jeda, 'Jeda', radio.henti);

@@ -1,5 +1,5 @@
 /* Luar talian untuk HikayatLah. Tukar VERSI apabila senarai fail berubah. */
-const VERSI = 'js-2f8eac93', SIMPANAN = 'js-simpanan', BAB = 'js-bab';
+const VERSI = 'js-bb93c776', BAB = 'js-bab';
 /* Cap jari gambar setiap bab, diisi oleh terbit.py. Apabila berubah, salinan pada peranti dimuatkan semula. */
 const GAMBAR = {"t2/bab-5": "b433caa7", "t2/bab-6": "a4f3bbdc", "t2/bab-7": "c7efa941", "t2/bab-8": "789b3f50", "t2/bab-9": "e62ab43f"};
 const INTI = ["galeri.html", "index.html", "kandungan.js", "laman.js", "latihan.html", "permainan.html", "podcast.html", "soalan.js", "tingkatan.html", "utama.html", "media/tingkatan/t1-kecil.webp", "media/tingkatan/t1.webp", "media/tingkatan/t2-kecil.webp", "media/tingkatan/t2.webp", "media/tingkatan/t3-kecil.webp", "media/tingkatan/t3.webp", "media/tingkatan/t4-kecil.webp", "media/tingkatan/t4.webp", "media/tingkatan/t5-kecil.webp", "media/tingkatan/t5.webp", "permainan/aras.js", "permainan/asas.js", "permainan/enjin.js", "permainan/gaya.css", "permainan/kes.html", "permainan/lapisan.js", "permainan/model.js", "permainan/negeri.html", "permainan/negeri.webp", "permainan/perahu.html", "permainan/perahu.webp", "style.css", "laman.webmanifest", "media/ikon/192.png", "media/ui/daun-kanan.webp", "media/ui/daun-kanan-sempit.webp", "media/ui/daun-kiri-sempit.webp", "media/ui/daun-kiri.webp", "media/ui/jalur.webp", "media/ui/kertas.svg", "media/ui/manuskrip.webp", "media/ui/songket.svg", "media/ui/fon/alegreya-sans-400-ext.woff2", "media/ui/fon/alegreya-sans-400.woff2", "media/ui/fon/alegreya-sans-500-ext.woff2", "media/ui/fon/alegreya-sans-500.woff2", "media/ui/fon/alegreya-sans-700-ext.woff2", "media/ui/fon/alegreya-sans-700.woff2", "media/ui/fon/alegreya-sans-800-ext.woff2", "media/ui/fon/alegreya-sans-800.woff2", "media/ui/fon/almendra-700-ext.woff2", "media/ui/fon/almendra-700.woff2", "media/ui/fon/cinzel-800.woff2"];
@@ -20,17 +20,10 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith('js-') && k !== VERSI && k !== SIMPANAN && k !== BAB) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith('js-') && k !== VERSI && k !== BAB) await caches.delete(k);
   await self.clients.claim();
 })()));
 
-/* Audio meminta sebahagian fail sahaja (Range), jadi potong daripada simpanan */
-const sebahagian = async (r, julat) => {
-  const b = await r.blob(), m = /bytes=(\d+)-(\d*)/.exec(julat);
-  if (!m) return new Response(b, { headers: { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes' } });
-  const a = +m[1], z = m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
-  return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Content-Length': z - a + 1 } });
-};
 /* Halaman sentiasa disemak dengan pelayan. laman.js memberitahu sebaik sahaja pautan disentuh, jadi halamannya sudah dalam perjalanan. */
 const awal = new Map(), halaman = href => fetch(href, { cache: 'no-cache' });
 self.addEventListener('message', e => {
@@ -43,8 +36,12 @@ const ambilHalaman = async href => { const a = awal.get(href); awal.delete(href)
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (/\.mp3$/.test(u.pathname)) { e.respondWith((async () => { const r = await (await caches.open(SIMPANAN)).match(u.pathname); return r ? sebahagian(r, e.request.headers.get('range') || '') : fetch(e.request); })()); return; }
-  if (/\.(mp4|vtt)$/.test(u.pathname)) return;
+  /* Audio dan video tidak disimpan. Jika alamat failnya dibuka terus, pelajar dibawa ke pemain. */
+  if (/\.(mp3|mp4|vtt)$/.test(u.pathname)) {
+    const bab = /media\/(t\d)\/(bab-\d+)\//.exec(u.pathname);
+    if (e.request.mode === 'navigate' && bab) e.respondWith(Response.redirect(new URL(`${u.pathname.endsWith('.mp3') ? 'podcast' : 'galeri'}.html?bab=${bab[1]}-${bab[2]}`, self.registration.scope)));
+    return;
+  }
   const kunci = u.pathname.endsWith('/') ? 'index.html' : u.pathname;
   /* Fail bab kekal antara versi. laman.js memuatkan semula gambarnya apabila senarai.json bab itu berubah. */
   const gudang = /t\d-bab-\d+|media\/t\d\//.test(u.pathname) ? BAB : VERSI;
