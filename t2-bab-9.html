@@ -15,11 +15,11 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tema.css?v=702641f1">
-<link rel="stylesheet" href="style.css?v=702641f1">
-<script src="kandungan.js?v=702641f1"></script>
-<script src="pentas.js?v=702641f1"></script>
-<script src="laman.js?v=702641f1"></script>
+<link rel="stylesheet" href="tema.css?v=34ddc705">
+<link rel="stylesheet" href="style.css?v=34ddc705">
+<script src="kandungan.js?v=34ddc705"></script>
+<script src="pentas.js?v=34ddc705"></script>
+<script src="laman.js?v=34ddc705"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
@@ -149,13 +149,12 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-9.js?v=702641f1"></script>
-<script src="soalan.js?v=702641f1"></script>
+<script src="data/t2-bab-9.js?v=34ddc705"></script>
+<script src="soalan.js?v=34ddc705"></script>
 <script>
 {
   babakLaman(filem(KOD), [2, 5, 8, 11].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
   bukuCerita($('kisah'));
-  const buku = (g, t) => `<div class="buku"><img src="${M}${g}-kecil.webp" alt="" loading="lazy"><div>${t}</div></div>`;
 
   const PETI = [
     [32, 50, 'Sistem beraja', 'Kain kuning melambangkan raja. Kedah dan Kelantan diperintah oleh Sultan, dan Perlis oleh Raja. Penggantinya daripada keturunan pemerintah pengasas.'],
@@ -204,21 +203,6 @@
   };
   istiadat();
 
-  /* Permainan soal satu per satu, dengan rak keputusan */
-  const siri = (w, S, pilih, tajuk, kiraan, akhir, ulang) => {
-    const mula = (i, betul, sudah) => {
-      const rak = `<div class="langkah" role="img" aria-label="${sudah.length} daripada ${S.length} selesai">${S.map((_, j) => `<i class="${j === i ? 'kini' : j < sudah.length ? sudah[j] ? 'ya' : 'tak' : ''}"></i>`).join('')}</div>`;
-      if (i === S.length) { w.innerHTML = `${rak}<h3>${akhir(betul, S.length)}</h3><div class="baris"><button class="butang">${ulang}</button></div>`; w.querySelector('.butang').onclick = () => mula(0, 0, []); return; }
-      const [s, b, x] = S[i], p = pilih(S[i]);
-      w.innerHTML = `${rak}<p class="nota">${kiraan} ${i + 1} daripada ${S.length}</p><h3>${s}</h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p>`;
-      soalan(w.querySelector('.pilihan'), p, p.indexOf(b), ok => {
-        const m = w.querySelector('.maklum'); m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${ok ? 'Tepat!' : tajuk(b)}</b>${x}`;
-        const n = document.createElement('button'); n.className = 'butang'; n.textContent = i + 1 < S.length ? 'Seterusnya' : 'Lihat keputusan'; m.after(n); n.focus({ preventScroll: true });
-        n.onclick = () => mula(i + 1, betul + ok, [...sudah, ok]);
-      });
-    };
-    mula(0, 0, []);
-  };
   siri($('penasihat'), [
     ['Seorang calon bukan daripada keturunan raja ingin ditabalkan.', 'Bercanggah', 'Sultan atau Raja hendaklah lelaki Melayu, beragama Islam dan berketurunan raja.'],
     ['Sultan memilih seorang Menteri Besar.', 'Selaras', 'Sultan atau Raja berhak memilih Menteri Besar.'],

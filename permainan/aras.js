@@ -1,4 +1,4 @@
-/* Kandungan permainan bagi Bab 5 hingga Bab 9, Tingkatan 2. Bab 9 mempunyai Kes Sejarah sahaja.
+/* Kandungan permainan bagi Bab 5 hingga Bab 10, Tingkatan 2. Bab 9 mempunyai Kes Sejarah sahaja.
    Nama, tahun, tempat dan barang dirujuk daripada kandungan laman yang disemak dengan Buku Teks Sejarah Tingkatan 2 (DBP, 2017).
    Dialog, bangunan dan angka permainan ialah rekaan. */
 /* kes.babak: t = [x%, y%, kata petunjuk atau null, penjelasan]. dalam = [[jauh di atas, dekat di bawah], [[x%, y%, lebar, tinggi, kedalaman 0 hingga 1], ...]] untuk kesan 3D. kes.ayat: kedudukan ganjil ialah ruang kosong. */
@@ -91,9 +91,28 @@ const KES = {
         [52, 84, null, 'Kain kuning di atas dulang. Warna ini dikaitkan dengan raja.']] }],
     ayat: ['Dalam Adat Perpatih, setiap anak menjadi anggota ', 'suku ibu', '. Adat dan asal usul keluarga dihafal oleh ', 'Ibu Soko', '. Anak buah melantik ', 'Buapak', ', dan Buapak melantik ', 'Lembaga', '. Di peringkat tertinggi, ', 'Undang Yang Empat', ' memilih ', 'Yamtuan Besar', ' melalui ', 'permuafakatan', '.'],
     palsu: { 'Menteri Besar': 'Menteri Besar mengetuai Majlis Mesyuarat Kerajaan Negeri.', 'Awang Batil': 'Awang Batil ialah penglipur lara di Perlis.', 'keris kuasa': 'Keris kuasa dikucup dalam istiadat pertabalan Sultan atau Raja.' },
-    akhir: 'Kamu memulihkan kisah takhta yang dibina dari bawah', penting: 'Kuasa di sini bermula dengan keluarga. Tanpa Ibu Soko, tiada pelantikan pemimpin adat yang boleh dilaksanakan.' }
+    akhir: 'Kamu memulihkan kisah takhta yang dibina dari bawah', penting: 'Kuasa di sini bermula dengan keluarga. Tanpa Ibu Soko, tiada pelantikan pemimpin adat yang boleh dilaksanakan.' },
+  10: { tajuk: 'Kes Kerajaan yang Hilang', mula: 'Di kaki Gunung Santubong, serpihan emas dan tembikar tertanam di dalam tanah. Dahulu, siapakah yang tinggal di sini? Mengapakah kapal dari jauh singgah di muara ini?',
+    babak: [
+      { g: 'bab-10/04-santubong', dalam: [[0.15,0.8], [[38,14,20,14,0.05],[85,30,14,22,0.25],[45,60,30,22,0.8],[20,85,24,16,1]]], alt: 'Pedagang luar dan penduduk berjual beli di jeti Santubong', arah: 'Sebuah muara yang sibuk. Di manakah ini, dan pada zaman apa?', t: [
+        [32, 60, 'Santubong', 'Selamat datang ke Santubong! Kami membekalkan kapur barus, kayu laka dan lilin.'],
+        [46, 56, 'abad ketujuh', 'Pada abad ketujuh, inilah pusat perdagangan utama di Sarawak.'],
+        [35, 88, null, 'Lebah madu, lilin dan kulit penyu. Semuanya hasil dari hutan dan laut.'],
+        [87, 28, null, 'Kapal dagang dari jauh. Angin membawa mereka ke muara ini.']] },
+      { g: 'bab-10/08-emas-santubong', dalam: [[0.3,0.7], [[30,30,34,34,0.95],[56,40,14,24,0.9],[79,28,12,30,0.8],[94,55,12,24,0.9]]], alt: 'Pengkaji membersihkan objek emas dan serpihan tembikar di tapak cari gali', arah: 'Lebih seribu tahun kemudian, tanah yang sama digali. Apakah yang ditinggalkan?', t: [
+        [14, 81, 'T\'ang dan Sung', 'Serpihan tembikar zaman Dinasti T\'ang dan Sung. Ada hubungan dengan China!'],
+        [34, 71, 'Buddha', 'Objek emas ini berkaitan dengan agama Buddha.'],
+        [79, 32, null, 'Pelita ini milik pengkaji. Kerja mencari gali memerlukan kesabaran.']] },
+      { g: 'bab-10/07-batu-gambar', dalam: [[0.2,0.75], [[30,26,14,14,0.05],[62,50,26,44,0.55],[24,72,10,26,0.9],[35,70,9,24,0.9],[10,40,12,50,0.8]]], alt: 'Dua orang penjelajah menemukan batu berukir di dalam hutan', arah: 'Di dalam hutan, ada seseorang yang diukir pada batu. Kerajaan siapakah ini?', t: [
+        [60, 36, 'Batu Gambar', 'Ukiran manusia pada batu besar. Inilah Batu Gambar di Santubong.'],
+        [25, 58, 'Datu Merpati', 'Menurut cerita lama, Datu Merpati mengasaskan kerajaan di sini.'],
+        [35, 58, 'Sawaku', 'Nama kerajaannya Sawaku. Kuasanya di sekitar Sungai Sarawak.'],
+        [30, 24, null, 'Gunung itu masih memerhatikan segala-galanya.']] }],
+    ayat: ['Pada ', 'abad ketujuh', ', ', 'Santubong', ' menjadi pusat perdagangan utama di Sarawak. Pengkaji menemukan tembikar zaman Dinasti ', 'T\'ang dan Sung', ' serta objek emas berkaitan dengan agama ', 'Buddha', '. Ukiran pada ', 'Batu Gambar', ' menjadi bukti kewujudan kerajaan ', 'Sawaku', ' yang diasaskan oleh ', 'Datu Merpati', '.'],
+    palsu: { 'Tugau': 'Tugau mengasaskan kerajaan Melano di Sungai Retus pada abad ke-11.', 'Batu Berhala': 'Batu Berhala dijumpai di Samarahan dan dikaitkan dengan kerajaan Samadong.', 'Bukit Tengkorak': 'Bukit Tengkorak ialah pusat pembuatan tembikar di Semporna, Sabah.' },
+    akhir: 'Kamu memulihkan kisah kerajaan Sawaku', penting: 'Kerajaan ini tidak meninggalkan istana. Tetapi batu, emas dan serpihan tembikar membuktikan bahawa Sarawak sudah lama berhubung dengan dunia.' }
 };
-const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera' };
+const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera', besi: 'Besi', lilin: 'Lilin', sarang: 'Sarang burung', moko: 'Gendang gangsa' };
 /* bukan: hanya barang yang pasti tidak dikaitkan dengan tempat itu dalam bab ini, dan mesti ada dalam senarai ok tempat lain */
 const PERAHU = {
   5: { perlu: 4, leg: [
@@ -115,7 +134,13 @@ const PERAHU = {
     { n: 'Kedah', ok: ['gajah', 'gading', 'beras', 'garam'], bukan: ['timah', 'sirih', 'gaharu'], cerita: 'Di Lembah Bujang, pedagang tempatan dan luar bertemu. Kedah membekalkan <b>gajah</b> dan <b>gading</b>, serta memperdagangkan <b>beras</b> dan <b>garam</b>.' },
     { n: 'Perlis', ok: ['beras', 'timah'], bukan: ['gajah', 'sirih', 'gaharu', 'emas'], cerita: 'Di pertemuan cabang sungai di Kangar, pedagang berkumpul. Perlis menjual <b>beras</b> dan <b>bijih timah</b>.' },
     { n: 'Kelantan', ok: ['emas'], bukan: ['gajah', 'timah', 'sirih', 'garam'], cerita: 'Pangkalan Galoh di Sungai Kelantan bermaksud Pangkalan Permata. Dagangan utamanya ialah <b>emas</b>.' },
-    { n: 'Negeri Sembilan', ok: ['timah', 'sirih', 'gaharu', 'kapur'], bukan: ['gajah', 'garam', 'beras'], cerita: 'Pedagang Rembau berdagang dengan Johor dan Melaka. Barangnya ialah <b>bijih timah</b>, <b>sirih</b>, <b>kayu gaharu</b> dan <b>kapur barus</b>.' }] }
+    { n: 'Negeri Sembilan', ok: ['timah', 'sirih', 'gaharu', 'kapur'], bukan: ['gajah', 'garam', 'beras'], cerita: 'Pedagang Rembau berdagang dengan Johor dan Melaka. Barangnya ialah <b>bijih timah</b>, <b>sirih</b>, <b>kayu gaharu</b> dan <b>kapur barus</b>.' }] },
+  10: { perlu: 4, leg: [
+    { n: 'Chu-Po', ok: ['besi'], bukan: ['sarang', 'moko', 'tembikar'], cerita: 'Pada abad ketiga, pelabuhan Chu-Po di utara Sabah mengeksport <b>besi</b> ke Funan dan Champa.' },
+    { n: 'Santubong', ok: ['kapur', 'lilin'], bukan: ['sarang', 'moko'], cerita: 'Pada abad ketujuh, Santubong membekalkan <b>kapur barus</b> dan <b>lilin</b>. Pelabuhan ini juga membekalkan kayu laka, lebah madu dan kulit penyu.' },
+    { n: 'China', ok: ['tembikar'], bukan: ['kapur', 'besi', 'moko'], cerita: 'Dari China, datang <b>tembikar</b> zaman Dinasti T\'ang dan Sung. Serpihannya ditemukan di Santubong.' },
+    { n: 'Jawa', ok: ['moko'], bukan: ['sarang', 'besi', 'tembikar'], cerita: '<b>Gendang gangsa</b> Moko dibuat di Jawa. Gendang yang bernama Timbang Dayang ditemukan di Pulau Banggi, Sabah.' },
+    { n: 'Utara Sabah', ok: ['sarang'], bukan: ['moko', 'tembikar'], cerita: 'Sejak abad ke-15, Kesultanan Sulu meningkatkan perdagangan di sini. <b>Sarang burung</b> menarik pedagang China.' }] }
 };
 /* peta: ~ air, . tanah rata, b bukit, h hutan, I istana atau penempatan awal. laut: laluan kapal [y, x mula, x akhir].
    Zaman yang mempunyai peta sendiri bermula dengan tanah baharu dan bekalan awal. */
@@ -156,5 +181,14 @@ const NEGERI = {
     { t: '1282', tajuk: 'Ancaman dari luar', had: 5, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 8 pertahanan sebelum ancaman tiba.', capai: s => [['Pertahanan', s.tahan, 8]], musuh: 1,
       mula: 'Ratusan tahun berlalu. Siam dan Acheh mengancam Kedah. Bukit memberikan kedudukan yang baik untuk sebuah kota. Di manakah kamu akan bertahan?', akhir: 'Kota kamu cukup kuat. Dalam sejarah sebenar, Tunku Ahmad membuka Kota Siputih pada tahun 1282 untuk menghadapi ancaman Siam dan Acheh.', petua: 'Musuh sudah kelihatan! Kota di atas bukit memberikan pertahanan yang lebih tinggi.' },
     { t: '1735', tajuk: 'Ibu negeri baharu', had: 7, bina: ['sawah', 'pelabuhan', 'kota', 'balai'], m: 'Bina Balai Besar. Tambah pelabuhan dan sawah untuk membiayainya.', capai: s => [['Balai Besar', s.bil('balai'), 1]],
-      mula: 'Sultan Muhammad Jiwa Zainal Adilin Mu\'adzam Shah II mahu membina ibu negeri baharu. Sebuah Balai Besar diperlukan sebagai lambangnya.', akhir: 'Balai Besar sudah berdiri! Dalam sejarah sebenar, Balai Besar dibina pada tahun 1735 ketika Alor Setar diisytiharkan sebagai ibu negeri.', petua: 'Perbendaharaan belum mencukupi. Pelabuhan memberikan emas pada setiap giliran.' }] }
+      mula: 'Sultan Muhammad Jiwa Zainal Adilin Mu\'adzam Shah II mahu membina ibu negeri baharu. Sebuah Balai Besar diperlukan sebagai lambangnya.', akhir: 'Balai Besar sudah berdiri! Dalam sejarah sebenar, Balai Besar dibina pada tahun 1735 ketika Alor Setar diisytiharkan sebagai ibu negeri.', petua: 'Perbendaharaan belum mencukupi. Pelabuhan memberikan emas pada setiap giliran.' }] },
+  10: { tajuk: 'Bina Negeri: Sarawak', belajar: 'Muara sungai membawa pedagang, besi membawa kemajuan, dan rumah panjang menyatukan penduduk pedalaman. Setiap kawasan mempunyai cara hidupnya sendiri.', zaman: [
+    { t: 'Abad 7', tajuk: 'Muara Santubong', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
+      peta: ['~~~~~~~~', '~~b~~~~~', '.bb.~~..', '.b..~..h', '....~I..', '.h..~~..', '..h..~.h', 'hh...~~.'], laut: [[.5, .3, 7.6], [1.5, 3.4, 7.6]],
+      mula: 'Abad ketujuh. Sebuah gunung berdiri di tepi laut, dan sungai mengalir di kakinya. Datu Merpati melihat tempat yang sesuai untuk sebuah kerajaan. Kamu pembesarnya. Mulakan!', akhir: 'Kapal pertama sudah berlabuh. Dalam sejarah sebenar, Santubong menjadi pusat perdagangan utama di Sarawak pada abad ketujuh.', petua: 'Bina pelabuhan di tepi air dan sawah di tepi sungai.' },
+    { t: 'Abad 13', tajuk: 'Api di Santubong', had: 7, bina: ['sawah', 'pelabuhan', 'relau'], m: 'Bina dua relau besi dan kumpul 12 emas.', capai: s => [['Relau besi', s.bil('relau'), 2], ['Emas', s.emas, 12]],
+      mula: 'Enam ratus tahun berlalu. Kini, api menyala pada waktu malam. Penduduk belajar melebur bijih besi. Bantu mereka membina relau!', akhir: 'Relau kamu menyala! Dalam sejarah sebenar, industri peleburan bijih besi muncul di Santubong pada abad ke-13.', petua: 'Relau memerlukan emas dan beras. Tambah pelabuhan dahulu jika perbendaharaan kosong.' },
+    { t: 'Hulu', tajuk: 'Rumah panjang', had: 7, awal: [22, 6], bina: ['sawah', 'kota', 'panjang'], m: 'Bina satu rumah panjang dan kumpul 3 pertahanan.', capai: s => [['Rumah panjang', s.bil('panjang'), 1], ['Pertahanan', s.tahan, 3]],
+      peta: ['bbh..hbb', 'bh....hb', 'h..I...h', '.....~~~', '~~~~~~..', '...~....', 'h......h', 'bbh..hbb'], laut: [[4.5, .3, 5.6], [3.5, 5.4, 7.6]],
+      mula: 'Kita mudik ke pedalaman. Tiada pelabuhan di sini, jadi emas kamu terhad. Penduduk mengikut kata Tuai Rumah. Mereka mahu hidup di bawah satu bumbung yang selamat.', akhir: 'Rumah panjang kamu sudah siap. Dalam sejarah sebenar, rumah panjang dibina untuk keselamatan, pertahanan dan kerjasama. Kayu belian menjadi bahan utamanya.', petua: 'Emas tidak bertambah di hulu. Simpan 13 emas untuk rumah panjang dan kota.' }] }
 };

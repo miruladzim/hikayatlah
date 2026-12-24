@@ -185,6 +185,25 @@ const pilihan = (butang, panel, data) => {
   buka(0);
 };
 
+/* Gambar kecil dengan teks, untuk panel pilihan() */
+const buku = (g, t) => `<div class="buku"><img src="${M}${g}-kecil.webp" alt="" loading="lazy"><div>${t}</div></div>`;
+
+/* Permainan soal satu per satu, dengan rak keputusan */
+const siri = (w, S, pilih, tajuk, kiraan, akhir, ulang) => {
+  const mula = (i, betul, sudah) => {
+    const rak = `<div class="langkah" role="img" aria-label="${sudah.length} daripada ${S.length} selesai">${S.map((_, j) => `<i class="${j === i ? 'kini' : j < sudah.length ? sudah[j] ? 'ya' : 'tak' : ''}"></i>`).join('')}</div>`;
+    if (i === S.length) { w.innerHTML = `${rak}<h3>${akhir(betul, S.length)}</h3><div class="baris"><button class="butang">${ulang}</button></div>`; w.querySelector('.butang').onclick = () => mula(0, 0, []); return; }
+    const [s, b, x] = S[i], p = pilih(S[i]);
+    w.innerHTML = `${rak}<p class="nota">${kiraan} ${i + 1} daripada ${S.length}</p><h3>${s}</h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p>`;
+    soalan(w.querySelector('.pilihan'), p, p.indexOf(b), ok => {
+      const m = w.querySelector('.maklum'); m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${ok ? 'Tepat!' : tajuk(b)}</b>${x}`;
+      const n = document.createElement('button'); n.className = 'butang'; n.textContent = i + 1 < S.length ? 'Seterusnya' : 'Lihat keputusan'; m.after(n); n.focus({ preventScroll: true });
+      n.onclick = () => mula(i + 1, betul + ok, [...sudah, ok]);
+    });
+  };
+  mula(0, 0, []);
+};
+
 /* Gambar untuk diteroka: kamera mendekati titik yang dipilih. titik: [[x%, y%, tajuk, teks], ...] */
 const teroka = (bekas, gambar, alt, titik) => {
   bekas.className = 'teroka';
@@ -481,7 +500,7 @@ const subLaman = () => {
     $('kemajuan').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
     let kini = -1; bhg.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * .45) kini = i; });
     if (kini >= 0 && kini !== akhir) { akhir = kini; simpan('tempat', { ...ambil('tempat', {}), [KOD]: [pautan[kini].hash, pautan[kini].textContent] }); }
-    pautan.forEach((a, i) => { if (a.classList.toggle('aktif', i === kini) && a.offsetLeft) a.parentNode.scrollLeft = a.offsetLeft - 60; });
+    pautan.forEach((a, i) => { if (a.classList.toggle('aktif', i === kini) && a.offsetLeft) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 60; });
   };
   addEventListener('scroll', tatal, { passive: true }); tatal();
 };

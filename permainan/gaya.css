@@ -38,3 +38,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
   ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
   ::view-transition-new(root) { animation: tiba .34s cubic-bezier(.2, .7, .2, 1) both; mix-blend-mode: normal; }
 }
+.atas [aria-pressed=false] { opacity: .6; text-decoration: line-through; }
+@media (max-width: 520px) { .atas .keadaan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .atas h1 { font-size: 15px; } }

@@ -311,7 +311,7 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 .tangga li:nth-child(2) { --n: 1; } .tangga li:nth-child(3) { --n: 2; } .tangga li:nth-child(4) { --n: 3; } .tangga li:nth-child(5) { --n: 4; } .tangga li:nth-child(6) { --n: 5; } .tangga li:nth-child(7) { --n: 6; }
 .rak.lapan { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rak.lapan i { aspect-ratio: 2; }
 @media (max-width: 1000px) { .ruang i { font-size: 12.5px; padding: 2px; } }
-@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .pintu.besar h3 { font-size: 25px; } .pintu.besar div { padding-inline: 14px; } }
+@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .pintu.besar h3 { font-size: 25px; } .pintu.besar div { padding-inline: 14px; } }
 @media (min-width: 641px) and (max-width: 999px) { .pintu.besar a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .muat { grid-template-columns: minmax(0, 1fr); } .ruang i { min-height: 60px; font-size: 12.5px; } .tangga li { margin-left: calc((var(--n, 0)) * 3.5%); padding: 10px 14px; } }
 
@@ -413,6 +413,12 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 .menara .ada { border: 2px solid var(--emas); background: var(--songket); color: var(--krim); animation: jatuh .45s var(--lompat); } .menara .ada b { color: var(--emas-muda); } .menara li:last-child.ada { background: #8a2f1c; }
 .runtuh .menara li { transform: translateY(70px) rotate(-9deg); opacity: .28; } .runtuh .menara li:nth-child(even) { transform: translate(24px, 84px) rotate(12deg); } .runtuh .menara li:last-child { transform: none; opacity: .25; background: none; border-style: dashed; color: transparent; }
 .tanya-takhta { display: grid; gap: 14px; } .serang.dua-kad { grid-template-columns: 1fr 1fr; } @media (max-width: 640px) { .serang.dua-kad { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bab 10: peta tinta di atas kertas soalan */.peta-tinta { position: relative; } .peta-tinta svg { display: block; width: 100%; height: auto; } .peta-tinta .darat { fill: #dcbf87; stroke: #231c17; stroke-width: 2; stroke-linejoin: round; } .peta-tinta .sungai { fill: none; stroke: #1f6474; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .peta-tinta .tunjuk { fill: none; stroke: #231c17; stroke-width: 1; stroke-dasharray: 3 3; }
+.peta-tinta text { font: 700 17px var(--teks); fill: #231c17; } .peta-tinta .laut { font-weight: 500; font-style: italic; fill: #1f6474; } .peta-tinta .nama { fill: #fff; text-anchor: middle; font-size: 18px; pointer-events: none; }
+.peta-tinta button { position: absolute; transform: translate(-50%, -50%); min-width: 38px; height: 38px; padding: 0 9px; border: 2px solid #231c17; border-radius: 19px; background: #fff7e6; color: #231c17; font-weight: 700; } .peta-tinta button:hover:enabled { background: #e2a03a; } .peta-tinta .jumpa { background: #1d5c3a; border-color: #1d5c3a; color: #fff; opacity: 1; z-index: 1; } .peta-tinta .goyang { animation: geleng-titik .4s; } @keyframes geleng-titik { 25% { margin-left: -7px; } 75% { margin-left: 7px; } }
+.zon { cursor: pointer; stroke: #f8ecd8; stroke-width: 2; stroke-linejoin: round; transition: opacity .25s; } .z1 { fill: #1f6474; } .z2 { fill: #8f3a22; } .z3 { fill: #7d5a12; } .z4 { fill: #3c6238; } .zon:hover, .zon:focus-visible { opacity: .85; outline: 0; stroke: #231c17; stroke-width: 4; } .zon[aria-pressed=true] { stroke: #231c17; stroke-width: 4; } .peta-tinta .gunung { fill: #f8ecd8; pointer-events: none; }
+[data-bab="t2-bab-10"] .tahun::before { content: "Abad ke-"; font-size: .4em; }
 
 /* Semasa data bab dimuatkan, kaki halaman menunggu di bawah skrin supaya kandungan tidak melompat */.memuat main { min-height: 100svh; }
 
