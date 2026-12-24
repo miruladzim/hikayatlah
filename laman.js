@@ -57,16 +57,23 @@ const muatData = kod => window.SOALAN?.[kod] ? Promise.resolve() : skrip(`data/$
 /* Baris lima tingkatan. f(t) dipanggil apabila tingkatan ditukar. */
 const barisTingkatan = (bekas, kini, f) => {
   bekas.className = 'tingkat'; bekas.setAttribute('role', 'group'); bekas.setAttribute('aria-label', 'Pilih tingkatan');
-  bekas.innerHTML = '<span>Tingkatan</span>' + Object.keys(TINGKATAN).map(t => `<button aria-label="Tingkatan ${t}" aria-pressed="${+t === kini}">${t}</button>`).join('');
-  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => halus(() => { tekan(bekas, i); f(i + 1); }); });
+  bekas.innerHTML = '<span>Tingkatan</span><div class="petak">' + Object.keys(TINGKATAN).map(t => `<button aria-label="Tingkatan ${t}" aria-pressed="${+t === kini}">${t}</button>`).join('') + '</div>';
+  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => halus(() => { tekan(bekas.lastChild, i); f(i + 1); }); });
 };
 /* Pilihan tingkatan dan bab pada halaman yang dikongsi: Tonton, Radio dan Latihan */
 const pilihBab = bekas => {
   bekas.className = 'tukar'; bekas.setAttribute('role', 'navigation'); bekas.setAttribute('aria-label', 'Pilih tingkatan dan bab');
-  bekas.innerHTML = '<div></div><div class="tab"></div>';
-  const lukis = t => { bekas.lastChild.innerHTML = siapDalam(t).map(k => `<a href="?bab=${k}" ${k === KOD ? 'aria-current="page"' : ''}>Bab ${BAB[k].no}: ${BAB[k].pendek}</a>`).join('') || `<p>Akan datang. Kandungan Tingkatan ${t} sedang disediakan. <a href="tingkatan.html?t=${t}">Lihat senarai bab</a></p>`; };
-  barisTingkatan(bekas.firstChild, BAB[KOD].t, lukis); lukis(BAB[KOD].t);
-  const kini = bekas.querySelector('[aria-current]'); if (kini) bekas.lastChild.scrollLeft = kini.offsetLeft - bekas.lastChild.offsetLeft - 60;   /* bab semasa sentiasa kelihatan */
+  bekas.innerHTML = '<div></div><div class="tingkat"></div><p class="nama-bab"></p>';
+  const [atas, baris, nama] = bekas.children, tajuk = k => `Bab ${BAB[k].no}: ${BAB[k].pendek}`;
+  const lukis = t => {
+    const siap = siapDalam(t), sebut = k => { nama.textContent = k ? tajuk(k) : 'Pilih nombor bab'; }, asal = siap.includes(KOD) ? KOD : '';
+    baris.hidden = !siap.length;
+    baris.innerHTML = `<span>Bab</span><div class="petak">${siap.map(k => `<a href="?bab=${k}" aria-label="${tajuk(k)}" ${k === KOD ? 'aria-current="page"' : ''}>${BAB[k].no}</a>`).join('')}</div>`;
+    if (!siap.length) { nama.innerHTML = `Tingkatan ${t} akan datang. <a href="tingkatan.html?t=${t}">Lihat senarai bab</a>`; return; }
+    sebut(asal);
+    baris.querySelectorAll('a').forEach((a, i) => { a.onpointerenter = a.onfocus = () => sebut(siap[i]); a.onpointerleave = a.onblur = () => sebut(asal); });   /* nama bab muncul sebelum ditekan */
+  };
+  barisTingkatan(atas, BAB[KOD].t, lukis); lukis(BAB[KOD].t);
 };
 /* Halaman yang memerlukan data bab. Menu dan pemilih dilukis dahulu, supaya pelajar tidak tersangkut jika data gagal dimuatkan. */
 const tiadaData = () => {
