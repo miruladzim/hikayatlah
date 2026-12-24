@@ -194,7 +194,7 @@
     const m = w.querySelector('.maklum'), r = w.querySelector('.ruang');
     w.querySelectorAll('.barang button').forEach((b, i) => b.onclick = () => {
       const [nama, ok, x, pendek] = brg[i]; b.disabled = true; b.className = ok ? 'betul' : 'salah';
-      if (ok) { r.children[ada].textContent = pendek || nama; r.children[ada++].className = 'isi'; r.setAttribute('aria-label', `${ada} daripada 5 barang dimuatkan`); } else silap++;
+      if (ok) { r.children[ada].textContent = pendek || nama; r.children[ada++].className = 'muatan'; r.setAttribute('aria-label', `${ada} daripada 5 barang dimuatkan`); } else silap++;
       m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${nama}</b>${x}`;
       if (ada < 5) return;
       w.querySelector('img').src = `${M}10-alat-kebesaran-kecil.webp`;

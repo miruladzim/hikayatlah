@@ -385,7 +385,7 @@ button, a, input, summary { touch-action: manipulation; -webkit-tap-highlight-co
 .muat .adegan { position: relative; } .muat .adegan img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
 .ruang { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; padding: 10px; background: var(--songket-tua); border: 3px solid var(--emas); }
 .ruang i { display: grid; place-items: center; min-height: 74px; padding: 4px; border: 2px dashed #8d6a3a; font-style: normal; font-weight: 700; font-size: 14px; line-height: 1.15; text-align: center; color: var(--songket-tua); overflow-wrap: anywhere; }
-.ruang .isi { border: 2px solid var(--emas-muda); background: var(--emas); animation: jatuh .45s cubic-bezier(.3, 1.4, .5, 1); }
+.ruang .muatan { border: 2px solid var(--emas-muda); background: var(--emas); animation: jatuh .45s cubic-bezier(.3, 1.4, .5, 1); }
 .barang { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .barang button { min-height: 50px; padding: 8px 18px; border: 2px solid var(--songket); border-radius: 4px; background: rgb(255 255 255 / .55); font-weight: 700; } .barang button:hover:enabled { background: #fff; }
 .barang .betul { background: #1f6b4a; border-color: #1f6b4a; color: #fff; } .barang .salah { opacity: .6; text-decoration: line-through; } .barang button:disabled { cursor: default; }
@@ -395,5 +395,13 @@ button, a, input, summary { touch-action: manipulation; -webkit-tap-highlight-co
 .tangga li:nth-child(2) { --n: 1; } .tangga li:nth-child(3) { --n: 2; } .tangga li:nth-child(4) { --n: 3; } .tangga li:nth-child(5) { --n: 4; } .tangga li:nth-child(6) { --n: 5; } .tangga li:nth-child(7) { --n: 6; }
 .rak.lapan { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rak.lapan i { aspect-ratio: 2; }
 @media (max-width: 1000px) { .ruang i { font-size: 12.5px; padding: 2px; } }
-@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pintu.besar h3 { font-size: 29px; } }
 @media (max-width: 760px) { .muat { grid-template-columns: minmax(0, 1fr); } .ruang i { min-height: 60px; font-size: 12.5px; } .tangga li { margin-left: calc((var(--n, 0)) * 3.5%); padding: 10px 14px; } }
+
+/* Bab 8: sembilan negeri dan bunga emas */
+.ruang.sembilan { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; } .ruang.sembilan i { font-size: 17px; padding: 6px; }
+.pokok { display: grid; gap: 16px; } .pokok .kebun { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; padding: 16px; background: var(--songket-tua); border: 3px solid var(--emas); }
+.pokok svg { width: 100%; color: #5b3a2a; transition: color .35s, transform .35s var(--lompat, ease); } .pokok .ada { color: var(--emas); transform: scale(1.06); }
+.pokok output { font: 700 clamp(30px, 4vw, 44px)/1.1 var(--tajuk); color: var(--merah); }
+@media (max-width: 760px) { .ruang.sembilan i { font-size: 14px; } .pokok .kebun { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 12px; } }
+@media (max-width: 760px) { .rak.lapan i { aspect-ratio: 1.45; } }
