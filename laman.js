@@ -15,7 +15,8 @@ const ambil = (k, asal) => { try { return JSON.parse(localStorage.getItem('js-' 
 /* Bab yang sudah siap. Bab semasa: data-bab pada <html>, kemudian ?bab= pada alamat, kemudian bab terakhir yang dibuka. */
 const BAB = {
   5: { nama: 'Kesultanan Melayu Melaka', pendek: 'Melaka', tanya: 'Mengapakah kota sehebat ini jatuh?', radio: 'Kota yang Tidak Pernah Tidur', tempoh: 394, kulit: '33-empayar-melaka' },
-  6: { nama: 'Kesultanan Johor Riau', pendek: 'Johor Riau', tanya: 'Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat?', radio: 'Kerajaan yang Enggan Mati', tempoh: 392, kulit: '19-pelabuhan-riau' }
+  6: { nama: 'Kesultanan Johor Riau', pendek: 'Johor Riau', tanya: 'Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat?', radio: 'Kerajaan yang Enggan Mati', tempoh: 392, kulit: '19-pelabuhan-riau' },
+  7: { nama: 'Kesultanan Pahang, Perak, Terengganu dan Selangor', pendek: 'Empat Takhta', tanya: 'Apabila sebuah kota jatuh, ke manakah warisannya pergi?', radio: 'Empat Takhta, Satu Warisan', tempoh: 390, kulit: '01-empat-perahu' }
 };
 const NO = [document.documentElement.dataset.bab, new URLSearchParams(location.search).get('bab'), ambil('bab', 5), 5].map(Number).find(n => BAB[n]);
 if (!document.documentElement.dataset.utama) simpan('bab', NO);

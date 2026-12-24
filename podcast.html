@@ -44,10 +44,11 @@
   kepalaLaman('podcast.html'); simpan('radio-tutup', false);
   const E = {
     5: ['Awang', 'Aina dan Zul membawa kamu ke pelabuhan yang didatangi pedagang dari seluruh dunia. Di sebalik kemegahannya, ada satu misteri. Bagaimanakah kota sehebat itu boleh jatuh?', '1'],
-    6: ['Melur', 'Kotanya dibakar dan rajanya diburu. Tetapi kerajaan ini asyik bangun semula. Ikut Aina dan Zul mudik ke sungai yang sempit, naik kapal Belanda, dan masuk ke pelabuhan dengan ratusan kapal.', '2']
+    6: ['Melur', 'Kotanya dibakar dan rajanya diburu. Tetapi kerajaan ini asyik bangun semula. Ikut Aina dan Zul mudik ke sungai yang sempit, naik kapal Belanda, dan masuk ke pelabuhan dengan ratusan kapal.', '2'],
+    7: ['Puteh', 'Dua orang pembesar meredah laut untuk mencari seorang putera raja. Ikut Aina dan Zul ke empat takhta baharu, dan dengar bagaimana pedang, nobat dan sebuah cap menghidupkan semula warisan Melaka.', '3']
   }[NO];
   pilihBab($('tukar')); $('tajuk').textContent = BAB[NO].radio; $('watak').textContent = E[0]; $('cerita').textContent = E[1]; $('episod').textContent = `Episod ${E[2]}, Tingkatan 2 Bab ${NO}`; $('kedudukan').max = BAB[NO].tempoh;
-  const GB = { 5: ['33-empayar-melaka', '08-kampung-nelayan', '19-ramai-bahasa', '15-kapal-berdatangan', '34-pembesar-bertelagah', '45-perahu-berapi', '40-kota-jatuh', '44-giliran-kamu'], 6: ['19-pelabuhan-riau', '03-raja-ali', '09-sungai-sempit', '13-tiga-segi', '24-orang-laut', '26-tun-seri-lanang', '30-raja-kechil', '34-murid-sungai'] }[NO];
+  const GB = { 5: ['33-empayar-melaka', '08-kampung-nelayan', '19-ramai-bahasa', '15-kapal-berdatangan', '34-pembesar-bertelagah', '45-perahu-berapi', '40-kota-jatuh', '44-giliran-kamu'], 6: ['19-pelabuhan-riau', '03-raja-ali', '09-sungai-sempit', '13-tiga-segi', '24-orang-laut', '26-tun-seri-lanang', '30-raja-kechil', '34-murid-sungai'], 7: ['01-empat-perahu', '03-armada-pahang', '08-merentas-selat', '10-alat-kebesaran', '14-lapan-puluh-pengiring', '21-nobat', '31-misa-melayu', '36-murid-muzium'] }[NO];
   $('siaran').insertAdjacentHTML('afterbegin', GB.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));
   fetch(`media/podcast-bab-${NO}.json`).then(r => r.json()).then(d => {
     const T = d.tempoh, B = d.bahagian, gbr = [...$('siaran').querySelectorAll('img')];
