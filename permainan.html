@@ -15,9 +15,12 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=431a0c86">
+<link rel="stylesheet" href="style.css?v=3397fe71">
+<script src="kandungan.js?v=3397fe71"></script>
+<script src="laman.js?v=3397fe71"></script>
 </head>
 <body>
+<script>kepalaLaman('permainan.html')</script>
 <main>
 <section class="jalur kain"><div class="isi">
   <div class="kepala"><h1>Balai permainan</h1><p><span id="nama-bab"></span> Belajar sambil bermain, supaya kisahnya kekal dalam ingatan.</p></div>
@@ -27,12 +30,10 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=431a0c86"></script>
-<script src="laman.js?v=431a0c86"></script>
-<script src="permainan/aras.js?v=431a0c86"></script>
+<script src="permainan/aras.js?v=3397fe71"></script>
 <script>
 {
-  kepalaLaman('permainan.html'); pilihBab($('tukar'));
+ pilihBab($('tukar'));
   const b = BAB[KOD]; $('nama-bab').textContent = `Tingkatan ${b.t}, Bab ${b.no}: ${b.nama}.`;
   $('main').innerHTML = PERMAINAN.filter(([j]) => permainanBab(KOD).includes(j)).map(([j, n, t, l, m]) => {
     const u = `permainan/${j}.html?bab=${KOD}`, tajuk = j === 'kes' ? KES[b.no].tajuk : j === 'negeri' ? NEGERI[b.no].tajuk : n, sudah = mainSelesai(j, KOD);

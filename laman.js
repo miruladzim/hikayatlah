@@ -2,6 +2,21 @@
 const $ = id => document.getElementById(id);
 const tekan = (bekas, k) => bekas.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Tukar isi halaman dengan lembut. Butang kekal boleh ditekan sepanjang masa. */
+const halus = f => { f(); if (!tenang) document.querySelector('main').animate([{ opacity: .3 }, {}], { duration: 260, easing: 'ease-out' }); };
+/* Pelayar mengabaikan sentuhan semasa peralihan antara halaman (lihat style.css). Tamatkan peralihan dan teruskan sentuhan itu. */
+addEventListener('pagereveal', e => {
+  const v = e.viewTransition; if (!v) return;
+  const terus = k => { if (k.target !== document.documentElement) return; v.skipTransition(); requestAnimationFrame(() => document.elementFromPoint(k.clientX, k.clientY)?.closest('a, button')?.click()); };
+  addEventListener('click', terus); v.finished.finally(() => removeEventListener('click', terus));
+});
+/* Gambar yang baru tiba muncul perlahan-lahan, bukan tiba-tiba */
+if (!tenang) addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.loading === 'lazy') e.target.animate([{ opacity: 0 }, {}], { duration: 380, easing: 'ease-out' }); }, true);
+/* Halaman seterusnya mula diambil sebaik sahaja pautan disentuh, supaya ia terbuka lebih cepat (lihat sw.js) */
+if ('serviceWorker' in navigator && !navigator.connection?.saveData) for (const jenis of ['pointerover', 'pointerdown']) addEventListener(jenis, e => {
+  const a = e.target.closest?.('a[href]'), ke = a?.href.split('#')[0];
+  if (a?.origin === location.origin && ke !== location.href.split('#')[0]) navigator.serviceWorker.controller?.postMessage({ awal: ke });
+}, { passive: true });
 const ikon = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 const garis = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const IKON = {
@@ -35,6 +50,7 @@ const M = BAB[KOD].media;
 const TK = () => TINGKATAN[ambil('tingkatan')] ? +ambil('tingkatan') : BAB[TERAKHIR || BAB_ASAL].t;
 /* Skrip yang dimuatkan kemudian menggunakan versi yang sama dengan laman.js */
 const VERSI_LAMAN = new URL(document.currentScript.src).search;
+const ASAS_LAMAN = new URL('.', document.currentScript.src);
 const skrip = src => new Promise((ya, tidak) => { const s = document.createElement('script'); s.src = src + VERSI_LAMAN; s.onload = ya; s.onerror = tidak; document.body.append(s); });
 const muatData = kod => window.SOALAN?.[kod] ? Promise.resolve() : skrip(`data/${kod}.js`);
 
@@ -42,7 +58,7 @@ const muatData = kod => window.SOALAN?.[kod] ? Promise.resolve() : skrip(`data/$
 const barisTingkatan = (bekas, kini, f) => {
   bekas.className = 'tingkat'; bekas.setAttribute('role', 'group'); bekas.setAttribute('aria-label', 'Pilih tingkatan');
   bekas.innerHTML = '<span>Tingkatan</span>' + Object.keys(TINGKATAN).map(t => `<button aria-label="Tingkatan ${t}" aria-pressed="${+t === kini}">${t}</button>`).join('');
-  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { tekan(bekas, i); f(i + 1); }; });
+  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => halus(() => { tekan(bekas, i); f(i + 1); }); });
 };
 /* Pilihan tingkatan dan bab pada halaman yang dikongsi: Tonton, Radio dan Latihan */
 const pilihBab = bekas => {
@@ -61,9 +77,9 @@ const tiadaData = () => {
   t.insertAdjacentHTML('afterend', `<div class="lembar tulis" role="status"><h2>Bab ${BAB[KOD].no} belum ada dalam peranti ini</h2><p>Sambungkan internet, kemudian cuba lagi. Bab yang pernah kamu buka masih boleh digunakan.</p><button class="butang">Cuba lagi</button></div>`);
   t.nextElementSibling.querySelector('button').onclick = () => location.reload();
 };
-const halamanBab = (kini, isi, ...lagi) => {
-  kepalaLaman(kini); pilihBab($('tukar'));
-  lagi.reduce((p, s) => p.then(() => skrip(s)), muatData(KOD)).then(() => { simpan('bab', KOD); isi(); }, tiadaData);
+const halamanBab = (isi, ...lagi) => {
+  document.body.classList.add('memuat'); pilihBab($('tukar'));
+  lagi.reduce((p, s) => p.then(() => skrip(s)), muatData(KOD)).then(() => { simpan('bab', KOD); isi(); }, tiadaData).finally(() => document.body.classList.remove('memuat'));
 };
 /* Kad bab yang siap, dengan rekod pelajar */
 const rakBab = (bekas, t) => {
@@ -268,47 +284,96 @@ const kisahGambar = (bekas, babak) => {
   pergi(0);
 };
 
-/* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat. */
-const radio = (() => {
-  const a = new Audio(), dengar = new Set();
-  const ep = /podcast/.test(location.pathname) && adaRadio(KOD) ? KOD : adaRadio(ambil('episod')) ? ambil('episod') : BAB_ASAL, EP = BAB[ep].media + 'radio', KUNCI = 'radio-' + ep;
-  let muzik = ambil('muzik', true), mula = false, simpanan = 0;
+/* Radio: satu audio untuk semua halaman. Kedudukan diingat, dan muzik boleh dimatikan tanpa kehilangan tempat.
+   Semasa radio berbunyi, halaman seterusnya dibuka dalam bingkai di atas halaman ini (lihat bukaBingkai), supaya bunyinya tidak terputus.
+   Enjin ini hidup dalam halaman luar sahaja. Halaman dalam bingkai menggunakannya melalui `radio`. */
+const LUAR = (() => { try { return window.frameElement?.id === 'bingkai-laman' ? window.parent : null; } catch { return null; } })();
+const enjinRadio = () => {
+  const a = new Audio(), kunci = () => 'radio-' + e.ep; let pemasa;
   a.preload = 'none';
-  const maklum = () => dengar.forEach(f => f());
-  const sumber = t => {
-    a.src = EP + (muzik ? '' : '-suara') + '.mp3';
-    a.playbackRate = ambil('laju', 1); a.defaultPlaybackRate = a.playbackRate;
-    if (t > 0) a.addEventListener('loadedmetadata', () => { a.currentTime = t; }, { once: true });
-    mula = true;
+  const e = {
+    a, ep: '', muzik: ambil('muzik', true), mula: false, simpanan: 0, dengar: new Set(),
+    maklum() { for (const f of e.dengar) f(); },
+    sumber(t) {
+      a.src = new URL(`${BAB[e.ep].media}radio${e.muzik ? '' : '-suara'}.mp3`, ASAS_LAMAN).href;
+      a.playbackRate = a.defaultPlaybackRate = ambil('laju', 1);
+      if (t > 0) a.addEventListener('loadedmetadata', () => { a.currentTime = t; }, { once: true });
+      e.mula = true;
+    },
+    pilih(ep) {
+      if (e.ep === ep) return;
+      a.pause(); e.mula = false; e.ep = ep; e.simpanan = ambil(kunci(), 0);
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio Jendela', album: `Tingkatan ${BAB[ep].t}, Bab ${BAB[ep].no}`, artwork: [{ src: new URL(`${BAB[ep].media}${BAB[ep].kulit}-kecil.webp`, ASAS_LAMAN).href, sizes: '800x450', type: 'image/webp' }] });
+    },
+    masa: () => e.mula ? (a.readyState ? a.currentTime : e.simpanan) : ambil(kunci(), 0),
+    main() { simpan('episod', e.ep); if (!e.mula) { e.simpanan = ambil(kunci(), 0); e.sumber(e.simpanan); } if (a.ended) a.currentTime = 0; return a.play().catch(() => {}); },
+    ke(t) { e.simpanan = Math.max(0, t); if (e.mula && a.readyState) a.currentTime = e.simpanan; else e.sumber(e.simpanan); simpan(kunci(), e.simpanan); e.maklum(); },
+    tukarMuzik() { const t = e.masa(), jalan = !a.paused; e.muzik = !e.muzik; simpan('muzik', e.muzik); if (e.mula) { e.simpanan = t; e.sumber(t); if (jalan) a.play().catch(() => {}); } e.maklum(); },
+    laju(x) { simpan('laju', x); a.playbackRate = x; e.maklum(); },
+    tidurkan(ms, siap) { clearTimeout(pemasa); if (ms) pemasa = setTimeout(() => { a.pause(); siap(); }, ms); }
   };
+  a.ontimeupdate = () => { if (e.mula && a.currentTime) { e.simpanan = a.currentTime; simpan(kunci(), Math.floor(a.currentTime)); } e.maklum(); };
+  a.onplay = a.onpause = a.onplaying = a.onwaiting = e.maklum; a.onerror = () => { a.pause(); e.maklum(); }; a.onended = () => { simpan(kunci(), 0); e.maklum(); };
+  if ('mediaSession' in navigator) [['play', e.main], ['pause', () => a.pause()], ['seekbackward', () => e.ke(e.masa() - 15)], ['seekforward', () => e.ke(e.masa() + 15)]].forEach(([n, f]) => navigator.mediaSession.setActionHandler(n, f));
+  return e;
+};
+const ENJIN = LUAR?.enjinJendela || (window.enjinJendela = enjinRadio());
+const radio = (() => {
+  const E = ENJIN, a = E.a, dengar = new Set();
+  /* Halaman radio mengawal episod babnya sendiri. Halaman lain mengawal episod yang sedang atau terakhir dimainkan. */
+  const sendiri = /podcast/.test(location.pathname) && adaRadio(KOD) ? KOD : '';
+  if (!E.mula) E.pilih(sendiri || (adaRadio(ambil('episod')) ? ambil('episod') : BAB_ASAL));
+  const ep = () => sendiri || E.ep, milik = () => E.ep === ep(), maklum = () => dengar.forEach(f => f());
+  E.dengar.add(maklum); addEventListener('pagehide', () => E.dengar.delete(maklum)); addEventListener('pageshow', () => { E.dengar.add(maklum); maklum(); });
   const r = {
-    audio: a, pantau: f => { dengar.add(f); f(); }, get muzik() { return muzik; },
-    get masa() { return mula ? (a.readyState ? a.currentTime : simpanan) : ambil(KUNCI, 0); },
-    ep, get kedudukan() { return ambil(KUNCI, 0); },
-    main() { simpan('episod', ep); if (!mula) { simpanan = ambil(KUNCI, 0); sumber(simpanan); } if (a.ended) a.currentTime = 0; document.querySelectorAll('.pemain video').forEach(v => v.pause()); return a.play().catch(() => {}); },
-    henti() { a.pause(); }, togol() { a.paused ? r.main() : a.pause(); },
-    ke(t) { simpanan = Math.max(0, t); if (!mula) sumber(simpanan); else if (a.readyState) a.currentTime = simpanan; else sumber(simpanan); simpan(KUNCI, simpanan); maklum(); },
-    tukarMuzik() { const t = r.masa, jalan = !a.paused; muzik = !muzik; simpan('muzik', muzik); if (mula) { simpanan = t; sumber(t); if (jalan) a.play().catch(() => {}); } maklum(); },
-    laju(x) { simpan('laju', x); a.playbackRate = x; maklum(); }
+    get ep() { return ep(); }, pantau: f => { dengar.add(f); f(); }, get muzik() { return E.muzik; },
+    audio: { get paused() { return !milik() || a.paused; }, get readyState() { return milik() ? a.readyState : 0; }, get playbackRate() { return a.playbackRate; }, get currentTime() { return milik() ? a.currentTime : 0; }, get src() { return a.src; } },
+    get masa() { return milik() ? E.masa() : ambil('radio-' + ep(), 0); }, get kedudukan() { return ambil('radio-' + ep(), 0); },
+    main() { document.querySelectorAll('.pemain video').forEach(v => v.pause()); E.pilih(ep()); return E.main(); },
+    henti() { if (milik()) a.pause(); }, togol() { r.audio.paused ? r.main() : a.pause(); },
+    ke(t) { E.pilih(ep()); E.ke(t); }, tukarMuzik() { E.tukarMuzik(); }, laju(x) { E.laju(x); }, tidurkan(ms, siap) { E.tidurkan(ms, siap); }
   };
-  a.ontimeupdate = () => { if (a.currentTime) { simpanan = a.currentTime; simpan(KUNCI, Math.floor(a.currentTime)); } maklum(); };
-  a.onplay = a.onpause = maklum; a.onended = () => { simpan(KUNCI, 0); maklum(); };
-  if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio Jendela', album: `Tingkatan ${BAB[ep].t}, Bab ${BAB[ep].no}`, artwork: [{ src: `${BAB[ep].media}${BAB[ep].kulit}-kecil.webp`, sizes: '800x450', type: 'image/webp' }] });
-    [['play', () => r.main()], ['pause', () => a.pause()], ['seekbackward', () => r.ke(r.masa - 15)], ['seekforward', () => r.ke(r.masa + 15)]].forEach(([n, f]) => navigator.mediaSession.setActionHandler(n, f));
-  }
   return r;
 })();
+/* Radio tanpa putus: pautan yang ditekan semasa radio berbunyi dibuka dalam bingkai penuh, sementara halaman ini terus memainkan audio.
+   Alamat, tajuk dan butang kembali tetap berfungsi seperti biasa. */
+const bukaBingkai = (url, baharu = true) => {
+  let b = $('bingkai-laman'), kembali = false;
+  if (b) { b.contentWindow.location.replace(url); return; }
+  if (baharu) history.pushState({ bingkai: 1 }, '', url);
+  b = document.createElement('iframe'); b.id = 'bingkai-laman'; b.title = 'Jendela Sejarah'; b.allow = 'autoplay; fullscreen; web-share'; b.allowFullscreen = true; b.src = url;
+  document.querySelectorAll('video').forEach(v => v.pause());
+  /* Dipanggil oleh laman.js di dalam bingkai sebaik sahaja halamannya sedia, dan sekali lagi apabila semuanya dimuatkan */
+  const selaras = window.selarasBingkai = () => {
+    const d = b.contentWindow, u = d?.location.href; if (!u || u === 'about:blank') return;
+    if (!b.classList.contains('sedia')) { b.classList.add('sedia'); document.documentElement.classList.add('berbingkai'); b.focus(); }
+    if (history.state?.bingkai && u !== location.href) history.replaceState({ bingkai: 1 }, '', u);
+    document.title = d.document.title;
+    /* Permainan mempunyai bunyi sendiri. Radio berehat, kemudian bersambung apabila pelajar keluar daripadanya. */
+    const main = /\/permainan\//.test(d.location.pathname);
+    if (main && !ENJIN.a.paused) { kembali = true; ENJIN.a.pause(); } else if (!main && kembali) { kembali = false; ENJIN.main(); }
+  };
+  b.onload = selaras; b.dataset.tajuk = document.title; document.body.append(b);
+};
+const tutupBingkai = () => { const b = $('bingkai-laman'); if (!b) return; document.title = b.dataset.tajuk; b.remove(); document.documentElement.classList.remove('berbingkai'); ENJIN.maklum(); };
+if (LUAR) addEventListener('DOMContentLoaded', () => LUAR.selarasBingkai?.());
+else addEventListener('popstate', e => { if (!e.state?.bingkai) tutupBingkai(); else if (!$('bingkai-laman')) bukaBingkai(location.href, false); });
+addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download') || a.origin !== location.origin) return;
+  if (a.hash && a.href.split('#')[0] === location.href.split('#')[0]) return;
+  if (!LUAR && !ENJIN.a.paused) { e.preventDefault(); bukaBingkai(a.href); }
+});
 /* Bar kecil di bawah skrin, supaya kisah boleh didengar sambil belajar */
 const radioMini = () => {
-  if (ambil('radio-tutup', false) || !(radio.kedudukan > 3)) return;
+  if (radio.audio.paused && (ambil('radio-tutup', false) || !(radio.kedudukan > 3))) return;
   const d = document.createElement('div');
   d.className = 'radio-mini'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Jendela');
-  d.innerHTML = `<i></i><button class="main"></button><div><strong>${BAB[radio.ep].radio}</strong><span></span></div><a href="podcast.html?bab=${radio.ep}">Buka Radio Jendela</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
+  d.innerHTML = `<i></i><button class="main"></button><div><strong></strong><span></span></div><a>Buka Radio Jendela</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
   document.body.append(d); document.body.classList.add('ada-radio');
   const b = d.querySelector('.main'); b.onclick = radio.togol;
   d.querySelector('.tutup').onclick = () => { radio.henti(); simpan('radio-tutup', true); d.remove(); document.body.classList.remove('ada-radio'); };
-  radio.pantau(() => { const j = radio.audio.paused; d.classList.toggle('jeda', j); b.innerHTML = j ? IKON.main : IKON.jeda; b.setAttribute('aria-label', j ? 'Sambung mendengar' : 'Jeda'); d.querySelector('span').textContent = `${j ? 'Sambung dari' : 'Sedang dimainkan'} ${jam(radio.masa)}`; d.querySelector('i').style.width = radio.masa / BAB[radio.ep].tempoh * 100 + '%'; });
+  radio.pantau(() => { const j = radio.audio.paused; d.classList.toggle('jeda', j); d.querySelector('strong').textContent = BAB[radio.ep].radio; d.querySelector('a').href = `podcast.html?bab=${radio.ep}`; b.innerHTML = j ? IKON.main : IKON.jeda; b.setAttribute('aria-label', j ? 'Sambung mendengar' : 'Jeda'); d.querySelector('span').textContent = `${j ? 'Sambung dari' : 'Sedang dimainkan'} ${jam(radio.masa)}`; d.querySelector('i').style.width = radio.masa / BAB[radio.ep].tempoh * 100 + '%'; });
 };
 
 /* Bar kemajuan membaca dan bahagian semasa pada halaman bab */
@@ -353,7 +418,7 @@ if (!UMUM && 'serviceWorker' in navigator && !navigator.connection?.saveData) na
     if (navigator.onLine) d?.remove();
     else if (!d) { d = document.createElement('div'); d.className = 'luar'; d.setAttribute('role', 'status'); d.textContent = 'Luar talian. Pelajaran masih boleh dibuka.'; document.body.append(d); setTimeout(() => d.remove(), 6000); }
   };
-  addEventListener('online', papar); addEventListener('offline', papar); if (!navigator.onLine) papar();
+  addEventListener('online', papar); addEventListener('offline', papar); addEventListener('DOMContentLoaded', () => { if (!navigator.onLine) papar(); });
 }
 let mintaPasang;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); mintaPasang = e; if ($('pasang')) $('pasang').hidden = false; });

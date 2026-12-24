@@ -15,15 +15,19 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=431a0c86">
+<link rel="stylesheet" href="style.css?v=3397fe71">
+<script src="kandungan.js?v=3397fe71"></script>
+<script src="laman.js?v=3397fe71"></script>
 </head>
 <body>
+<script>kepalaLaman('index.html')</script>
 <header class="buka-jendela muka">
   <div class="pandangan" id="babak"><img class="ada" src="media/t2/bab-5/33-empayar-melaka.webp" alt=""></div>
   <div class="kata"><h1>Sejarah bukan untuk dihafal.<br>Masuk ke dalamnya.</h1><p>Sejarah KSSM Tingkatan 1 hingga 5 dalam bentuk kisah untuk ditonton, didengar, diteroka dan diuji.</p>
     <div class="baris"><a class="butang" id="mula" href="utama.html">Mula belajar</a><button class="butang kosong" data-tonton>Tonton contoh</button></div>
     <div class="babak" id="pilih-babak" role="group" aria-label="Pilih pemandangan"></div></div>
 </header>
+<script>jendela()</script>
 <main>
 <section class="jalur kertas" id="apa"><div class="isi pengenalan">
   <h2>Setiap bab ialah sebuah kisah</h2>
@@ -102,13 +106,11 @@
 </main>
 <dialog id="contoh" aria-label="Contoh video: Kesultanan Melayu Melaka"><div id="pemain"></div><div class="bar"><span>Bab 5: Mengapakah kota sehebat ini jatuh?</span><button class="butang kosong" id="tutup">Tutup</button></div></dialog>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=431a0c86"></script>
-<script src="laman.js?v=431a0c86"></script>
 <script>
 {
   /* Aplikasi yang dipasang terus ke halaman pelajar. Pautan dari dalam laman masih boleh membuka halaman ini. */
   if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone) && !document.referrer.startsWith(location.origin)) location.replace('utama.html');
-  kepalaLaman('index.html'); jendela(); pasangAplikasi();
+  pasangAplikasi();
   if (ambil('bab', 0)) $('mula').textContent = 'Sambung belajar';
 
   /* Pemandangan yang bertukar */

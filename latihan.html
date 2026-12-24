@@ -15,9 +15,12 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=431a0c86">
+<link rel="stylesheet" href="style.css?v=3397fe71">
+<script src="kandungan.js?v=3397fe71"></script>
+<script src="laman.js?v=3397fe71"></script>
 </head>
 <body>
+<script>kepalaLaman('latihan.html')</script>
 <main>
 <section class="jalur kain"><div class="isi">
   <div class="kepala"><h1>Balai latihan</h1><p><span id="nama-bab"></span> Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan apabila kamu sudah bersedia.</p></div>
@@ -31,10 +34,8 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=431a0c86"></script>
-<script src="laman.js?v=431a0c86"></script>
 <script>
-halamanBab('latihan.html', () => {
+halamanBab(() => {
   $('nama-bab').textContent = `Tingkatan ${BAB[KOD].t}, Bab ${BAB[KOD].no}: ${BAB[KOD].nama}.`;
   const TP = MENU, UJI = KOD + ':uji', silap = () => { const s = ambil('salah', []); return BANK.filter(x => s.includes(x.id)); };
   const menu = () => {

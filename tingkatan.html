@@ -15,9 +15,12 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=431a0c86">
+<link rel="stylesheet" href="style.css?v=3397fe71">
+<script src="kandungan.js?v=3397fe71"></script>
+<script src="laman.js?v=3397fe71"></script>
 </head>
 <body>
+<script>kepalaLaman('tingkatan.html')</script>
 <main>
 <header class="muka-tingkatan"><img id="gambar" alt=""><div class="isi"><h1 id="nama"></h1><p id="tema"></p></div></header>
 <section class="jalur kertas"><div class="isi">
@@ -26,11 +29,8 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=431a0c86"></script>
-<script src="laman.js?v=431a0c86"></script>
 <script>
 {
-  kepalaLaman('tingkatan.html');
   const minta = new URLSearchParams(location.search).get('t');
   const lukis = t => {
     const x = TINGKATAN[t], n = siapDalam(t).length;

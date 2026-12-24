@@ -28,3 +28,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes buka { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 @media (max-width: 520px) { .atas h1 { font-size: 20px; flex: 1; } .atas { padding: 6px 12px; gap: 6px 10px; font-size: 16px; line-height: 1.15; } .atas a, .atas button { flex: none; } .atas button { padding: 4px 8px; max-width: 76px; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Peralihan antara halaman: sama seperti style.css. Peraturan @view-transition berada dalam setiap permainan, kerana pelayar mengabaikannya di sini */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tiba { from { opacity: 0; transform: translateY(12px); } }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: tiba .34s cubic-bezier(.2, .7, .2, 1) both; mix-blend-mode: normal; }
+}

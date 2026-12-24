@@ -15,20 +15,30 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=431a0c86">
+<link rel="stylesheet" href="style.css?v=3397fe71">
+<script src="kandungan.js?v=3397fe71"></script>
+<script src="laman.js?v=3397fe71"></script>
 </head>
 <body>
+<script>kepalaLaman('podcast.html')</script>
 <main>
 <section class="jalur kain"><div class="isi">
   <div class="kepala"><h1>Radio Jendela</h1><p>Tekan main, kemudian buat kerja sekolah, lipat baju atau baring sahaja. Biar telinga kamu yang mengembara.</p></div>
   <div id="tukar"></div>
   <div class="radio" id="radio">
-    <div class="siaran" id="siaran"><p class="ayat"><span class="siapa" id="siapa"></span><span id="ayat"></span></p></div>
+    <div class="jalur-songket"></div>
+    <div class="dek"><div class="corong"></div><div class="pintu-kaset"><div class="kaset"><svg viewBox="0 0 400 260" aria-hidden="true"><defs><clipPath id="tingkap"><rect x="82" y="134" width="236" height="72" rx="10"/></clipPath><linearGradient id="plastik" x2="0" y2="1"><stop stop-color="#55433c"/><stop offset="1" stop-color="#2a1c18"/></linearGradient></defs>
+      <rect x="1" y="1" width="398" height="258" rx="13" fill="url(#plastik)" stroke="#7a655b" stroke-width="2"/><rect x="18" y="14" width="364" height="198" rx="8" fill="#f5ead0"/><path d="M18 128h364M18 208h364" stroke="#a3182b" stroke-width="3"/>
+      <text id="k-tajuk" x="200" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#4b0f1e" style="font-family: var(--tajuk)"></text><text x="50" y="182" text-anchor="middle" font-size="34" font-weight="700" fill="#a3182b">A</text><text id="k-bab" x="350" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#4b0f1e"></text>
+      <rect x="82" y="134" width="236" height="72" rx="10" fill="#8a6a4a"/><g clip-path="url(#tingkap)"><g fill="#3b2016" stroke="#22110b" stroke-width="2"><circle id="pita-kiri" cx="142" cy="170"/><circle id="pita-kanan" cx="258" cy="170"/></g><g transform="translate(142 170)"><g id="gelendong-kiri"><circle r="25" fill="#f8efd9"/><circle r="13" fill="#120705"/><g fill="#f8efd9" transform="scale(.82)"><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(0)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(60)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(120)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(180)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(240)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(300)"/></g><path d="M-22 0h-3M22 0h3" stroke="#a3182b" stroke-width="5"/></g></g><g transform="translate(258 170)"><g id="gelendong-kanan"><circle r="25" fill="#f8efd9"/><circle r="13" fill="#120705"/><g fill="#f8efd9" transform="scale(.82)"><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(0)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(60)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(120)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(180)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(240)"/><rect x="-3" y="-20" width="6" height="9" rx="1.5" transform="rotate(300)"/></g><path d="M-22 0h-3M22 0h3" stroke="#a3182b" stroke-width="5"/></g></g></g><rect x="82" y="134" width="236" height="72" rx="10" fill="none" stroke="#2a1c18" stroke-width="4"/>
+      <path d="M88 259l12-38h200l12 38" fill="#3d2d27" stroke="#7a655b" stroke-width="2"/><g fill="#120705"><circle cx="130" cy="243" r="6"/><circle cx="270" cy="243" r="6"/><rect x="186" y="236" width="28" height="13" rx="3"/></g><g fill="#a08a7e"><circle cx="10" cy="11" r="4"/><circle cx="390" cy="11" r="4"/><circle cx="12" cy="248" r="4"/><circle cx="388" cy="248" r="4"/></g></svg>
+      <div class="siaran" id="siaran"></div></div></div><div class="corong"></div></div>
+    <div class="kaca"><p class="ayat"><span class="siapa" id="siapa"></span><span id="ayat"></span></p>
+      <div class="masa"><div class="garis" id="garis" aria-hidden="true"></div><input type="range" id="kedudukan" min="0" max="400" step="1" value="0" aria-label="Kedudukan episod"><div class="waktu"><span id="r-masa"></span><span id="r-baki"></span></div></div></div>
     <div class="papan">
-      <div class="masa"><div class="garis" id="garis" aria-hidden="true"></div><input type="range" id="kedudukan" min="0" max="400" step="1" value="0" aria-label="Kedudukan episod"><div class="waktu"><span id="r-masa"></span><span id="r-baki"></span></div></div>
-      <button class="suis" id="r-muzik" role="switch">Muzik <i></i></button>
-      <div class="kemudi"><button id="r-undur" aria-label="Undur 15 saat"></button><button class="main" id="r-main"></button><button id="r-maju" aria-label="Maju 15 saat"></button></div>
-      <div class="pilihan-r"><button id="r-laju"></button><button id="r-tidur" aria-pressed="false"></button></div>
+      <button class="suis" id="r-muzik" role="switch"><i></i>Muzik</button>
+      <div class="kekunci"><button id="r-undur" aria-label="Undur 15 saat"></button><button class="main" id="r-main" aria-label="Main"></button><button id="r-jeda" aria-label="Jeda"></button><button id="r-maju" aria-label="Maju 15 saat"></button></div>
+      <div class="pilihan-r"><button class="tombol" id="r-laju"><i></i><span></span></button><button class="tombol" id="r-tidur" aria-pressed="false"><i></i><span></span></button></div>
     </div>
   </div>
 </div></section>
@@ -40,10 +50,38 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=431a0c86"></script>
-<script src="laman.js?v=431a0c86"></script>
 <script>
-halamanBab('podcast.html', () => { simpan('radio-tutup', false);
+/* Bunyi kekunci yang perlahan, dan getaran kecil pada telefon yang menyokongnya */
+let bk; const ketik = () => {
+  navigator.vibrate?.(12);
+  if (bk?.state !== 'running') return;
+  try {
+    const n = bk.sampleRate * .03 | 0, b = bk.createBuffer(1, n, bk.sampleRate), d = b.getChannelData(0), s = bk.createBufferSource(), g = bk.createGain();
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 9);
+    g.gain.value = .12; s.buffer = b; s.connect(g).connect(bk.destination); s.start();
+  } catch { /* tanpa bunyi */ }
+};
+/* Gelendong berputar mengikut kelajuan, berhenti perlahan-lahan, dan berputar laju apabila diundur atau dimajukan.
+   Pita berpindah dari kiri ke kanan mengikut kedudukan episod. */
+const pitaKaset = () => {
+  let bahagi = 0, sasar = 0, laju = 0, dorong = 0, hingga = 0, dulu = 0, jalan = false; const sudut = [0, 0], KECIL = 30, BESAR = 56;
+  const jejari = x => Math.sqrt(KECIL ** 2 + (BESAR ** 2 - KECIL ** 2) * Math.min(1, Math.max(0, x)));
+  const gerak = t => {
+    const s = Math.min(.05, (t - dulu) / 1000), ke = t < hingga ? dorong * 9 : sasar; dulu = t;
+    laju += (ke - laju) * Math.min(1, s * 7);
+    [1 - bahagi, bahagi].forEach((x, i) => { sudut[i] = (sudut[i] - laju * s * 95 * 42 / jejari(x)) % 360; $(i ? 'gelendong-kanan' : 'gelendong-kiri').setAttribute('transform', `rotate(${sudut[i].toFixed(1)})`); });
+    jalan = t < hingga || sasar > 0 || Math.abs(laju) > .02; if (jalan) requestAnimationFrame(gerak);
+  };
+  const hidup = () => { if (!jalan && !tenang) { jalan = true; dulu = performance.now(); requestAnimationFrame(gerak); } };
+  return {
+    kemas(x, l) { bahagi = x; $('pita-kiri').setAttribute('r', jejari(1 - x).toFixed(1)); $('pita-kanan').setAttribute('r', jejari(x).toFixed(1)); sasar = l; if (l) hidup(); },
+    pusing(arah) { dorong = arah; hingga = performance.now() + 420; hidup(); }
+  };
+};
+/* Safari hanya membenarkan bunyi selepas klik sebenar, dan hanya menunjukkan kekunci ditekan jika halaman mendengar sentuhan */
+addEventListener('click', () => { try { bk = bk || new (window.AudioContext || window.webkitAudioContext)(); if (bk.state !== 'running') bk.resume().catch(() => {}); } catch { /* tanpa bunyi */ } });
+addEventListener('touchstart', () => {}, { passive: true });
+halamanBab(() => { simpan('radio-tutup', false);
   if (!adaRadio(KOD)) {   /* episod belum dirakam */
     const ada = Object.keys(BAB).filter(adaRadio).at(-1), t = $('radio');
     t.insertAdjacentHTML('afterend', `<div class="lembar tulis"><h2>Episod Bab ${BAB[KOD].no} belum dirakam</h2><p>Aina dan Zul sedang menyediakannya. Sementara itu, ikut kisah bergambarnya, atau dengar episod yang lain.</p><div class="baris"><a class="butang" href="galeri.html?bab=${KOD}">Buka kisah bergambar</a><a class="butang kosong" href="?bab=${ada}">Dengar ${BAB[ada].radio}</a></div></div>`);
@@ -51,7 +89,8 @@ halamanBab('podcast.html', () => { simpan('radio-tutup', false);
   }
   const E = window.SOALAN[KOD].radio;
   $('tajuk').textContent = BAB[KOD].radio; $('watak').textContent = E.watak; $('cerita').textContent = E.cerita; $('episod').textContent = `Episod ${E.episod}, Tingkatan ${BAB[KOD].t} Bab ${BAB[KOD].no}`; $('kedudukan').max = BAB[KOD].tempoh;
-  $('siaran').insertAdjacentHTML('afterbegin', E.gambar.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));
+  $('k-tajuk').textContent = BAB[KOD].radio; $('k-bab').textContent = `Bab ${BAB[KOD].no}`; const kaset = pitaKaset();
+  $('siaran').insertAdjacentHTML('afterbegin', E.gambar.map(g => `<img src="${M}${g}-kecil.webp" alt="">`).join(''));
   fetch(M + 'radio.json').then(r => r.json()).then(d => {
     const T = d.tempoh, B = d.bahagian, gbr = [...$('siaran').querySelectorAll('img')];
     $('garis').innerHTML = B.slice(1).map(([s]) => `<i style="left:${s / T * 100}%"></i>`).join('');
@@ -64,13 +103,13 @@ halamanBab('podcast.html', () => { simpan('radio-tutup', false);
     let dulu = -2, seret = false;
     radio.pantau(() => {
       const t = radio.masa, j = radio.audio.paused, i = d.baris.findLastIndex(b => t >= b[0] - .05), b = B.findLastIndex(x => t >= x[0]);
-      $('r-main').innerHTML = j ? IKON.main : IKON.jeda; $('r-main').setAttribute('aria-label', j ? 'Main' : 'Jeda');
+      $('r-main').setAttribute('aria-pressed', !j); $('radio').classList.toggle('jalan', !j); kaset.kemas(t / T, j || radio.audio.readyState < 3 ? 0 : radio.audio.playbackRate);
       if (!seret) { $('kedudukan').value = t; $('r-masa').textContent = jam(t); lindung(t); }
       $('r-baki').textContent = jam(T); isiJulat($('kedudukan')); $('kedudukan').setAttribute('aria-valuetext', `${jam(t)}, ${B[Math.max(0, b)][1]}`);
       $('r-muzik').setAttribute('aria-checked', radio.muzik);
       gbr.forEach((g, x) => g.classList.toggle('ada', x === Math.max(0, b)));
       if (i === dulu) return; dulu = i;
-      $('siapa').textContent = i < 0 ? `Episod ${E.episod}` : `${d.baris[i][2]}, ${B[Math.max(0, b)][1]}`; $('ayat').textContent = i < 0 ? d.tajuk : d.baris[i][3];
+      $('siapa').textContent = i < 0 ? `Episod ${E.episod}` : `${d.baris[i][2]}, ${B[Math.max(0, b)][1]}`; $('ayat').textContent = i < 0 ? d.tajuk : d.baris[i][3]; $('ayat').classList.toggle('panjang', $('ayat').textContent.length > 75);
       baris.forEach((x, y) => x.classList.toggle('kini', y === i));
       const x = baris[i], p = $('transkrip'); if (x && !j && !p.matches(':hover')) p.scrollTop = x.offsetTop - p.offsetTop - 160;
     });
@@ -78,13 +117,14 @@ halamanBab('podcast.html', () => { simpan('radio-tutup', false);
     $('kedudukan').oninput = e => { isiJulat(e.target); $('r-masa').textContent = jam(+e.target.value); lindung(+e.target.value); }; $('kedudukan').onchange = e => { seret = false; radio.ke(+e.target.value); };
   }, tiadaData);
   simpanLuarTalian($('simpan-radio'), [M + 'radio.mp3', M + 'radio-suara.mp3']);
-  const lompat = (d, teks) => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g${d}><path d="M16 5.500a11 11 0 1 1-10.300 7.100"/><path d="M20 1.500l-4.500 4 4.500 4"/></g><text x="16" y="20.700" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.500" font-weight="800">${teks}</text></svg>`;
-  $('r-undur').innerHTML = lompat('', 15); $('r-maju').innerHTML = lompat(' transform="matrix(-1 0 0 1 32 0)"', 15);
-  $('r-main').onclick = radio.togol; $('r-undur').onclick = () => radio.ke(radio.masa - 15); $('r-maju').onclick = () => radio.ke(radio.masa + 15); $('r-muzik').onclick = radio.tukarMuzik;
-  const L = [1, 1.25, 1.5, .75], tl = () => { $('r-laju').textContent = `${ambil('laju', 1)}x`; $('r-laju').setAttribute('aria-label', `Kelajuan ${ambil('laju', 1)}x`); }; tl(); $('r-laju').onclick = () => { radio.laju(L[(L.indexOf(ambil('laju', 1)) + 1) % 4]); tl(); };
-  const TD = [0, 5, 10, 15], BULAN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>'; let ti = 0, tm;
-  const tidur = () => { $('r-tidur').innerHTML = BULAN + (ti ? `${TD[ti]} minit` : 'Tidur'); $('r-tidur').setAttribute('aria-label', ti ? `Radio berhenti selepas ${TD[ti]} minit` : 'Pemasa tidur: mati'); $('r-tidur').setAttribute('aria-pressed', !!ti); }; tidur();
-  $('r-tidur').onclick = () => { ti = (ti + 1) % 4; clearTimeout(tm); tidur(); if (ti) tm = setTimeout(() => { radio.henti(); ti = 0; tidur(); }, TD[ti] * 60000); };
+  const putar = 'M12 5v14L3 12zM21 5v14l-9-7z', kunci = (id, d, teks, f) => { $(id).innerHTML = d + `<span>${teks}</span>`; $(id).onpointerdown = ketik; $(id).onclick = f; };
+  kunci('r-undur', ikon(putar), '15 saat', () => { kaset.pusing(-1); radio.ke(radio.masa - 15); }); kunci('r-maju', ikon(putar).replace('<path', '<path transform="matrix(-1 0 0 1 24 0)"'), '15 saat', () => { kaset.pusing(1); radio.ke(radio.masa + 15); });
+  kunci('r-main', IKON.main, 'Main', radio.togol); kunci('r-jeda', IKON.jeda, 'Jeda', radio.henti);
+  $('r-muzik').onclick = () => { ketik(); radio.tukarMuzik(); };
+  const L = [1, 1.25, 1.5, .75], tl = () => { $('r-laju').lastChild.textContent = `Laju ${ambil('laju', 1)}x`; $('r-laju').firstChild.style.setProperty('--p', (ambil('laju', 1) - 1) * 160 + 'deg'); $('r-laju').setAttribute('aria-label', `Kelajuan ${ambil('laju', 1)}x`); }; tl(); $('r-laju').onclick = () => { ketik(); radio.laju(L[(L.indexOf(ambil('laju', 1)) + 1) % 4]); tl(); };
+  const TD = [0, 5, 10, 15]; let ti = 0;
+  const tidur = () => { $('r-tidur').lastChild.textContent = ti ? `${TD[ti]} minit` : 'Tidur'; $('r-tidur').firstChild.style.setProperty('--p', ti * 60 + 'deg'); $('r-tidur').setAttribute('aria-label', ti ? `Radio berhenti selepas ${TD[ti]} minit` : 'Pemasa tidur: mati'); $('r-tidur').setAttribute('aria-pressed', !!ti); }; tidur();
+  $('r-tidur').onclick = () => { ketik(); ti = (ti + 1) % 4; tidur(); radio.tidurkan(TD[ti] * 60000, () => { ti = 0; tidur(); }); };
 });
 </script>
 </body>

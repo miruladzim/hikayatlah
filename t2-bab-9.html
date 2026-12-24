@@ -15,13 +15,17 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=431a0c86">
+<link rel="stylesheet" href="style.css?v=3397fe71">
+<script src="kandungan.js?v=3397fe71"></script>
+<script src="laman.js?v=3397fe71"></script>
 </head>
 <body>
+<script>kepalaLaman('tingkatan.html')</script>
 <header class="buka-jendela rendah">
   <div class="pandangan"><img src="media/t2/bab-9/06-pertabalan.webp" alt="Istiadat pertabalan di balairung kayu, dengan alat kebesaran dibawa di atas bantal kuning"></div>
   <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 9</p><h1>Warisan Kedah, Kelantan, Negeri Sembilan dan Perlis</h1></div>
 </header>
+<script>jendela()</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
   <a href="#video">Kisah</a><a href="#warisan">9.1 Warisan</a><a href="#adat">Adat istiadat</a><a href="#undang">Undang-undang</a><a href="#surat">Persuratan</a><a href="#seni">Kesenian</a><a href="#perpatih">9.2 Adat Perpatih</a><a href="#takhta">Pemerintahan</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
@@ -148,13 +152,10 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=431a0c86"></script>
-<script src="laman.js?v=431a0c86"></script>
-<script src="data/t2-bab-9.js?v=431a0c86"></script>
-<script src="soalan.js?v=431a0c86"></script>
+<script src="data/t2-bab-9.js?v=3397fe71"></script>
+<script src="soalan.js?v=3397fe71"></script>
 <script>
 {
-  kepalaLaman('tingkatan.html'); jendela();
   kisahGambar($('kisah'), window.SOALAN[KOD].kisah);
   const buku = (g, t) => `<div class="buku"><img src="${M}${g}-kecil.webp" alt="" loading="lazy"><div>${t}</div></div>`;
 
