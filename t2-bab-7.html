@@ -23,7 +23,7 @@
   <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 7</p><h1>Pahang, Perak, Terengganu dan Selangor</h1></div>
 </header>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
-  <a href="#video">Tonton</a><a href="#pengasasan">7.1 Pengasasan</a><a href="#kebesaran">Alat kebesaran</a><a href="#warisan">7.2 Warisan</a><a href="#adat">Adat</a><a href="#ekonomi">Ekonomi</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a>
+  <a href="#video">Tonton</a><a href="#pengasasan">7.1 Pengasasan</a><a href="#kebesaran">Alat kebesaran</a><a href="#warisan">7.2 Warisan</a><a href="#adat">Adat</a><a href="#ekonomi">Ekonomi</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
 <main>
 <section class="jalur kain" id="video"><div class="isi">
@@ -158,6 +158,12 @@
   <div class="kepala"><h2>Rebut cap mohor diraja</h2><p>Jawab sembilan soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
   <div class="lembar"><div id="kad"></div></div>
 </div></section>
+<div class="ukir"></div>
+
+<section class="jalur kertas" id="main"><div class="isi">
+  <div class="kepala"><h2>Main kisah ini</h2><p>Tiga permainan menggunakan fakta yang baru kamu pelajari.</p></div>
+  <div id="kad-main"></div>
+</div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
 <script src="kandungan.js"></script>
@@ -278,6 +284,7 @@
     ['1911', 'Undang-undang tubuh', 'Terengganu memperkenalkan Undang-Undang Bagi Diri Kerajaan Terengganu.', '16-kuala-terengganu']
   ]);
   main($('kad'), BANK.filter(s => s.kuiz), { mohor: true });
+  kadMain($('kad-main'), KOD);
   klipHidup(); radioMini(); subLaman();
 }
 </script>

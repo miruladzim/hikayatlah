@@ -23,7 +23,7 @@
   <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 8</p><h1>Kedah, Kelantan, Negeri Sembilan dan Perlis</h1></div>
 </header>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
-  <a href="#video">Tonton</a><a href="#kedah">Kedah</a><a href="#kelantan">Kelantan</a><a href="#ns">Negeri Sembilan</a><a href="#perlis">Perlis</a><a href="#hubungan">8.2 Hubungan</a><a href="#dagang">Dagang</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a>
+  <a href="#video">Tonton</a><a href="#kedah">Kedah</a><a href="#kelantan">Kelantan</a><a href="#ns">Negeri Sembilan</a><a href="#perlis">Perlis</a><a href="#hubungan">8.2 Hubungan</a><a href="#dagang">Dagang</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
 <main>
 <section class="jalur kain" id="video"><div class="isi">
@@ -135,6 +135,12 @@
 <section class="jalur kain" id="kuiz"><div class="isi">
   <div class="kepala"><h2>Rebut cap mohor empat negeri</h2><p>Jawab sembilan soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
   <div class="lembar"><div id="kad"></div></div>
+</div></section>
+<div class="ukir"></div>
+
+<section class="jalur kertas" id="main"><div class="isi">
+  <div class="kepala"><h2>Main kisah ini</h2><p>Tiga permainan menggunakan fakta yang baru kamu pelajari.</p></div>
+  <div id="kad-main"></div>
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
@@ -256,6 +262,7 @@
     ['1844', 'Kota Bharu diasaskan', 'Sultan Muhammad II menjadikannya pusat pemerintahan Kelantan.', '12-kota-bharu']
   ]);
   main($('kad'), BANK.filter(s => s.kuiz), { mohor: true });
+  kadMain($('kad-main'), KOD);
   klipHidup(); radioMini(); subLaman();
 }
 </script>

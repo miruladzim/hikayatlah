@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Kes Takhta Kosong | Jendela Sejarah</title><meta name="theme-color" content="#2a0710"><link rel="icon" href="../media/ikon/48.png"><link rel="stylesheet" href="gaya.css">
+<style>
+.main { display: grid; grid-template-rows: auto 1fr auto; }
+.pentas { position: relative; overflow: hidden; display: grid; place-items: center; background: #0d0408; }
+.babak { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc((100dvh - 250px) * 16 / 9)); touch-action: none; cursor: none; overflow: hidden; }
+.babak img { width: 100%; height: 100%; display: block; }
+.gelap { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 60%), rgb(255 190 90 / .13) 0, rgb(20 6 10 / .12) 13%, rgb(12 3 8 / .87) 27%); transition: opacity .8s; }
+.siap .gelap { opacity: 0; } .siap { cursor: default; }
+.tanda { position: absolute; width: 60px; height: 60px; margin: -30px; border: 0; background: none; border-radius: 50%; cursor: none; padding: 0; }
+.tanda::before { content: ""; position: absolute; inset: 15px; transform: rotate(45deg); border: 3px solid var(--muda); background: rgb(230 180 80 / .4); opacity: 0; transition: opacity .25s; box-shadow: 0 0 18px var(--emas); }
+.tanda.dekat::before, .tanda:focus-visible::before, .bantu .tanda::before { opacity: 1; animation: denyut 1s infinite alternate; }
+.tanda.jumpa::before { opacity: 1; background: var(--daun); animation: none; }
+@keyframes denyut { to { inset: 11px; } }
+.kata { position: absolute; left: 50%; bottom: 14px; translate: -50%; width: min(620px, 94%); padding: 12px 18px; color: var(--ink); background: var(--kertas); box-shadow: 0 8px 24px rgb(0 0 0 / .5); z-index: 3; }
+.kata b { color: var(--merah); }
+.bawah { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(rgb(42 7 16 / .86), rgb(42 7 16 / .86)), url(../media/ui/songket.webp) center / 110px; min-height: 150px; }
+.bawah > div { max-width: 1100px; margin: auto; }
+.beg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muda); }
+.beg span, .kad { background: var(--kertas); color: var(--ink); padding: 6px 14px; font-weight: 800; border: 0; border-radius: 3px; min-height: 44px; display: inline-grid; place-items: center; }
+.beg span.kosong { background: rgb(20 4 8 / .65); color: #d9b98f; border: 1px dashed #b98a57; font-weight: 500; }
+.beg .butang { margin-left: auto; }
+.kad:hover, .kad.pilih { background: var(--emas); } .kad:disabled { opacity: .35; }
+.halaman { width: min(860px, 94%); max-height: 96%; overflow: auto; padding: clamp(20px, 4vw, 46px); background: var(--kertas) url(../media/ui/kertas.webp) center / cover; font-size: clamp(20px, 2.5vw, 27px); line-height: 1.9; }
+.halaman h2 { color: var(--merah); font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; }
+.ruang { font: inherit; line-height: 1.3; font-weight: 800; border: 0; border-bottom: 3px solid var(--merah); background: rgb(163 24 43 / .09); min-width: 130px; min-height: 40px; padding: 2px 10px; color: var(--merah); }
+.ruang.aktif { background: var(--emas); } .ruang.betul { background: rgb(45 106 67 / .15); border-color: var(--daun); color: var(--daun); }
+.ruang.goyang { animation: goyang .3s 2; } @keyframes goyang { 25% { translate: -5px; } 75% { translate: 5px; } }
+@media (max-width: 600px) { .bawah { min-height: 200px; } .tanda { width: 48px; height: 48px; margin: -24px; } .beg { gap: 6px; } .beg span, .kad { padding: 4px 10px; font-size: 17px; } .kata { font-size: 16px; line-height: 1.3; padding: 8px 12px; top: calc(100% + 10px) !important; bottom: auto !important; } .babak { overflow: visible; } }
+</style></head>
+<body><div class="main">
+<header class="atas"><a href="../permainan.html">Kembali</a><h1>Kes Takhta Kosong</h1><button id="bantu">Bantuan</button><button id="bunyi">Bunyi: buka</button></header>
+<div class="pentas" id="pentas"></div>
+<div class="bawah"><div id="bawah"></div></div>
+<div class="lapis" id="lapis" hidden></div>
+</div>
+<script src="aras.js"></script>
+<script src="asas.js"></script>
+<script>
+const K = KES[BABNO], BABAK = K.babak, AYAT = K.ayat, PALSU = K.palsu;
+document.querySelector('h1').textContent = K.tajuk; document.title = K.tajuk + ' | Jendela Sejarah';
+const semua = BABAK.flatMap(b => b.t.map(t => t[2]).filter(Boolean));
+let no = 0, beg = [];
+function lukisBeg() {
+  const perlu = BABAK[no].t.map(t => t[2]).filter(Boolean), siap = perlu.every(p => beg.includes(p));
+  $('bawah').innerHTML = `<p style="color:var(--muda);margin-bottom:10px">${siap ? 'Semua petunjuk di sini sudah dijumpai.' : BABAK[no].arah}</p>
+   <div class="beg">${semua.map(s => beg.includes(s) ? `<span>${s}</span>` : '').join('')}${perlu.filter(p => !beg.includes(p)).map(() => '<span class="kosong">Belum dijumpai</span>').join('')}${siap ? `<button class="butang" id="terus">${no < 2 ? 'Tempat seterusnya' : 'Pulihkan halaman'}</button>` : ''}</div>`;
+  if (siap) { document.querySelector('.babak').classList.add('siap'); $('terus').onclick = () => { bunyi.tekan(); if (++no < 3) babak(); else halaman(); }; }
+}
+function babak() {
+  const b = BABAK[no];
+  $('pentas').innerHTML = `<div class="babak" id="babak"><img src="${MEDIA}${b.g}.webp" alt="${b.alt}" draggable="false"><div class="gelap"></div>${b.t.map((t, i) => `<button class="tanda" data-i="${i}" style="left:${t[0]}%;top:${t[1]}%" aria-label="Periksa tempat ${i + 1}"></button>`).join('')}<p class="kata" id="kata" role="status">Gerakkan pelita untuk mencari. Tekan apabila ada cahaya emas.</p></div>`;
+  const el = $('babak');
+  const suluh = (x, y) => {
+    el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%');
+    el.querySelectorAll('.tanda').forEach((t, i) => t.classList.toggle('dekat', Math.hypot(b.t[i][0] - x, (b.t[i][1] - y) * .5625) < 11));
+  };
+  el.onpointermove = el.onpointerdown = e => { const r = el.getBoundingClientRect(); suluh((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); };
+  el.querySelectorAll('.tanda').forEach((t, i) => {
+    t.onfocus = () => suluh(b.t[i][0], b.t[i][1]);
+    t.onclick = () => {
+      const [, , p, k] = b.t[i]; t.classList.add('jumpa');
+      $('kata').innerHTML = k + (p ? ` <b>Petunjuk: ${p}</b>` : '');
+      $('kata').style.cssText = b.t[i][1] > 55 ? 'bottom:auto;top:14px' : '';
+      if (p && !beg.includes(p)) { beg.push(p); bunyi.betul(); lukisBeg(); } else bunyi.tekan();
+    };
+  });
+  suluh(PRATONTON ? 34 : 50, PRATONTON ? 42 : 62); lukisBeg();
+}
+function halaman() {
+  $('bantu').hidden = true;
+  $('pentas').innerHTML = `<div class="halaman"><h2>Halaman yang koyak</h2><p>${AYAT.map((a, i) => i % 2 ? `<button class="ruang" data-j="${a}" aria-label="Ruang kosong">&nbsp;</button>` : a).join('')}</p></div>`;
+  const ruang = [...document.querySelectorAll('.ruang')]; let kini;
+  const aktif = r => { kini = r; ruang.forEach(x => x.classList.toggle('aktif', x === r)); };
+  ruang.forEach(r => r.onclick = () => r.classList.contains('betul') || aktif(r));
+  const kad = [...semua, ...Object.keys(PALSU)].sort((a, b) => a.localeCompare(b));
+  $('bawah').innerHTML = `<p id="ulas" role="status" style="color:var(--muda);margin-bottom:10px">Pilih kata yang betul bagi ruang berwarna emas. Awas, tiga kata datang daripada kisah lain!</p><div class="beg">${kad.map(k => `<button class="kad">${k}</button>`).join('')}</div>`;
+  aktif(ruang[0]); let silap = 0;
+  document.querySelectorAll('.kad').forEach(k => k.onclick = () => {
+    const w = k.textContent;
+    if (w === kini.dataset.j) {
+      kini.textContent = w; kini.classList.add('betul'); k.disabled = true; bunyi.betul(); $('ulas').textContent = 'Tepat!';
+      const lagi = ruang.find(r => !r.classList.contains('betul'));
+      if (lagi) aktif(lagi); else { kini.classList.remove('aktif'); setTimeout(() => { bunyi.menang(); selesai('kes'); surat(`<h2>Kes selesai!</h2><p>${K.akhir}${silap ? ` dengan ${silap} cubaan silap` : ' tanpa sebarang kesilapan'}.</p><p><b>Mengapa ini penting?</b> ${K.penting}</p>${PAUTAN}<p class="nota">Dialog dalam permainan ini ialah rekaan. Nama, tempat dan tahun dirujuk daripada kandungan Bab ${BABNO}.</p>`, 'Main semula', () => { no = 0; beg = []; $('bantu').hidden = false; babak(); }); }, 900); }
+    } else { silap++; bunyi.salah(); kini.classList.remove('goyang'); void kini.offsetWidth; kini.classList.add('goyang'); $('ulas').textContent = PALSU[w] || `"${w}" ada dalam kisah ini, tetapi bukan di ruang ini.`; }
+  });
+}
+$('bantu').onclick = () => { const b = $('babak'); b?.classList.add('bantu'); setTimeout(() => b?.classList.remove('bantu'), 2500); };
+babak();
+if (!PRATONTON) surat(`<h2>Satu halaman sejarah telah koyak.</h2><p>${K.mula}</p><p>Bawa pelita kamu ke tiga tempat, cari petunjuk, dan pulihkan halaman itu.</p>`, 'Nyalakan pelita');
+</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Permainan | Jendela Sejarah</title>
+<meta name="description" content="Tiga permainan Sejarah bagi setiap bab: misteri, perahu dagang dan bina negeri.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sejarah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="jalur kain"><div class="isi">
+  <div class="kepala"><h1>Balai permainan</h1><p><span id="nama-bab"></span> Tiga permainan, tiga cara untuk mengingati kisahnya.</p></div>
+  <div id="tukar"></div>
+  <ul class="main-tiga" id="main"></ul>
+  <p class="nota" style="margin-top:40px">Dialog, bangunan dan angka dalam permainan ialah rekaan. Nama, tahun dan tempat dirujuk daripada kandungan bab.</p>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="kandungan.js"></script>
+<script src="laman.js"></script>
+<script src="permainan/aras.js"></script>
+<script>
+{
+  kepalaLaman('permainan.html'); pilihBab($('tukar'));
+  const b = BAB[KOD]; $('nama-bab').textContent = `Tingkatan ${b.t}, Bab ${b.no}: ${b.nama}.`;
+  $('main').innerHTML = PERMAINAN.map(([j, n, t, l, m]) => {
+    const u = `permainan/${j}.html?bab=${KOD}`, tajuk = j === 'kes' ? KES[b.no].tajuk : j === 'negeri' ? NEGERI[b.no].tajuk : n, sudah = mainSelesai(j, KOD);
+    return `<li><a class="layar-kecil" href="${u}" tabindex="-1" aria-hidden="true"><img src="${gambarMain(j, KOD)}" alt=""></a><div><h2>${tajuk}</h2><p>${t}</p><p class="nota">Kira-kira ${m}. Melatih: ${l.toLowerCase()}.${sudah ? ' <b>Sudah selesai.</b>' : ''}</p><a class="butang" href="${u}">${sudah ? 'Main lagi' : 'Mula main'}</a></div></li>`;
+  }).join('');
+  radioMini();
+}
+</script>
+</body>
+</html>

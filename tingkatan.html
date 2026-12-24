@@ -36,7 +36,7 @@
     const x = TINGKATAN[t], n = siapDalam(t).length;
     simpan('tingkatan', t); history.replaceState(null, '', `?t=${t}`);
     document.title = `Tingkatan ${t} | Jendela Sejarah`; $('nama').textContent = `Tingkatan ${t}`; $('tema').textContent = x.tema + '.'; $('gambar').src = `media/tingkatan/t${t}.webp`;
-    $('rumusan').innerHTML = n ? `${n} daripada ${x.bab.length} bab sudah siap. Setiap bab ada video, radio, pelajaran dan latihan.` : `Video, radio, pelajaran dan latihan untuk ${x.bab.length} bab ini sedang disediakan. Sementara itu, cuba <a href="?t=${BAB[BAB_ASAL].t}">Tingkatan ${BAB[BAB_ASAL].t}</a> yang sudah boleh dibuka.`;
+    $('rumusan').innerHTML = n ? `${n} daripada ${x.bab.length} bab sudah siap. Setiap bab ada video, radio, pelajaran, latihan dan permainan.` : `Video, radio, pelajaran dan latihan untuk ${x.bab.length} bab ini sedang disediakan. Sementara itu, cuba <a href="?t=${BAB[BAB_ASAL].t}">Tingkatan ${BAB[BAB_ASAL].t}</a> yang sudah boleh dibuka.`;
     rakBab($('rak'), t); babNanti($('nanti'), t);
   };
   const mula = TINGKATAN[minta] ? +minta : TK();

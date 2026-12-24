@@ -57,7 +57,7 @@ const rakBab = (bekas, t) => {
     const b = BAB[k], uji = rekod[k + ':uji'], cuba = Object.keys(rekod).filter(r => r.startsWith(k + ':') && r !== k + ':uji').length, silap = salah.filter(s => String(s).startsWith(k + ':')).length;
     return `<li><a class="muka-bab" href="${k}.html" aria-label="Buka Bab ${b.no}"><img src="${b.media}${b.muka}-kecil.webp" alt="" loading="lazy"></a><div><p class="nota">Bab ${b.no}</p><h3><a href="${k}.html">${b.nama}</a></h3><p>${b.tanya}</p>
       <p class="rekod">${uji !== undefined ? `Peperiksaan terbaik: <b>${uji}%</b>` : 'Peperiksaan belum dicuba'}<br>${cuba ? `${cuba} daripada ${b.topik} topik latihan dicuba` : `${b.topik} topik latihan`}</p>
-      <div class="baris"><a class="butang" href="${k}.html">Belajar</a><a href="galeri.html?bab=${k}">Tonton</a><a href="podcast.html?bab=${k}">Radio</a><a href="latihan.html?bab=${k}">Latihan</a></div>
+      <div class="baris"><a class="butang" href="${k}.html">Belajar</a><a href="galeri.html?bab=${k}">Tonton</a><a href="podcast.html?bab=${k}">Radio</a><a href="latihan.html?bab=${k}">Latihan</a><a href="permainan.html?bab=${k}">Main</a></div>
       ${silap ? `<a class="ulang" href="latihan.html?bab=${k}#salah">Ulang ${silap} soalan yang pernah salah</a>` : ''}</div></li>`;
   }).join('');
   bekas.hidden = !bekas.innerHTML;
@@ -74,11 +74,19 @@ const isiJulat = r => r.style.setProperty('--isi', (r.value - r.min) / (r.max - 
 /* Luar talian, hanya gambar kecil sesuatu bab yang pasti ada. Gunakannya apabila gambar besar gagal dimuatkan. */
 addEventListener('error', e => { const g = e.target; if (g.tagName === 'IMG' && /\/bab-\d+\/[\w-]+\.webp$/.test(g.src) && !g.src.endsWith('-kecil.webp')) g.src = g.src.replace('.webp', '-kecil.webp'); }, true);
 
+/* Tiga permainan bagi sesuatu bab. Kandungannya dalam permainan/aras.js */
+const PERMAINAN = [['kes', 'Kes Sejarah', 'Suluh tempat kejadian, cari petunjuk dan pulihkan halaman sejarah yang koyak.', 'Bukti, tokoh dan sebab', '5 minit'],
+  ['perahu', 'Perahu Dagang', 'Dayung perahu, kumpul barang dagangan yang betul dan elakkan batu.', 'Ingatan dan ulang kaji', '2 minit'],
+  ['negeri', 'Bina Negeri', 'Bina pelabuhan, sawah dan kota, kemudian hadapi peristiwa sebenar.', 'Kronologi dan sebab-akibat', '6 minit']];
+const mainSelesai = (jenis, kod) => { try { return !!JSON.parse(localStorage.getItem('permainan'))?.[`${jenis}:${kod}`]; } catch { return false; } };
+const gambarMain = (jenis, kod) => jenis === 'kes' ? `${BAB[kod].media}${BAB[kod].main}-kecil.webp` : `permainan/${jenis}.webp`;
+const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTML = PERMAINAN.map(([j, n, , l]) => `<a href="permainan/${j}.html?bab=${kod}"><img src="${gambarMain(j, kod)}" alt="" loading="lazy"><span><b>${n}</b>${mainSelesai(j, kod) ? 'Selesai. Main lagi?' : l}</span></a>`).join(''); };
+
 /* Navigasi yang sama pada semua halaman */
 const kepalaLaman = kini => {
   const j = document.createElement('nav');
   j.className = 'nav'; j.setAttribute('aria-label', 'Utama');
-  j.innerHTML = `<div class="isi"><a class="jenama" href="${kini === 'index.html' ? kini : 'utama.html'}" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[['utama.html', 'Utama', 'M3 11l9-8 9 8M5.500 9v11h13V9M10 20v-6h4v6'], ['tingkatan.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
+  j.innerHTML = `<div class="isi"><a class="jenama" href="${kini === 'index.html' ? kini : 'utama.html'}" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[['utama.html', 'Utama', 'M3 11l9-8 9 8M5.500 9v11h13V9M10 20v-6h4v6'], ['tingkatan.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1'], ['permainan.html', 'Main', 'M7 8h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.500H9A4 4 0 0 1 2 14v-1a5 5 0 0 1 5-5zM7 10.500v4M5 12.500h4M16 11.500h.1M18.500 13.500h.1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
   document.body.prepend(j);
 };
 

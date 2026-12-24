@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Bina Negeri: Kedah | Jendela Sejarah</title><meta name="theme-color" content="#2a0710"><link rel="icon" href="../media/ikon/48.png"><link rel="stylesheet" href="gaya.css">
+<style>
+.main { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; background: #8fc7c4; }
+.papan { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding: 8px 16px; background: var(--kertas); }
+.papan h2 { font-size: 34px; color: var(--merah); }
+.matlamat { flex: 1 1 260px; }
+.angka { display: flex; gap: 18px; } .angka span { display: grid; line-height: 1.15; } .angka b { font-size: 25px; font-variant-numeric: lining-nums; } .angka small { font-size: 15px; color: var(--lembut); }
+.peta { position: relative; overflow: hidden; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kata { position: absolute; left: 50%; top: 12px; translate: -50%; width: max-content; max-width: 94%; padding: 8px 18px; background: var(--tua); color: var(--muda); pointer-events: none; }
+.bina { display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--songket) url(../media/ui/songket.webp) center / 110px; justify-content: center; flex-wrap: wrap; }
+.bina .p { flex: 0 1 200px; text-align: left; background: var(--kertas); border: 3px solid transparent; border-radius: 4px; padding: 6px 12px; line-height: 1.2; min-height: 64px; }
+.bina .p b { display: block; } .bina .p small { font-size: 15px; color: var(--lembut); }
+.bina .p[aria-pressed=true] { border-color: var(--emas); background: #fff6dc; box-shadow: 0 0 0 3px var(--merah); } .bina .p:disabled { opacity: .5; cursor: default; }
+@media (max-width: 700px) { .bina { display: grid; grid-template-columns: 1fr 1fr; padding: 8px; gap: 6px; } .bina .p { padding: 4px 8px; min-height: 54px; } .bina .butang { padding: 6px; } .papan h2 { font-size: 27px; } .papan { padding: 6px 12px; font-size: 17px; line-height: 1.25; } .angka b { font-size: 21px; } .kata { font-size: 16px; } }
+</style></head>
+<body><div class="main">
+<header class="atas"><a href="../permainan.html">Kembali</a><h1>Bina Negeri: Kedah</h1><button id="bunyi">Bunyi: buka</button></header>
+<div class="papan"><h2 id="tahun"></h2><p class="matlamat" id="matlamat"></p><div class="angka" id="angka"></div></div>
+<div class="peta" id="peta"><canvas id="c" tabindex="0" aria-label="Peta negeri. Guna kekunci anak panah untuk memilih petak dan Enter untuk membina."></canvas><p class="kata" id="kata" role="status"></p></div>
+<div class="bina" id="bina"></div>
+<div class="lapis" id="lapis" hidden></div>
+</div>
+<script src="aras.js"></script>
+<script src="asas.js"></script>
+<script>
+const N = 8, DATA = NEGERI[BABNO], ZAMAN = DATA.zaman; let PETA, LAUT;
+document.querySelector('h1').textContent = DATA.tajuk; document.title = DATA.tajuk + ' | Jendela Sejarah';
+const BINA = {
+  sawah: { n: 'Sawah', e: 2, b: 0, k: '+2 beras. Tepi sungai: +3' }, pelabuhan: { n: 'Pelabuhan', e: 4, b: 0, k: '+3 emas. Mesti di tepi air' },
+  lada: { n: 'Kebun lada', e: 3, b: 0, k: '+2 emas. Di tanah rata' }, lombong: { n: 'Lombong timah', e: 5, b: 2, k: '+4 emas. Mesti di bukit' },
+  kota: { n: 'Kota', e: 5, b: 2, k: '+3 pertahanan. Di bukit: +4' }, masjid: { n: 'Masjid', e: 16, b: 14, k: 'Pusat ibadat dan ilmu' }, balai: { n: 'Balai Besar', e: 18, b: 15, k: 'Lambang ibu negeri baharu' } };
+let S, pilih = 'sawah', tuding = null, letusan = [];
+const jiran = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => PETA[y + b]?.[x + a]), tepi = (x, y) => jiran(x, y).includes('~');
+const hasil = () => { let e = 0, b = 0, t = 0; for (const [k, v] of Object.entries(S.petak)) { const [x, y] = k.split(',').map(Number); if (v === 'sawah') b += tepi(x, y) ? 3 : 2; if (v === 'pelabuhan') e += 3; if (v === 'lombong') e += 4; if (v === 'lada') e += 2; if (v === 'kota') t += PETA[y][x] === 'b' ? 4 : 3; } return { e, b, t }; };
+function baru() { S = { emas: 0, beras: 0, z: 0, giliran: 1, petak: {}, get tahan() { return hasil().t; }, bil(j) { return Object.values(this.petak).filter(v => v === j).length; }, ada(j) { return this.bil(j) > 0; } }; masuk(); }
+function masuk() { const Z = ZAMAN[S.z]; S.giliran = 1; if (Z.peta) { PETA = Z.peta; LAUT = Z.laut; S.petak = {}; [S.emas, S.beras] = Z.awal; } if (Z.runtuh) for (const k in S.petak) if (S.petak[k] === Z.runtuh) delete S.petak[k]; pilih = S.z && !Z.peta ? Z.bina.at(-1) : 'sawah'; }
+const kata = t => $('kata').textContent = t;
+function sah(x, y) {
+  const p = PETA[y]?.[x], B = BINA[pilih]; if (!p) return 'Di luar peta.';
+  if (p === '~') return 'Tidak boleh membina di atas air.'; if (p === 'I' || S.petak[x + ',' + y]) return 'Petak ini sudah digunakan.';
+  if (pilih === 'pelabuhan' && !tepi(x, y)) return 'Pelabuhan mesti di tepi air.'; if (pilih === 'lombong' && p !== 'b') return 'Lombong timah mesti di atas bukit.'; if (['sawah', 'lada', 'masjid', 'balai'].includes(pilih) && p === 'b') return `Bukit tidak sesuai untuk ${BINA[pilih].n}.`;
+  if (S.emas < B.e || S.beras < B.b) return `${B.n} memerlukan ${B.e} emas${B.b ? ` dan ${B.b} beras` : ''}. Tamatkan giliran untuk mengutip hasil.`;
+}
+function papan() {
+  const h = hasil(), Z = ZAMAN[S.z]; $('tahun').textContent = Z.t; $('matlamat').innerHTML = `<b>${Z.m}</b><br>Giliran ${S.giliran} daripada ${Z.had}`;
+  $('angka').innerHTML = `<span><b>${S.emas}</b><small>Emas (+${h.e})</small></span><span><b>${S.beras}</b><small>Beras (+${h.b})</small></span><span><b>${h.t}</b><small>Pertahanan</small></span>`;
+  $('bina').innerHTML = Object.entries(BINA).filter(([k]) => Z.bina.includes(k)).map(([k, b]) => `<button class="p" data-k="${k}" aria-pressed="${k === pilih}"><b>${b.n}: ${b.e} emas${b.b ? `, ${b.b} beras` : ''}</b><small>${b.k}</small></button>`).join('') + '<button class="butang" id="giliran">Tamat giliran</button>';
+  document.querySelectorAll('.p').forEach(p => p.onclick = () => { pilih = p.dataset.k; bunyi.tekan(); papan(); kata(`Pilih petak untuk ${BINA[pilih].n}. Petak yang sesuai bercahaya.`); });
+  $('giliran').onclick = tamat;
+}
+function semak() {
+  const Z = ZAMAN[S.z]; if (!Z.siap(S)) return false; bunyi.menang(); S.kunci = true;
+  const tamatSemua = S.z === ZAMAN.length - 1; if (tamatSemua) selesai('negeri');
+  setTimeout(() => surat(`<h2>${tamatSemua ? 'Tugas kamu selesai!' : 'Berjaya!'}</h2><p>${Z.akhir}</p>${tamatSemua ? `<p><b>Apakah yang kamu pelajari?</b> ${DATA.belajar}</p>${PAUTAN}<p class="nota">Bangunan dan angka dalam permainan ini ialah rekaan. Tahun, nama dan peristiwa dirujuk daripada kandungan Bab ${BABNO}.</p>` : ''}`, tamatSemua ? 'Main semula' : 'Teruskan sejarah', () => { S.kunci = false; if (tamatSemua) baru(); else { S.z++; masuk(); } zaman(); }), 700); return true;
+}
+function zaman() { papan(); const Z = ZAMAN[S.z]; surat(`<h2>${Z.t}: ${Z.tajuk}</h2><p>${Z.mula}</p><p><b>Matlamat:</b> ${Z.m}</p>`, 'Mula membina', () => kata(`Pilih petak untuk ${BINA[pilih].n}. Petak yang sesuai bercahaya.`)); }
+function letak(x, y) {
+  if (S.kunci) return;
+  const s = sah(x, y); if (s) { kata(s); bunyi.salah(); return; }
+  const B = BINA[pilih]; S.emas -= B.e; S.beras -= B.b; S.petak[x + ',' + y] = pilih; letusan.push({ x, y, t: performance.now() }); bunyi.betul(); kata(`${B.n} siap dibina.`); papan(); semak();
+}
+function tamat() {
+  if (S.kunci) return;
+  const h = hasil(), Z = ZAMAN[S.z]; S.emas += h.e; S.beras += h.b; S.giliran++; bunyi.tekan(); kata(`Hasil dikutip: ${h.e} emas dan ${h.b} beras.`);
+  if (S.giliran > Z.had && !Z.siap(S)) { S.giliran = Z.had - 1; S.emas += 3; S.beras += 2; papan(); return surat(`<h2>Masa hampir tamat</h2><p>${Z.petua}</p><p>Rakyat menyumbang 3 emas dan 2 beras. Kamu mendapat dua giliran lagi.</p>`, 'Cuba lagi'); }
+  papan(); semak();
+}
+/* ---------- Lukisan isometrik ---------- */
+const c = $('c'), g = c.getContext('2d'); let W, H, u, ox, oy;
+function saiz() { const r = $('peta').getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); W = r.width; H = r.height; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); u = Math.min(W / (N * 2 + .6), (H - 60) / (N + 2.1)); ox = W / 2; oy = (H - N * u) / 2 + u * .55 + 14; }
+new ResizeObserver(saiz).observe($('peta')); saiz();
+const iso = (x, y, z = 0) => [ox + (x - y) * u, oy + (x + y) * u / 2 - z * u];
+const poli = (w, ...p) => { g.fillStyle = w; g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...iso(...q))); g.closePath(); g.fill(); g.strokeStyle = w; g.lineWidth = .7; g.stroke(); };
+const gelap = (h, f) => '#' + [1, 3, 5].map(i => Math.min(255, Math.round(parseInt(h.slice(i, i + 2), 16) * f)).toString(16).padStart(2, '0')).join('');
+const kotak = (x, y, z, w, d, h, k) => { poli(gelap(k, .86), [x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]); poli(gelap(k, .66), [x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]); poli(k, [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]); };
+const bumbung = (x, y, z, w, d, h, k) => { const m = y + d / 2; poli(gelap(k, .7), [x, y, z], [x + w, y, z], [x + w - .04, m, z + h], [x + .04, m, z + h]); poli(k, [x, y + d, z], [x + w, y + d, z], [x + w + .04, m, z + h], [x - .04, m, z + h]); poli(gelap(k, .6), [x + w, y, z], [x + w, y + d, z], [x + w + .04, m, z + h]); };
+const bulat = (x, y, z, r, k) => { const [a, b] = iso(x, y, z); g.fillStyle = gelap(k, .75); g.beginPath(); g.arc(a, b, r * u, 0, 7); g.fill(); g.fillStyle = k; g.beginPath(); g.arc(a - r * u * .18, b - r * u * .2, r * u * .74, 0, 7); g.fill(); };
+const pokok = (x, y, z, s = 1) => { kotak(x - .03, y - .03, z, .06, .06, .25 * s, '#7a4c28'); bulat(x, y, z + .42 * s, .2 * s, '#4f9447'); bulat(x + .07, y + .07, z + .34 * s, .14 * s, '#69ad52'); };
+const bendera = (x, y, z, t, k = '#f2c230') => { const [a, b] = iso(x, y, z), [e, f] = iso(x, y, z + .55); g.strokeStyle = '#5c3518'; g.lineWidth = Math.max(1.5, u * .035); g.beginPath(); g.moveTo(a, b); g.lineTo(e, f); g.stroke(); g.fillStyle = k; g.beginPath(); g.moveTo(e, f); g.quadraticCurveTo(e + u * .15, f + Math.sin(t * 4) * u * .06, e + u * .3, f + u * .08); g.lineTo(e, f + u * .18); g.fill(); };
+const RUPA = {
+  sawah(x, y, z, t) { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const a = x + .07 + i * .45, b = y + .07 + j * .45; kotak(a, b, z, .41, .41, .05, '#8a6a3a'); poli('#79b8a6', [a + .04, b + .04, z + .05], [a + .37, b + .04, z + .05], [a + .37, b + .37, z + .05], [a + .04, b + .37, z + .05]); g.strokeStyle = (i + j) % 2 ? '#d8c04c' : '#8cc04a'; g.lineWidth = Math.max(1.4, u * .035); for (let m = 0; m < 9; m++) { const [e, f] = iso(a + .08 + m % 3 * .12, b + .08 + (m / 3 | 0) * .12, z + .05); g.beginPath(); g.moveTo(e, f); g.lineTo(e + Math.sin(t * 2 + m + x) * u * .03, f - u * .14); g.stroke(); } } },
+  pelabuhan(x, y, z, t) { kotak(x + .06, y + .06, z, .88, .88, .07, '#b98548'); kotak(x + .14, y + .16, z + .07, .5, .46, .26, '#c48a4e'); bumbung(x + .08, y + .08, z + .33, .62, .62, .3, '#8a5a34'); for (const [a, b, k] of [[.72, .2, '#a3182b'], [.72, .46, '#e0c088'], [.2, .74, '#4a7fa0'], [.46, .74, '#e6b450']]) kotak(x + a, y + b, z + .07, .17, .17, .16, k); bendera(x + .85, y + .85, z + .07, t, '#a3182b'); },
+  kota(x, y, z, t) { const k = '#a9713c'; kotak(x + .1, y + .1, z, .8, .07, .34, k); kotak(x + .1, y + .1, z, .07, .8, .34, k); kotak(x + .34, y + .34, z, .32, .32, .5, '#c08b52'); bumbung(x + .28, y + .28, z + .5, .44, .44, .26, '#7c3a26'); kotak(x + .83, y + .1, z, .07, .8, .34, k); kotak(x + .1, y + .83, z, .8, .07, .34, k); for (const [a, b] of [[.05, .05], [.8, .05], [.05, .8], [.8, .8]]) kotak(x + a, y + b, z, .15, .15, .48, '#8f5a2c'); bendera(x + .5, y + .5, z + .72, t); },
+  balai(x, y, z, t) { kotak(x + .03, y + .03, z, .94, .94, .1, '#d9c9a4'); kotak(x + .12, y + .12, z + .1, .76, .76, .34, '#f0dfb4'); for (let i = 0; i < 5; i++) { kotak(x + .1 + i * .185, y + .86, z + .1, .05, .05, .36, '#b98032'); kotak(x + .86, y + .1 + i * .185, z + .1, .05, .05, .36, '#b98032'); } bumbung(x + .02, y + .02, z + .46, .96, .96, .3, '#b0442f'); kotak(x + .3, y + .36, z + .66, .4, .28, .16, '#f0dfb4'); bumbung(x + .22, y + .24, z + .8, .56, .52, .28, '#c9523a'); bendera(x + .5, y + .5, z + 1.05, t); },
+  lada(x, y, z, t) { kotak(x + .06, y + .06, z, .88, .88, .04, '#9a6b3c'); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const a = x + .2 + i * .3, b = y + .2 + j * .3; kotak(a - .02, b - .02, z + .04, .04, .04, .5, '#5c3518'); for (let k = 0; k < 3; k++) bulat(a, b, z + .14 + k * .16, .1 - k * .012, (i + j + k) % 2 ? '#3f8a45' : '#58a452'); } },
+  lombong(x, y, z, t) { kotak(x + .08, y + .08, z, .84, .84, .06, '#b59a78'); kotak(x + .16, y + .16, z + .06, .42, .5, .08, '#7d6a58'); poli('#4a86a0', [x + .2, y + .2, z + .14], [x + .54, y + .2, z + .14], [x + .54, y + .62, z + .14], [x + .2, y + .62, z + .14]); for (const [a, b] of [[.2, .2], [.6, .2], [.2, .66], [.6, .66]]) kotak(x + a, y + b, z + .06, .05, .05, .5, '#6b4020'); bumbung(x + .12, y + .14, z + .54, .6, .62, .2, '#8a5a34'); for (const [a, b, r] of [[.78, .78, .12], [.62, .86, .09], [.86, .58, .09]]) bulat(x + a, y + b, z + .13, r, '#aebccb'); },
+  masjid(x, y, z, t) { const piramid = (a, w, h, H, k) => { const m = .5, q = a + w; poli(gelap(k, .95), [x + a, y + q, z + h], [x + q, y + q, z + h], [x + m, y + m, z + H]); poli(gelap(k, .7), [x + q, y + a, z + h], [x + q, y + q, z + h], [x + m, y + m, z + H]); }; kotak(x + .06, y + .06, z, .88, .88, .08, '#d9c9a4'); kotak(x + .16, y + .16, z + .08, .68, .68, .3, '#c99a5e'); for (const a of [.26, .46, .66]) { poli('#5c3518', [x + a, y + .84, z + .1], [x + a + .1, y + .84, z + .1], [x + a + .1, y + .84, z + .32], [x + a, y + .84, z + .32]); poli('#4a2a12', [x + .84, y + a, z + .1], [x + .84, y + a + .1, z + .1], [x + .84, y + a + .1, z + .32], [x + .84, y + a, z + .32]); } piramid(.04, .92, .38, .78, '#7c4a2a'); kotak(x + .3, y + .3, z + .6, .4, .4, .1, '#c99a5e'); piramid(.2, .6, .68, 1.0, '#8a5530'); kotak(x + .41, y + .41, z + .88, .18, .18, .08, '#c99a5e'); piramid(.32, .36, .94, 1.2, '#96603a'); bulat(x + .5, y + .5, z + 1.23, .035, '#f2c230'); },
+  I(x, y, z, t) { for (const [a, b] of [[.14, .8], [.8, .8], [.8, .14]]) kotak(x + a, y + b, z, .07, .07, .2, '#5c3518'); kotak(x + .08, y + .08, z + .18, .84, .84, .06, '#8a5528'); kotak(x + .16, y + .16, z + .24, .68, .68, .28, '#c48a4e'); bumbung(x + .06, y + .06, z + .52, .88, .88, .42, '#e0a93a'); bendera(x + .5, y + .5, z + .92, t); }
+};
+function bingkai(ms) {
+  const t = ms / 1000; const l = g.createLinearGradient(0, 0, 0, H); l.addColorStop(0, '#f9dcae'); l.addColorStop(1, '#7dbdba'); g.fillStyle = l; g.fillRect(0, 0, W, H);
+  poli('#3a6d57', [-.1, N + .1, -.95], [N + .1, N + .1, -.95], [N + .1, -.1, -.95], [N + .1, -.1, -.8], [-.1, N + .1, -.8]);
+  poli('#8f6236', [0, N, -.75], [N, N, -.75], [N, N, -.08], [0, N, -.08]); poli('#74491f', [N, 0, -.75], [N, N, -.75], [N, N, -.08], [N, 0, -.08]);
+  const main = $('lapis').hidden;
+  for (let s = 0; s < N * 2 - 1; s++) for (let x = 0; x < N; x++) { const y = s - x; if (y < 0 || y >= N) continue; const p = PETA[y][x], b = S.petak[x + ',' + y];
+    if (p === '~') { const w = Math.sin(t * 1.4 + x * 1.7 + y * 1.1); kotak(x, y, -.7, 1, 1, .52, ['#3f9aa3', '#46a3aa'][(x + y) % 2]); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = Math.max(1, u * .03); g.beginPath(); g.moveTo(...iso(x + .3 + w * .08, y + .6, -.18)); g.lineTo(...iso(x + .6 + w * .08, y + .3, -.18)); g.stroke(); }
+    else { const z = p === 'b' ? .42 : 0; kotak(x, y, -.7, 1, 1, .7 + z, p === 'b' ? '#86a552' : ['#94bf5c', '#9dc764'][(x + y) % 2]);
+      const T = tuding && tuding[0] === x && tuding[1] === y, boleh = !sah(x, y);
+      if (main && boleh) poli(`rgba(255,240,150,${T ? .75 : .24 + .1 * Math.sin(t * 3)})`, [x + .05, y + .05, z], [x + .95, y + .05, z], [x + .95, y + .95, z], [x + .05, y + .95, z]); else if (T && main) poli('rgba(163,24,43,.45)', [x, y, z], [x + 1, y, z], [x + 1, y + 1, z], [x, y + 1, z]);
+      const L = letusan.find(l => l.x === x && l.y === y), e = L ? Math.min(1, (ms - L.t) / 380) : 1, naik = L ? (1 - e) * (1 - e) * .9 : 0;
+      if (b) { g.save(); g.globalAlpha = Math.max(0, e); RUPA[b](x, y, z + naik, t); g.restore(); } else if (p === 'I') RUPA.I(x, y, 0, t);
+      else if (p === 'h') { pokok(x + .28, y + .3, 0, 1.1); pokok(x + .72, y + .35, 0, .9); pokok(x + .45, y + .75, 0, 1.2); } else if (p === 'b') pokok(x + .3, y + .3, z, .75); }
+    // kapal dagang
+    const n = Math.min(4, S.bil('pelabuhan')); for (let i = 0; i <= n; i++) { const L = LAUT[i % LAUT.length], q = (t * .23 / (L[2] - L[1]) + i * .37) % 1, X = L[1] + q * (L[2] - L[1]), Y = L[0]; if (Math.floor(X) === x && Math.floor(Y) === y) { const zz = -.18 + Math.sin(t * 2 + i) * .02; kotak(X - .22, Y - .1, zz, .46, .2, .12, '#7a3a1c'); poli('#fff0cc', [X, Y, zz + .15], [X, Y, zz + .75], [X + .3, Y, zz + .25]); } }
+  }
+  letusan = letusan.filter(l => ms - l.t < 500); requestAnimationFrame(bingkai);
+}
+const petakDi = e => { const r = c.getBoundingClientRect(), f = z => { const a = (e.clientX - r.left - ox) / u, b = (e.clientY - r.top - oy + z * u) / u * 2; return [Math.floor((a + b) / 2), Math.floor((b - a) / 2)]; }, h = f(.42); return PETA[h[1]]?.[h[0]] === 'b' ? h : f(0); };
+c.onpointermove = e => tuding = petakDi(e); c.onpointerleave = () => tuding = null; c.onclick = e => { tuding = petakDi(e); if (PETA[tuding[1]]?.[tuding[0]]) letak(...tuding); };
+c.onkeydown = e => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (d) { e.preventDefault(); tuding ??= [4, 4]; tuding = tuding.map((v, i) => Math.max(0, Math.min(N - 1, v + d[i]))); } else if (e.key === 'Enter' && tuding) letak(...tuding); };
+baru(); window.UJI = { get S() { return S; }, letak, tamat, set pilih(v) { pilih = v; papan(); }, iso };
+if (PRATONTON) { S.petak = { '3,2': 'pelabuhan', '7,3': 'pelabuhan', '5,1': 'sawah', '6,3': 'sawah', '5,3': 'sawah', '5,4': 'sawah', '4,5': 'sawah', '2,3': 'sawah', '0,0': 'kota', '7,7': 'kota', '6,5': 'balai', '0,4': 'pelabuhan' }; S.z = 2; S.emas = 14; S.beras = 22; S.giliran = 5; papan(); kata('Pilih petak untuk Pelabuhan.'); pilih = 'pelabuhan'; papan(); } else zaman();
+requestAnimationFrame(bingkai);
+</script></body></html>
