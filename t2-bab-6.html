@@ -6,7 +6,7 @@
 <title>Kesultanan Johor Riau | HikayatLah</title>
 <meta name="description" content="Pelajaran interaktif Sejarah Tingkatan 2, Bab 6.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0710">
+<meta name="theme-color" content="#0e0806">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,18 +14,22 @@
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
-<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e6425388">
-<script src="kandungan.js?v=e6425388"></script>
-<script src="laman.js?v=e6425388"></script>
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=0bb3f93a">
+<link rel="stylesheet" href="style.css?v=0bb3f93a">
+<script src="kandungan.js?v=0bb3f93a"></script>
+<script src="pentas.js?v=0bb3f93a"></script>
+<script src="laman.js?v=0bb3f93a"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
-<header class="buka-jendela rendah">
-  <div class="pandangan"><img src="media/t2/bab-6/04-perahu-ke-johor.webp" alt="Perahu diraja Melayu dengan bendera kuning memasuki muara sungai ketika subuh"></div>
-  <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 6</p><h1>Kesultanan Johor Riau</h1></div>
-</header>
-<script>jendela()</script>
+<header class="muka-filem"><div class="isi kata" id="muka"></div></header>
+<script>
+{
+  const b = BAB[KOD]; $('muka').innerHTML = `${tajukFilem(KOD)}<p class="tanya-muka">${b.tanya}</p><p class="penuh"><a href="tingkatan.html?t=${b.t}">Tingkatan ${b.t}</a>, Bab ${b.no}${b.nama.endsWith(b.pendek) ? '' : `: ${b.nama}`}</p><div class="baris aksi"><a class="butang" href="#buku">Baca kisahnya</a><a class="butang kosong" href="#video">Tonton video</a></div>`;
+  [...$('muka').children].forEach((e, i) => e.style.setProperty('--i', i));
+}
+</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
   <a href="#buku">Buku cerita</a><a href="#video">Tonton</a><a href="#pengasasan">6.1 Pengasasan</a><a href="#cabaran">Cabaran</a><a href="#kegemilangan">6.2 Kegemilangan</a><a href="#persuratan">Persuratan</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
@@ -34,30 +38,27 @@
   <div class="kepala"><h2>Buku cerita</h2><p>Selak halamannya, atau baca pada skrin penuh.</p></div>
   <div id="cerita"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="video"><div class="isi">
   <div class="kepala"><h2>Kerajaan yang enggan mati</h2><p>Bagaimanakah kerajaan yang terus diburu boleh menjadi lebih hebat? Sekarang, tonton kisahnya. Video akan berhenti tiga kali untuk kamu menjawab.</p></div>
   <div id="pemain"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="pengasasan"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-6/03-raja-ali.mp4" poster="media/t2/bab-6/03-raja-ali-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Seorang sultan muda memandang jauh di tepi sungai ketika subuh"></video>
-    <div class="tulis"><h2>6.1 Pengasasan Johor Riau</h2><p>Melaka sudah jatuh, tetapi warisnya masih ada. Pada tahun 1528, Raja Ali, putera Sultan Mahmud Shah dan Tun Fatimah, mengasaskan sebuah kerajaan baharu.</p><p>Baginda menggunakan gelaran Sultan Alauddin Riayat Shah I. Bendahara Seri Nara Diraja dititahkan menghimpunkan rakyat untuk membuka negeri di pesisir Sungai Johor.</p></div>
+    <div class="tulis"><h2><span class="no-bhg">6.1</span>Pengasasan Johor Riau</h2><p>Melaka sudah jatuh, tetapi warisnya masih ada. Pada tahun 1528, Raja Ali, putera Sultan Mahmud Shah dan Tun Fatimah, mengasaskan sebuah kerajaan baharu.</p><p>Baginda menggunakan gelaran Sultan Alauddin Riayat Shah I. Bendahara Seri Nara Diraja dititahkan menghimpunkan rakyat untuk membuka negeri di pesisir Sungai Johor.</p></div>
   </div>
   <div class="blok"><h3>Rahsia Kota Kara</h3><p>Inilah pusat pemerintahan yang pertama. Mengapakah baginda memilih tempat ini?</p><div id="kota"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain"><div class="isi subtopik">
   <div class="blok"><h2>Kamu ialah sultan</h2><p>Empat saat genting. Buat keputusan kamu, kemudian lihat apa yang benar-benar berlaku.</p>
     <div class="lembar"><div class="meja titah" id="titah"></div></div></div>
   <div class="blok"><h3>Kerajaan yang berpindah</h3><p>Setiap kali diancam, pusat pemerintahan berpindah. Pilih satu tempat untuk mengenalinya.</p><div class="pembesar" id="ibukota"></div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="cabaran"><div class="isi subtopik">
   <div class="dua balik">
     <video class="klip bingkai" data-src="media/t2/bab-6/13-tiga-segi.mp4" poster="media/t2/bab-6/13-tiga-segi-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Tiga angkatan kapal berhadapan di tengah laut yang bergelora"></video>
@@ -81,12 +82,12 @@
     <div class="tulis"><h3>Sahabat dari Belanda</h3><p>Pada 17 Mei 1606, Sultan Alauddin Riayat Shah II dan Admiral Cornelis Matelief de Jonge menandatangani perjanjian di atas kapal Oranje.</p><p>Pada 2 Ogos 1640, mereka mula mengepung Portugis di Melaka. Orang Johor:</p><ul><li>mengangkut peralatan perang</li><li>membuat tapak meriam</li><li>menggali parit kubu</li><li>menyekat musuh lari ke dalam hutan.</li></ul><p>Portugis di Melaka tewas pada bulan Januari 1641.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="kegemilangan"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-6/19-pelabuhan-riau.mp4" poster="media/t2/bab-6/19-pelabuhan-riau-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pelabuhan di antara pulau dengan ratusan kapal dagang"></video>
-    <div class="tulis"><h2>6.2 Kegemilangan Johor Riau</h2><p>Pada abad ke-16 dan ke-17, Johor muncul sebagai pusat perdagangan yang unggul. Pedagang datang dari China, Gujerat, Jawa, Siam, Belanda dan Inggeris.</p><p>Antara 500 hingga 600 buah kapal dagang berlabuh, terutamanya di pelabuhan Riau.</p></div>
+    <div class="tulis"><h2><span class="no-bhg">6.2</span>Kegemilangan Johor Riau</h2><p>Pada abad ke-16 dan ke-17, Johor muncul sebagai pusat perdagangan yang unggul. Pedagang datang dari China, Gujerat, Jawa, Siam, Belanda dan Inggeris.</p><p>Antara 500 hingga 600 buah kapal dagang berlabuh, terutamanya di pelabuhan Riau.</p></div>
   </div>
   <div class="blok"><h3>Jelajah Johor Lama</h3><p>Sungai yang lebar dan dalam membawa dunia ke sini. Dekati setiap sudut.</p><div id="pelabuhan"></div></div>
 </div></section>
@@ -96,7 +97,6 @@
     <video class="klip bingkai" data-src="media/t2/bab-6/20-gudang-bawah-tanah.mp4" poster="media/t2/bab-6/20-gudang-bawah-tanah-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pekerja membawa guni lada dan gulungan kain ke dalam gudang bawah tanah"></video></div>
   <div class="gudang" id="gudang"></div>
 </div></div></div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas"><div class="isi subtopik">
   <div class="blok"><h3>Rahsia pelabuhan yang cekap</h3><div class="pilih" id="p-pelabuhan"></div><div class="panel" id="i-pelabuhan" aria-live="polite"></div></div>
@@ -110,8 +110,8 @@
     <div class="tulis"><h3>Orang Laut, wira yang jarang disebut</h3><p>Mereka mengawal pelabuhan, menunda kapal dagang dan menunjukkan arah. Mereka juga menjadi tentera angkatan laut.</p><p>Orang Laut mahir membina kapal pesisir seperti kolek, banteng, penjajap, balok dan pencalang.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="persuratan"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-6/26-tun-seri-lanang.mp4" poster="media/t2/bab-6/26-tun-seri-lanang-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Tun Seri Lanang menulis pada waktu malam dengan cahaya pelita"></video>
@@ -121,7 +121,6 @@
   <div class="lembar"><h3>Fikirkan</h3><p style="margin:12px 0">Kota Kara sudah tiada, tetapi Sulalatus Salatin masih dibaca. Pada pendapat kamu, manakah yang lebih kuat untuk mengekalkan sebuah bangsa: kota atau cerita?</p>
     <details><summary>Lihat cadangan jawapan</summary><ul><li>Kota melindungi rakyat ketika diserang, tetapi boleh dimusnahkan.</li><li>Cerita menyimpan asal usul, adat dan nilai, lalu diwarisi dari satu generasi ke generasi yang lain.</li><li>Johor Riau memerlukan kedua-duanya: strategi untuk bertahan, dan karya untuk diingati.</li></ul></details></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas"><div class="isi subtopik">
   <div class="dua balik">
@@ -130,16 +129,15 @@
   </div>
 </div></section>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="masa"><div class="isi">
   <div class="kepala"><h2>Kembara tiga ratus tahun</h2></div><div id="mesin"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="kuiz"><div class="isi">
   <div class="kepala"><h2>Rebut cap mohor Johor</h2><p>Jawab lapan soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
   <div class="lembar"><div id="kad"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="main"><div class="isi">
   <div class="kepala"><h2>Main kisah ini</h2><p>Tiga permainan menggunakan fakta yang baru kamu pelajari.</p></div>
@@ -147,10 +145,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-6.js?v=e6425388"></script>
-<script src="soalan.js?v=e6425388"></script>
+<script src="data/t2-bab-6.js?v=0bb3f93a"></script>
+<script src="soalan.js?v=0bb3f93a"></script>
 <script>
 {
+  babakLaman(filem(KOD), [2, 5, 8, 11].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
   bukuCerita($('cerita'));
   pemain($('pemain'), { fail: 'media/t2/bab-6/kisah', label: 'Kisah Johor Riau, video cerita Bab 6', henti: [
     [89.9, 'Mengapakah Sayong Pinang lebih selamat daripada Kota Kara?', ['Kotanya diperbuat daripada batu', 'Sungainya sempit, jadi kapal perang sukar masuk', 'Portugis tidak tahu berenang'], 1, 'Kapal perang musuh sukar melintasi sungai yang sempit.'],

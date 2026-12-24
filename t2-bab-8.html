@@ -6,7 +6,7 @@
 <title>Empat Jalan ke Takhta | HikayatLah</title>
 <meta name="description" content="Pelajaran interaktif Sejarah Tingkatan 2, Bab 8.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0710">
+<meta name="theme-color" content="#0e0806">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,18 +14,22 @@
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
-<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e6425388">
-<script src="kandungan.js?v=e6425388"></script>
-<script src="laman.js?v=e6425388"></script>
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=0bb3f93a">
+<link rel="stylesheet" href="style.css?v=0bb3f93a">
+<script src="kandungan.js?v=0bb3f93a"></script>
+<script src="pentas.js?v=0bb3f93a"></script>
+<script src="laman.js?v=0bb3f93a"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
-<header class="buka-jendela rendah">
-  <div class="pandangan"><img src="media/t2/bab-8/01-gunung-jerai.webp" alt="Kapal dari Parsi menghampiri muara sungai di Kedah dengan Gunung Jerai di belakangnya"></div>
-  <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 8</p><h1>Kedah, Kelantan, Negeri Sembilan dan Perlis</h1></div>
-</header>
-<script>jendela()</script>
+<header class="muka-filem"><div class="isi kata" id="muka"></div></header>
+<script>
+{
+  const b = BAB[KOD]; $('muka').innerHTML = `${tajukFilem(KOD)}<p class="tanya-muka">${b.tanya}</p><p class="penuh"><a href="tingkatan.html?t=${b.t}">Tingkatan ${b.t}</a>, Bab ${b.no}${b.nama.endsWith(b.pendek) ? '' : `: ${b.nama}`}</p><div class="baris aksi"><a class="butang" href="#buku">Baca kisahnya</a><a class="butang kosong" href="#video">Tonton video</a></div>`;
+  [...$('muka').children].forEach((e, i) => e.style.setProperty('--i', i));
+}
+</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
   <a href="#buku">Buku cerita</a><a href="#video">Tonton</a><a href="#kedah">Kedah</a><a href="#kelantan">Kelantan</a><a href="#ns">Negeri Sembilan</a><a href="#perlis">Perlis</a><a href="#hubungan">8.2 Hubungan</a><a href="#dagang">Dagang</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
@@ -34,18 +38,15 @@
   <div class="kepala"><h2>Buku cerita</h2><p>Selak halamannya, atau baca pada skrin penuh.</p></div>
   <div id="cerita"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="video"><div class="isi">
   <div class="kepala"><h2>Empat jalan ke takhta</h2><p>Di manakah sebuah negeri mencari rajanya? Sekarang, tonton kisahnya. Video akan berhenti tiga kali untuk kamu menjawab.</p></div>
   <div id="pemain"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas"><div class="isi subtopik">
-  <div class="blok"><h2>8.1 Empat kerajaan, empat permulaan</h2><p>Kedah ialah kerajaan terawal di negara kita. Tiga yang lain diasaskan selepas berakhirnya Kesultanan Melayu Melaka. Pilih satu untuk melihat jalannya ke takhta.</p><div class="pembesar" id="takhta"></div></div>
+  <div class="blok"><h2><span class="no-bhg">8.1</span>Empat kerajaan, empat permulaan</h2><p>Kedah ialah kerajaan terawal di negara kita. Tiga yang lain diasaskan selepas berakhirnya Kesultanan Melayu Melaka. Pilih satu untuk melihat jalannya ke takhta.</p><div class="pembesar" id="takhta"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="kedah"><div class="isi subtopik">
   <div class="dua balik">
@@ -59,8 +60,8 @@
     <div class="tulis"><h3>Dari Kota Siputih ke Alor Setar</h3><p>Kedah berkembang dengan membuka kota baharu. Pada tahun 1282, Tunku Ahmad membuka Kota Siputih untuk menghadapi ancaman Siam dan Acheh.</p><p>Sultan Muhammad Jiwa Zainal Adilin Mu'adzam Shah II, Sultan Kedah ke-19, mengasaskan Alor Setar. Balai Besar dibina pada tahun 1735 bersempena dengan pengisytiharannya sebagai ibu negeri.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="kelantan"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-8/09-dua-kota.mp4" poster="media/t2/bab-8/09-dua-kota-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Dua kota kayu berhadapan di tebing sungai yang bertentangan"></video>
@@ -76,8 +77,8 @@
     <article><video class="klip" data-src="media/t2/bab-8/12-kota-bharu.mp4" poster="media/t2/bab-8/12-kota-bharu-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Istana kayu dan pasar di Kota Bharu"></video><div class="teks"><b>Kota Bharu, 1844</b><p>Sultan Muhammad II mengasaskan Kota Bharu dan membina Istana Balai Besar. Undang-undang syarak dikuatkuasakan, dan Kelantan menjadi aman.</p></div></article>
   </div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="ns"><div class="isi subtopik">
   <div class="dua balik">
     <video class="klip bingkai" data-src="media/t2/bab-8/14-empat-penghulu.mp4" poster="media/t2/bab-8/14-empat-penghulu-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Empat penghulu berunding mengelilingi pelita pada waktu malam"></video>
@@ -90,8 +91,8 @@
   <div class="blok"><h3>Cantumkan sembilan "negeri"</h3><p>Dalam istilah Minangkabau, "negeri" bermaksud kawasan atau daerah. Cari sembilan yang betul. Lima nama lain datang dari tempat lain.</p>
     <div class="lembar"><div class="muat" id="sembilan"></div></div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="perlis"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-8/20-empat-bahagian.mp4" poster="media/t2/bab-8/20-empat-bahagian-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pembesar melihat peta yang dibahagikan kepada empat kawasan"></video>
@@ -107,12 +108,11 @@
     <div class="pokok" id="pokok"></div>
   </div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="hubungan"><div class="isi subtopik">
   <div class="dua balik">
     <video class="klip bingkai" data-src="media/t2/bab-8/25-utusan-diraja.mp4" poster="media/t2/bab-8/25-utusan-diraja-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Perahu utusan diraja disambut di jeti sebuah kerajaan Melayu"></video>
-    <div class="tulis"><h2>8.2 Tiada negeri yang berdiri seorang diri</h2><p>Pada peringkat awal, hubungan luar memperkukuh kedaulatan. Apabila negeri sudah stabil, hubungan itu membawa kemakmuran.</p></div>
+    <div class="tulis"><h2><span class="no-bhg">8.2</span>Tiada negeri yang berdiri seorang diri</h2><p>Pada peringkat awal, hubungan luar memperkukuh kedaulatan. Apabila negeri sudah stabil, hubungan itu membawa kemakmuran.</p></div>
   </div>
   <div class="blok"><h3>Tiga asas hubungan</h3><div class="pilih" id="p-asas"></div><div class="panel" id="i-asas" aria-live="polite"></div></div>
   <div class="blok"><h3>Tiga cara bersahabat</h3><div class="serang">
@@ -123,7 +123,6 @@
   <div class="lembar"><h3>Fikirkan</h3><p style="margin:12px 0">Empat Penghulu Luak boleh sahaja memilih salah seorang daripada mereka menjadi raja. Pada pendapat kamu, mengapakah mereka menjemput orang luar?</p>
     <details><summary>Lihat cadangan jawapan</summary><ul><li>Pemerintah dari luar boleh dilihat lebih adil kerana tidak memihak kepada mana-mana luak.</li><li>Masyarakatnya berasal dari Minangkabau, jadi mereka menghormati keturunan raja di sana.</li><li>Keputusan bersama mengelakkan perebutan kuasa dan menunjukkan semangat permuafakatan.</li></ul></details></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="dagang"><div class="isi subtopik">
   <div class="blok"><h2>Sungai, jalan raya zaman dahulu</h2><p>Lembah Bujang di Kedah menerima pedagang tempatan dan luar. Dekati setiap sudut pelabuhan ini.</p><div id="bujang"></div></div>
@@ -135,18 +134,16 @@
     <video class="klip bingkai" data-src="media/t2/bab-8/33-perahu-sagor.mp4" poster="media/t2/bab-8/33-perahu-sagor-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Tukang menebuk batang balak menjadi perahu di tepi sungai"></video></div>
   <div class="gudang" id="pedagang"></div>
 </div></div></div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="masa"><div class="isi">
   <div class="kepala"><h2>Kembara seribu tahun lebih</h2></div><div id="mesin"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="kuiz"><div class="isi">
   <div class="kepala"><h2>Rebut cap mohor empat negeri</h2><p>Jawab sembilan soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
   <div class="lembar"><div id="kad"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="main"><div class="isi">
   <div class="kepala"><h2>Main kisah ini</h2><p>Tiga permainan menggunakan fakta yang baru kamu pelajari.</p></div>
@@ -154,10 +151,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-8.js?v=e6425388"></script>
-<script src="soalan.js?v=e6425388"></script>
+<script src="data/t2-bab-8.js?v=0bb3f93a"></script>
+<script src="soalan.js?v=0bb3f93a"></script>
 <script>
 {
+  babakLaman(filem(KOD), [2, 5, 8, 11].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
   bukuCerita($('cerita'));
   pemain($('pemain'), { fail: 'media/t2/bab-8/kisah', label: 'Empat jalan ke takhta, video cerita Bab 8', henti: [
     [51.9, 'Siapakah yang melantik Maharaja Derbar Raja menjadi Raja Kedah?', ['Raja Siam', 'Tan Dermadewa dan Tun Perkasa', 'Undang Yang Empat'], 1, 'Kedua-duanya ketua orang Melayu di Kedah.'],

@@ -6,7 +6,7 @@
 <title>Peti Pusaka: Warisan Empat Negeri | HikayatLah</title>
 <meta name="description" content="Pelajaran interaktif Sejarah Tingkatan 2, Bab 9.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0710">
+<meta name="theme-color" content="#0e0806">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,18 +14,22 @@
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
-<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e6425388">
-<script src="kandungan.js?v=e6425388"></script>
-<script src="laman.js?v=e6425388"></script>
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=0bb3f93a">
+<link rel="stylesheet" href="style.css?v=0bb3f93a">
+<script src="kandungan.js?v=0bb3f93a"></script>
+<script src="pentas.js?v=0bb3f93a"></script>
+<script src="laman.js?v=0bb3f93a"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
-<header class="buka-jendela rendah">
-  <div class="pandangan"><img src="media/t2/bab-9/06-pertabalan.webp" alt="Istiadat pertabalan di balairung kayu, dengan alat kebesaran dibawa di atas bantal kuning"></div>
-  <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 9</p><h1>Warisan Kedah, Kelantan, Negeri Sembilan dan Perlis</h1></div>
-</header>
-<script>jendela()</script>
+<header class="muka-filem"><div class="isi kata" id="muka"></div></header>
+<script>
+{
+  const b = BAB[KOD]; $('muka').innerHTML = `${tajukFilem(KOD)}<p class="tanya-muka">${b.tanya}</p><p class="penuh"><a href="tingkatan.html?t=${b.t}">Tingkatan ${b.t}</a>, Bab ${b.no}${b.nama.endsWith(b.pendek) ? '' : `: ${b.nama}`}</p><div class="baris aksi"><a class="butang" href="#video">Baca kisahnya</a></div>`;
+  [...$('muka').children].forEach((e, i) => e.style.setProperty('--i', i));
+}
+</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
   <a href="#video">Buku cerita</a><a href="#warisan">9.1 Warisan</a><a href="#adat">Adat istiadat</a><a href="#undang">Undang-undang</a><a href="#surat">Persuratan</a><a href="#seni">Kesenian</a><a href="#perpatih">9.2 Adat Perpatih</a><a href="#takhta">Pemerintahan</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
@@ -34,14 +38,13 @@
   <div class="kepala"><h2>Peti pusaka</h2><p>Apakah yang tinggal apabila zaman berlalu? Selak buku ini dahulu, atau baca pada skrin penuh.</p></div>
   <div id="kisah"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="warisan"><div class="isi subtopik">
-  <div class="blok"><h2>9.1 Warisan Kedah, Kelantan dan Perlis</h2><p>Sejak diasaskan, ketiga-tiga kerajaan ini mewariskan lima perkara yang masih kekal hingga hari ini. Dekati setiap satu di dalam peti.</p><div id="peti"></div></div>
+  <div class="blok"><h2><span class="no-bhg">9.1</span>Warisan Kedah, Kelantan dan Perlis</h2><p>Sejak diasaskan, ketiga-tiga kerajaan ini mewariskan lima perkara yang masih kekal hingga hari ini. Dekati setiap satu di dalam peti.</p><div id="peti"></div></div>
   <div class="blok"><h3>Dari istana hingga ke kampung</h3><p>Sistem beraja diwarisi bersama susunan pentadbirannya. Pilih satu peringkat.</p><div class="pembesar" id="peringkat"></div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="adat"><div class="isi subtopik">
   <div class="dua balik">
     <video class="klip bingkai" data-src="media/t2/bab-9/05-daulat-tuanku.mp4" poster="media/t2/bab-9/05-daulat-tuanku-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Menteri mengetuai seruan taat setia di hadapan orang ramai"></video>
@@ -58,8 +61,8 @@
     <article><video class="klip" data-src="media/t2/bab-9/09-pengganti.mp4" poster="media/t2/bab-9/09-pengganti-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pengganti dimasyhurkan pada waktu subuh"></video><div class="teks"><b>Pemasyhuran</b><p>Pengganti dimasyhurkan sebelum jenazah pemerintah dimakamkan, supaya negeri sentiasa mempunyai pemerintah.</p></div></article>
   </div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="undang"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-9/10-undang-undang-tubuh.mp4" poster="media/t2/bab-9/10-undang-undang-tubuh-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Para pegawai mengelilingi meja untuk meneliti undang-undang tubuh"></video>
@@ -79,8 +82,8 @@
     <div class="tulis"><h3>Hukum Maksiat, abad ke-19</h3><p>Undang-undang bertulis ini melarang perbuatan laga lembu dan persembahan menora di Kelantan.</p><p>Maksiat bermaksud perbuatan berdosa yang melanggar ajaran agama Islam.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="surat"><div class="isi subtopik">
   <div class="dua balik">
     <video class="klip bingkai" data-src="media/t2/bab-9/13-penulis-1821.mp4" poster="media/t2/bab-9/13-penulis-1821-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Seorang penulis istana membayangkan kapal lama tiba di kaki gunung"></video>
@@ -96,18 +99,16 @@
     <article><video class="klip" data-src="media/t2/bab-9/16-hikayat-seri-kelantan.mp4" poster="media/t2/bab-9/16-hikayat-seri-kelantan-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Seorang tua menunjukkan buku lama kepada cucunya"></video><div class="teks"><b>Hikayat Seri Kelantan</b><p>Kisah pemerintahan Kelantan dari zaman Che Siti Wan Kembang, Puteri Saadong dan Raja Abdullah hingga tahun 1900.</p></div></article>
   </div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="seni"><div class="isi subtopik">
   <div class="blok"><h2>Warisan yang boleh dilihat dan didengar</h2><p>Kesenian menjadi identiti setiap kerajaan. Mulakan dengan rumah tradisional Kelantan ini.</p><div id="rumah"></div></div>
   <div class="blok"><h3>Bengkel dan pentas</h3><p>Pilih satu seni untuk melihat pewarisnya bekerja.</p><div class="pilih" id="p-seni"></div><div class="panel" id="i-seni" aria-live="polite"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="perpatih"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-9/27-perantau-minangkabau.mp4" poster="media/t2/bab-9/27-perantau-minangkabau-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Keluarga Minangkabau tiba di lembah dan mula membina rumah"></video>
-    <div class="tulis"><h2>9.2 Adat Perpatih</h2><p>Perantau Minangkabau menetap di Rembau, Sungai Ujong, Johol dan Naning. Mereka mengamalkan adat Minangkabau yang dibawa oleh Dato' Perpatih Nan Sebatang, yang kemudian disesuaikan dengan adat orang tempatan.</p><p>Tujuannya jelas: melindungi kepentingan individu dan masyarakat.</p></div>
+    <div class="tulis"><h2><span class="no-bhg">9.2</span>Adat Perpatih</h2><p>Perantau Minangkabau menetap di Rembau, Sungai Ujong, Johol dan Naning. Mereka mengamalkan adat Minangkabau yang dibawa oleh Dato' Perpatih Nan Sebatang, yang kemudian disesuaikan dengan adat orang tempatan.</p><p>Tujuannya jelas: melindungi kepentingan individu dan masyarakat.</p></div>
   </div>
   <div class="blok"><h3>Lima keunikan Adat Perpatih</h3><div class="pilih" id="p-unik"></div><div class="panel" id="i-unik" aria-live="polite"></div></div>
   <div class="blok"><h3>Kamu seorang Lembaga</h3><p>Lembaga menjaga keamanan sukunya. Empat orang datang meminta keputusan kamu.</p>
@@ -117,7 +118,6 @@
     <div class="tulis"><h3>Orang semenda</h3><p>Lelaki yang berkahwin tinggal di rumah isteri dan menjadi anggota suku isterinya. Beliau mengerjakan tanah pusaka isteri, menjaga nama suku itu, dan membantu urusan peminangan.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="takhta"><div class="isi subtopik">
   <div class="dua">
@@ -132,18 +132,16 @@
   <div class="lembar"><h3>Fikirkan</h3><p style="margin:12px 0">Setiap pemimpin dalam Adat Perpatih dipilih melalui permuafakatan. Pada pendapat kamu, di manakah kamu melihat prinsip demokrasi di sini?</p>
     <details><summary>Lihat cadangan jawapan</summary><ul><li>Anak buah mempunyai suara dalam melantik ketua mereka.</li><li>Setiap peringkat memilih wakil untuk peringkat yang lebih tinggi.</li><li>Keputusan dibuat melalui perbincangan bersama, bukan oleh seorang sahaja.</li></ul></details></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="masa"><div class="isi">
   <div class="kepala"><h2>Jejak pewaris</h2></div><div id="mesin"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="kuiz"><div class="isi">
   <div class="kepala"><h2>Rebut cap mohor pewaris</h2><p>Jawab sepuluh soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
   <div class="lembar"><div id="kad"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="main"><div class="isi">
   <div class="kepala"><h2>Main kisah ini</h2><p>Permainan ini menggunakan fakta yang baru kamu pelajari.</p></div>
@@ -151,10 +149,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-9.js?v=e6425388"></script>
-<script src="soalan.js?v=e6425388"></script>
+<script src="data/t2-bab-9.js?v=0bb3f93a"></script>
+<script src="soalan.js?v=0bb3f93a"></script>
 <script>
 {
+  babakLaman(filem(KOD), [2, 5, 8, 11].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
   bukuCerita($('kisah'));
   const buku = (g, t) => `<div class="buku"><img src="${M}${g}-kecil.webp" alt="" loading="lazy"><div>${t}</div></div>`;
 

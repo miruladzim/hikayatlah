@@ -6,7 +6,7 @@
 <title>Empat Takhta, Satu Warisan | HikayatLah</title>
 <meta name="description" content="Pelajaran interaktif Sejarah Tingkatan 2, Bab 7.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0710">
+<meta name="theme-color" content="#0e0806">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,18 +14,22 @@
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
-<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e6425388">
-<script src="kandungan.js?v=e6425388"></script>
-<script src="laman.js?v=e6425388"></script>
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=0bb3f93a">
+<link rel="stylesheet" href="style.css?v=0bb3f93a">
+<script src="kandungan.js?v=0bb3f93a"></script>
+<script src="pentas.js?v=0bb3f93a"></script>
+<script src="laman.js?v=0bb3f93a"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
-<header class="buka-jendela rendah">
-  <div class="pandangan"><img src="media/t2/bab-7/01-empat-perahu.webp" alt="Empat perahu diraja berbendera kuning meninggalkan pelabuhan Melayu ketika matahari terbit"></div>
-  <div class="kata"><p><a href="tingkatan.html?t=2">Tingkatan 2</a>, Bab 7</p><h1>Pahang, Perak, Terengganu dan Selangor</h1></div>
-</header>
-<script>jendela()</script>
+<header class="muka-filem"><div class="isi kata" id="muka"></div></header>
+<script>
+{
+  const b = BAB[KOD]; $('muka').innerHTML = `${tajukFilem(KOD)}<p class="tanya-muka">${b.tanya}</p><p class="penuh"><a href="tingkatan.html?t=${b.t}">Tingkatan ${b.t}</a>, Bab ${b.no}${b.nama.endsWith(b.pendek) ? '' : `: ${b.nama}`}</p><div class="baris aksi"><a class="butang" href="#buku">Baca kisahnya</a><a class="butang kosong" href="#video">Tonton video</a></div>`;
+  [...$('muka').children].forEach((e, i) => e.style.setProperty('--i', i));
+}
+</script>
 <nav class="sub" aria-label="Bahagian bab"><div class="isi">
   <a href="#buku">Buku cerita</a><a href="#video">Tonton</a><a href="#pengasasan">7.1 Pengasasan</a><a href="#kebesaran">Alat kebesaran</a><a href="#warisan">7.2 Warisan</a><a href="#adat">Adat</a><a href="#ekonomi">Ekonomi</a><a href="#masa">Mesin masa</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
 </div><i id="kemajuan"></i></nav>
@@ -34,22 +38,19 @@
   <div class="kepala"><h2>Buku cerita</h2><p>Selak halamannya, atau baca pada skrin penuh.</p></div>
   <div id="cerita"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="video"><div class="isi">
   <div class="kepala"><h2>Empat takhta, satu warisan</h2><p>Apabila sebuah kota jatuh, ke manakah warisannya pergi? Sekarang, tonton kisahnya. Video akan berhenti tiga kali untuk kamu menjawab.</p></div>
   <div id="pemain"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="pengasasan"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-7/02-perpisahan-melaka.mp4" poster="media/t2/bab-7/02-perpisahan-melaka-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Seorang putera Melaka mengucapkan selamat tinggal kepada ayahandanya di jeti istana"></video>
-    <div class="tulis"><h2>7.1 Empat kerajaan lahir</h2><p>Pahang dan Perak diasaskan terus oleh keluarga diraja Melaka. Terengganu dan Selangor pula lahir daripada keluarga yang berpengaruh dalam Kesultanan Johor Riau.</p><p>Jaraknya hampir tiga ratus tahun, tetapi keempat-empatnya membawa tradisi yang sama.</p></div>
+    <div class="tulis"><h2><span class="no-bhg">7.1</span>Empat kerajaan lahir</h2><p>Pahang dan Perak diasaskan terus oleh keluarga diraja Melaka. Terengganu dan Selangor pula lahir daripada keluarga yang berpengaruh dalam Kesultanan Johor Riau.</p><p>Jaraknya hampir tiga ratus tahun, tetapi keempat-empatnya membawa tradisi yang sama.</p></div>
   </div>
   <div class="blok"><h3>Siapa, bila dan di mana?</h3><p>Pilih satu kerajaan untuk mengenali pengasasnya.</p><div class="pembesar" id="takhta"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain"><div class="isi subtopik">
   <div class="dua balik">
@@ -59,7 +60,6 @@
   <div class="blok" id="kebesaran"><h2>Muatkan perahu diraja</h2><p>Kamu pengiring Raja Muzaffar. Pilih lima barang yang benar-benar dibawa ke Perak. Awas, ada barang dari tempat dan zaman yang lain.</p>
     <div class="lembar"><div class="muat" id="muat"></div></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas"><div class="isi subtopik">
   <div class="blok"><h3>Mengapakah barang ini istimewa?</h3><p>Alat kebesaran mesti ada semasa pertabalan raja. Dekati setiap satu.</p><div id="alat"></div></div>
@@ -68,7 +68,6 @@
     <div class="tulis"><h3>Hadiah daripada Tok Temong</h3><p>Tok Temong ialah pemerintah di daerah Temong sebelum zaman Sultan Muzaffar Shah. Pada hari pertabalan baginda, Tok Temong menghadiahkan sebutir batu geliga bernama Mestika Embun.</p><p>Batu itu menjadi alat kebesaran negeri Perak hingga hari ini.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain"><div class="isi subtopik">
   <div class="dua balik">
@@ -85,12 +84,12 @@
     <article><video class="klip" data-src="media/t2/bab-7/23-kereta-api.mp4" poster="media/t2/bab-7/23-kereta-api-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Kereta api wap melalui sebuah pekan"></video><div class="teks"><b>Selangor</b><p>Pada zaman Sultan Ala'iddin Suleiman Shah (1898 hingga 1938), banyak jalan raya dan landasan kereta api dibina.</p></div></article>
   </div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="warisan"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-7/24-pembesar-empat.mp4" poster="media/t2/bab-7/24-pembesar-empat-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Empat pembesar duduk menghadap takhta di balai istana"></video>
-    <div class="tulis"><h2>7.2 Apa yang diwarisi daripada Melaka?</h2><p>Sultan ialah tonggak utama kerajaan. Sistem Pembesar Empat Lipatan dari Melaka turut diteruskan, tetapi setiap negeri menyesuaikannya mengikut keperluan sendiri.</p><p>Di Perak, lipatannya sampai kepada tiga puluh dua orang pembesar.</p></div>
+    <div class="tulis"><h2><span class="no-bhg">7.2</span>Apa yang diwarisi daripada Melaka?</h2><p>Sultan ialah tonggak utama kerajaan. Sistem Pembesar Empat Lipatan dari Melaka turut diteruskan, tetapi setiap negeri menyesuaikannya mengikut keperluan sendiri.</p><p>Di Perak, lipatannya sampai kepada tiga puluh dua orang pembesar.</p></div>
   </div>
   <div class="blok"><h3>Siapa yang memilih sultan?</h3><div class="pilih" id="p-pilih"></div><div class="panel" id="i-pilih" aria-live="polite"></div></div>
   <div class="blok"><h3>Tangga takhta Perak</h3><p>Antara empat negeri ini, hanya Perak mengamalkan sistem penggiliran. Inilah susunannya, dari atas ke bawah.</p>
@@ -107,7 +106,6 @@
     <div class="tulis"><h3>Islam dalam pemerintahan</h3><p>Seperti di Melaka, Islam menjadi agama utama. Sultan ialah ketua agama Islam bagi negerinya.</p><p>Mufti, kadi, mahkamah syariah dan Jabatan Agama Islam mempunyai peranan yang penting. Di Selangor, mufti turut menjadi anggota Dewan di-Raja.</p></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas"><div class="isi subtopik">
   <div class="blok"><h3>Undang-undang yang diwarisi</h3><p>Hukum Kanun Melaka menjadi asas kepada undang-undang bertulis di negeri Melayu yang lain.</p></div>
@@ -122,8 +120,8 @@
       <details><summary>Lihat cadangan jawapan</summary><ul><li>Soalan membuat kita berfikir sebelum membaca jawapannya.</li><li>Jawapan yang pendek mudah dihafal dan disampaikan.</li><li>Contoh: "Apakah yang perlu dilakukan jika lewat ke sekolah? Lapor diri kepada guru bertugas."</li></ul></details></div>
   </div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="adat"><div class="isi subtopik">
   <div class="dua">
     <video class="klip bingkai" data-src="media/t2/bab-7/28-berendoi.mp4" poster="media/t2/bab-7/28-berendoi-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Bayi tidur dalam buaian berhias sambil keluarga berzikir"></video>
@@ -137,7 +135,6 @@
     <video class="klip bingkai" data-src="media/t2/bab-7/26-hukum-kanun-pahang.mp4" poster="media/t2/bab-7/26-hukum-kanun-pahang-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Penulis dan hakim menyediakan kitab undang-undang"></video></div>
   <div class="gudang" id="detektif"></div>
 </div></div></div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas"><div class="isi subtopik">
   <div class="dua balik">
@@ -146,8 +143,8 @@
   </div>
   <div class="blok"><h3>Buka rak persuratan</h3><div class="pilih" id="p-surat"></div><div class="panel" id="i-surat" aria-live="polite"></div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kain" id="ekonomi"><div class="isi subtopik">
   <div class="blok"><h2>Pelabuhan yang sibuk semula</h2><p>Pada abad ke-18, Kuala Terengganu menjadi pelabuhan entrepot. Dekati barang yang diniagakan.</p><div id="pelabuhan"></div></div>
   <div class="blok"><h3>Wang setiap negeri</h3><div class="pilih" id="p-wang"></div><div class="panel" id="i-wang" aria-live="polite"></div></div>
@@ -157,18 +154,16 @@
     <article><video class="klip" data-src="media/t2/bab-7/35-padi-selangor.mp4" poster="media/t2/bab-7/35-padi-selangor-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Petani menuai padi di sawah yang luas"></video><div class="teks"><b>Padi</b><p>Masyarakat Selangor menanam padi, buah-buahan dan sayur-sayuran. Lebihannya dijual.</p></div></article>
   </div></div>
 </div></section>
-<div class="ukir"></div>
 
+<div class="jeda-filem" aria-hidden="true"></div>
 <section class="jalur kertas" id="masa"><div class="isi">
   <div class="kepala"><h2>Kembara empat ratus tahun</h2></div><div id="mesin"></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kain" id="kuiz"><div class="isi">
   <div class="kepala"><h2>Rebut cap mohor diraja</h2><p>Jawab sembilan soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
   <div class="lembar"><div id="kad"></div></div>
 </div></section>
-<div class="ukir"></div>
 
 <section class="jalur kertas" id="main"><div class="isi">
   <div class="kepala"><h2>Main kisah ini</h2><p>Tiga permainan menggunakan fakta yang baru kamu pelajari.</p></div>
@@ -176,10 +171,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-7.js?v=e6425388"></script>
-<script src="soalan.js?v=e6425388"></script>
+<script src="data/t2-bab-7.js?v=0bb3f93a"></script>
+<script src="soalan.js?v=0bb3f93a"></script>
 <script>
 {
+  babakLaman(filem(KOD), [2, 5, 8, 11].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
   bukuCerita($('cerita'));
   pemain($('pemain'), { fail: 'media/t2/bab-7/kisah', label: 'Empat takhta, satu warisan, video cerita Bab 7', henti: [
     [93.3, 'Siapakah yang menjemput Raja Muzaffar untuk menjadi Sultan Perak?', ['Tun Saban dan Nakhoda Kassim', 'Tun Perak dan Hang Tuah', 'Daeng Chelak dan Raja Lumu'], 0, 'Kedua-dua pembesar Perak itu pergi ke Kampar, Sumatera.'],

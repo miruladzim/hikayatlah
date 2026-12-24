@@ -6,7 +6,7 @@
 <title>Kisah | HikayatLah</title>
 <meta name="description" content="Video kisah dan galeri gambar bergerak.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0710">
+<meta name="theme-color" content="#0e0806">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,27 +14,29 @@
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
-<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e6425388">
-<script src="kandungan.js?v=e6425388"></script>
-<script src="laman.js?v=e6425388"></script>
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=0bb3f93a">
+<link rel="stylesheet" href="style.css?v=0bb3f93a">
+<script src="kandungan.js?v=0bb3f93a"></script>
+<script src="pentas.js?v=0bb3f93a"></script>
+<script src="laman.js?v=0bb3f93a"></script>
 </head>
 <body>
 <script>kepalaLaman('galeri.html')</script>
+<header class="muka-filem pendek"><div class="isi kata"><h1 id="tajuk"></h1><p class="tanya-muka" id="tanya"></p></div></header>
 <main>
 <section class="jalur kain"><div class="isi">
-  <div class="kepala"><h1 id="tajuk"></h1><p id="tanya"></p></div>
   <div id="tukar"></div>
   <div id="pemain"></div>
   <div class="baris" style="margin-top:26px"><a class="butang" id="belajar"></a><a class="butang kosong" href="latihan.html">Uji diri kamu</a></div>
 </div></section>
-<div class="ukir"></div>
 <section class="jalur kain" id="galeri"><div class="isi">
   <div class="kepala"><h2 id="tajuk-galeri"></h2><p>Pilih satu gambar untuk melihatnya dengan lebih dekat.</p></div>
   <div class="galeri" id="grid"></div>
 </div></section>
 </main>
 <dialog id="besar"><div id="tayang"></div><div class="bar"><div><h3 id="nama"></h3></div><div class="baris"><button class="butang kosong" id="undur">Sebelum</button><button class="butang kosong" id="maju">Seterusnya</button><button class="butang" id="tutup">Tutup</button></div></div></dialog>
+<script>{ const b = BAB[KOD]; babakLaman(filem(KOD)); }</script>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
 <script>
 halamanBab(() => {

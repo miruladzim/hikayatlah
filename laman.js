@@ -131,21 +131,32 @@ const gelungMain = (akar, kecil) => {
 };
 const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTML = PERMAINAN.filter(([j]) => permainanBab(kod).includes(j)).map(([j, n, , l]) => `<a href="permainan/${j}.html?bab=${kod}"><i class="gelung"><img src="${gambarMain(j, kod)}" alt="" loading="lazy"></i><span><b>${n}</b>${mainSelesai(j, kod) ? 'Selesai. Main lagi?' : l}</span></a>`).join(''); gelungMain(bekas, true); };
 
+/* Setiap bab mempunyai warnanya sendiri */
+const warnaBab = k => { const s = document.documentElement.style; ['--m', '--dasar', '--terang'].forEach((n, i) => s.setProperty(n, BAB[k].warna[i])); };
 /* Navigasi yang sama pada semua halaman */
 const kepalaLaman = kini => {
   const j = document.createElement('nav');
   j.className = 'nav'; j.setAttribute('aria-label', 'Utama');
   j.innerHTML = `<div class="isi"><a class="jenama" href="${kini === 'index.html' ? kini : 'utama.html'}" aria-label="HikayatLah"><img src="media/ikon/logo.png" alt="" width="40" height="40">HikayatLah</a><div class="menu">${[['utama.html', 'Utama', 'M3 11l9-8 9 8M5.500 9v11h13V9M10 20v-6h4v6'], ['tingkatan.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1'], ['permainan.html', 'Main', 'M7 8h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.500H9A4 4 0 0 1 2 14v-1a5 5 0 0 1 5-5zM7 10.500v4M5 12.500h4M16 11.500h.1M18.500 13.500h.1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
   document.body.prepend(j);
+  document.body.insertAdjacentHTML('afterbegin', '<div id="pentas" aria-hidden="true"><canvas id="kanvas"></canvas><div class="tirai kiri"></div><div class="tirai bawah"></div><div class="tirai penuh"></div><canvas id="zarah"></canvas></div>');
+  warnaBab(KOD); PENTAS = mulaPentas();
 };
-
-/* Jendela berukir yang terbuka */
-const jendela = () => {
-  const j = document.querySelector('.buka-jendela'); if (!j) return;
-  j.insertAdjacentHTML('beforeend', '<div class="daun kiri"></div><div class="daun kanan"></div><button class="selak"></button>');
-  const b = j.querySelector('.selak'), tukar = buka => { j.classList.toggle('terbuka', buka); b.textContent = buka ? 'Tutup jendela' : 'Buka jendela'; };
-  b.onclick = () => tukar(!j.classList.contains('terbuka'));
-  tukar(tenang); if (!tenang) setTimeout(() => tukar(true), 450);
+/* Babak filem sesuatu bab untuk pentas, dan tajuk dua baris seperti pada halaman utama */
+const filem = k => { const [g, fx, dx, kesan, atas] = BAB[k].filem; return { src: `${BAB[k].media}${g}.webp`, fx, dx, kesan, atas }; };
+const tajukFilem = k => `<h1 aria-label="${BAB[k].nama}"${BAB[k].pendek.length > 10 ? ' class="panjang"' : ''}><small aria-hidden="true">${filem(k).atas}</small><span aria-hidden="true">${BAB[k].pendek}</span></h1>`;
+/* Pentas kelihatan melalui pembuka halaman dan jeda filem antara bahagian. muka: babak pembuka, jeda: babak bagi setiap jeda. */
+const babakLaman = (muka, jeda = []) => {
+  const tingkap = [...document.querySelectorAll('.muka-filem, .jeda-filem')]; let tunggu = false, m = muka;
+  const kira = () => {
+    tunggu = false; const r = tingkap.map(x => x.getBoundingClientRect()), nampak = r.map((x, i) => [Math.min(x.bottom, innerHeight) - Math.max(x.top, 0), i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0])[0];
+    PENTAS.rehat = !nampak; if (!nampak) { document.body.dataset.tirai = 'padat'; return; }
+    const i = nampak[1], buka = tingkap[i].matches('.muka-filem'); PENTAS.tukar(buka ? m : jeda[(i - 1) % jeda.length], true);
+    document.body.dataset.tirai = buka ? (innerWidth < innerHeight * 1.15 ? 'bawah' : 'kiri') : 'tiada'; document.body.classList.toggle('di-atas', scrollY < 30);
+  };
+  const jadual = () => { if (!tunggu) { tunggu = true; requestAnimationFrame(kira); } };
+  addEventListener('scroll', jadual, { passive: true }); addEventListener('resize', jadual); kira();
+  return { muka(b) { m = b; kira(); } };
 };
 
 /* Soalan: tanda jawapan, kemudian panggil siap(betul). Kekunci 1 hingga 4 atau A hingga D juga boleh digunakan. */
@@ -155,7 +166,7 @@ const soalan = (bekas, pilihan, betul, siap) => {
   semua.forEach((b, i) => b.onclick = () => {
     semua.forEach(x => x.disabled = true);
     semua[betul].classList.add('betul');
-    if (i !== betul) b.classList.add('salah');
+    b.classList.add('dihitam'); if (i !== betul) b.classList.add('salah');
     siap(i === betul, i);
   });
 };

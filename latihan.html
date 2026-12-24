@@ -6,7 +6,7 @@
 <title>Latihan dan peperiksaan | HikayatLah</title>
 <meta name="description" content="Latihan ikut topik dan peperiksaan bermasa untuk Sejarah Tingkatan 2.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0710">
+<meta name="theme-color" content="#0e0806">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,25 +14,27 @@
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
-<link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e6425388">
-<script src="kandungan.js?v=e6425388"></script>
-<script src="laman.js?v=e6425388"></script>
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=0bb3f93a">
+<link rel="stylesheet" href="style.css?v=0bb3f93a">
+<script src="kandungan.js?v=0bb3f93a"></script>
+<script src="pentas.js?v=0bb3f93a"></script>
+<script src="laman.js?v=0bb3f93a"></script>
 </head>
 <body>
 <script>kepalaLaman('latihan.html')</script>
+<header class="muka-filem pendek"><div class="isi kata"><h1>Balai latihan</h1><p class="tanya-muka"><span id="nama-bab"></span> Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan apabila kamu sudah bersedia.</p></div></header>
 <main>
 <section class="jalur kain"><div class="isi">
-  <div class="kepala"><h1>Balai latihan</h1><p><span id="nama-bab"></span> Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan apabila kamu sudah bersedia.</p></div>
   <div id="tukar"></div><div id="pilih"></div>
   <div class="lembar" id="lembar" hidden><div id="kad"></div></div>
 </div></section>
-<div class="ukir"></div>
 <section class="jalur kertas" id="struktur"><div class="isi">
   <div class="kepala"><h2>Soalan struktur</h2><p>Tulis jawapan kamu dalam buku nota, kemudian bandingkan dengan cadangan.</p></div>
   <div class="ulas" id="esei"></div>
 </div></section>
 </main>
+<script>{ const b = BAB[KOD]; babakLaman(filem(KOD)); }</script>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
 <script>
 halamanBab(() => {
