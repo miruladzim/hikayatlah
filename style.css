@@ -88,9 +88,9 @@ ul, ol { margin: 0; padding-left: 22px; }
 .pandangan img, .pandangan video { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; animation: hanyut 26s ease-in-out infinite alternate; }
 @keyframes hanyut { from { transform: scale(1.02); } to { transform: scale(1.13) translate(-1.2%, -1%); } }
 .pandangan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(30 4 11 / .93) 4%, rgb(30 4 11 / .62) 36%, rgb(30 4 11 / 0) 68%); }
-.daun { position: absolute; top: 0; bottom: 0; width: 50.2%; background-size: 100% 100%; z-index: 2; transition: transform 2.3s cubic-bezier(.6, .02, .2, 1); pointer-events: none; }
-.daun.kiri { left: 0; background-image: url(media/ui/daun-kiri.webp); transform-origin: left; box-shadow: 14px 0 40px rgb(0 0 0 / .6); }
-.daun.kanan { right: 0; background-image: url(media/ui/daun-kanan.webp); transform-origin: right; box-shadow: -14px 0 40px rgb(0 0 0 / .6); }
+.daun { position: absolute; top: 0; bottom: 0; width: 50.2%; background-size: cover; background-repeat: no-repeat; z-index: 2; transition: transform 2.3s cubic-bezier(.6, .02, .2, 1); pointer-events: none; }
+.daun.kiri { left: 0; background-image: url(media/ui/daun-kiri.webp); background-position: right center; transform-origin: left; box-shadow: 14px 0 40px rgb(0 0 0 / .6); }
+.daun.kanan { right: 0; background-image: url(media/ui/daun-kanan.webp); background-position: left center; transform-origin: right; box-shadow: -14px 0 40px rgb(0 0 0 / .6); }
 .terbuka .daun.kiri { transform: rotateY(-81deg); }
 .terbuka .daun.kanan { transform: rotateY(81deg); }
 .buka-jendela .kata { position: absolute; z-index: 3; left: max(9vw, 24px); right: max(9vw, 24px); bottom: clamp(30px, 6vh, 66px); display: grid; gap: 16px; opacity: 0; transform: translateY(26px); transition: opacity .8s 1.1s, transform .8s 1.1s; text-shadow: 0 2px 18px rgb(0 0 0 / .7); }
@@ -478,3 +478,6 @@ button, a, input, summary { touch-action: manipulation; -webkit-tap-highlight-co
 .cara .lebar { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
 @media (max-width: 900px) { .cepat.tiga { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .main-tiga li, .cara .lebar { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
+/* Telefon: daun sempit dengan nisbah sebenar, bukan daun lebar yang dihimpit */
+@media (max-width: 640px) and (orientation: portrait) { .daun.kiri { background-image: url(media/ui/daun-kiri-sempit.webp); } .daun.kanan { background-image: url(media/ui/daun-kanan-sempit.webp); } .terbuka .daun.kiri { transform: rotateY(-88deg); } .terbuka .daun.kanan { transform: rotateY(88deg); } }
