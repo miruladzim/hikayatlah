@@ -15,11 +15,11 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tema.css?v=0bb3f93a">
-<link rel="stylesheet" href="style.css?v=0bb3f93a">
-<script src="kandungan.js?v=0bb3f93a"></script>
-<script src="pentas.js?v=0bb3f93a"></script>
-<script src="laman.js?v=0bb3f93a"></script>
+<link rel="stylesheet" href="tema.css?v=702641f1">
+<link rel="stylesheet" href="style.css?v=702641f1">
+<script src="kandungan.js?v=702641f1"></script>
+<script src="pentas.js?v=702641f1"></script>
+<script src="laman.js?v=702641f1"></script>
 </head>
 <body>
 <script>kepalaLaman('podcast.html')</script>
@@ -123,9 +123,9 @@ halamanBab(() => { simpan('radio-tutup', false);
   kunci('r-main', IKON.main, 'Main', radio.togol); kunci('r-jeda', IKON.jeda, 'Jeda', radio.henti);
   $('r-muzik').onclick = () => { ketik(); radio.tukarMuzik(); };
   const L = [1, 1.25, 1.5, .75], tl = () => { $('r-laju').lastChild.textContent = `Laju ${ambil('laju', 1)}x`; $('r-laju').firstChild.style.setProperty('--p', (ambil('laju', 1) - 1) * 160 + 'deg'); $('r-laju').setAttribute('aria-label', `Kelajuan ${ambil('laju', 1)}x`); }; tl(); $('r-laju').onclick = () => { ketik(); radio.laju(L[(L.indexOf(ambil('laju', 1)) + 1) % 4]); tl(); };
-  const TD = [0, 5, 10, 15]; let ti = 0;
-  const tidur = () => { $('r-tidur').lastChild.textContent = ti ? `${TD[ti]} minit` : 'Tidur'; $('r-tidur').firstChild.style.setProperty('--p', ti * 60 + 'deg'); $('r-tidur').setAttribute('aria-label', ti ? `Radio berhenti selepas ${TD[ti]} minit` : 'Pemasa tidur: mati'); $('r-tidur').setAttribute('aria-pressed', !!ti); }; tidur();
-  $('r-tidur').onclick = () => { ketik(); ti = (ti + 1) % 4; tidur(); radio.tidurkan(TD[ti] * 60000, () => { ti = 0; tidur(); }); };
+  const TD = [0, 5, 10, 15];
+  const tidur = () => { const ti = Math.max(0, TD.indexOf(radio.tidur)); $('r-tidur').lastChild.textContent = ti ? `${TD[ti]} minit` : 'Tidur'; $('r-tidur').firstChild.style.setProperty('--p', ti * 60 + 'deg'); $('r-tidur').setAttribute('aria-label', ti ? `Radio berhenti selepas ${TD[ti]} minit` : 'Pemasa tidur: mati'); $('r-tidur').setAttribute('aria-pressed', !!ti); }; radio.pantau(tidur);
+  $('r-tidur').onclick = () => { ketik(); radio.tidurkan(TD[(TD.indexOf(radio.tidur) + 1) % 4]); };
 });
 </script>
 </body>

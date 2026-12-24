@@ -35,9 +35,9 @@ const mulaPentas = () => {
   try { if (gl) bina(); } catch (e) { console.error(e); gl = null; }
 
   /* Gambar disimpan sekejap sahaja supaya memori peranti tidak penuh */
-  const gambar = new Map(), muat = src => { if (!gambar.has(src)) { const g = new Image(); g.src = src; gambar.set(src, { g, sedia: g.decode().catch(() => { g.src = src.replace('.webp', '-kecil.webp'); return g.decode(); }).catch(() => { gambar.delete(src); }) }); } const o = gambar.get(src); gambar.delete(src); gambar.set(src, o); for (const [k, v] of gambar) { if (gambar.size <= 7) break; if (v.t && v !== A && v !== B) { gl?.deleteTexture(v.t); gambar.delete(k); } else if (!v.t) gambar.delete(k); } return o; };
-  let A = { t: null }, B = null, p = 0, mulaP = 0, tempoh = 1600, hujan = 0, sasarHujan = 0, lampu = 0, marah = 0, giliran = 0, kini = null, mula = 0, mx = 0, my = 0, tx = 0, ty = 0, W = 1, H = 1, zoomA = 0, zoomB = 0, kesan = '', akhir = 0;
-  const saiz = () => { const d = Math.min(devicePixelRatio || 1, kecil ? 1.5 : 1.35), w = akar.clientWidth, t = akar.clientHeight; W = w; H = t; c.width = w * d; c.height = t * d; const e = Math.min(devicePixelRatio || 1, 2); z.width = w * e; z.height = t * e; x2.setTransform(e, 0, 0, e, 0, 0); if (gl) gl.viewport(0, 0, c.width, c.height); if (TENANG) lukis(performance.now()); };
+  const gambar = new Map(), muat = src => { if (!gambar.has(src)) { const g = new Image(); g.src = src; gambar.set(src, { g, sedia: g.decode().catch(() => { g.src = src.replace('.webp', '-kecil.webp'); return g.decode(); }).catch(() => { gambar.delete(src); }) }); } const o = gambar.get(src); gambar.delete(src); gambar.set(src, o); for (const [k, v] of gambar) { if (gambar.size <= 7) break; if (v.t && v.t === A.t || v.t && v.t === B?.t) continue; if (v.t) { gl?.deleteTexture(v.t); gambar.delete(k); } else if (v !== o) gambar.delete(k); } return o; };
+  let A = { t: null }, B = null, p = 0, mulaP = 0, tempoh = 1600, hujan = 0, sasarHujan = 0, lampu = 0, marah = 0, giliran = 0, kini = null, mula = 0, mx = 0, my = 0, tx = 0, ty = 0, W = 1, H = 1, zoomA = 0, zoomB = 0, kesan = '', akhir = 0, skala = 1;
+  const saiz = () => { const d = Math.min(devicePixelRatio || 1, kecil ? 1.5 : 1.35) * skala, w = akar.clientWidth, t = akar.clientHeight; W = w; H = t; c.width = w * d; c.height = t * d; const e = Math.min(devicePixelRatio || 1, 2); z.width = w * e; z.height = t * e; x2.setTransform(e, 0, 0, e, 0, 0); if (gl) gl.viewport(0, 0, c.width, c.height); if (TENANG) lukis(performance.now()); };
   const letak = (o, masa) => [o.b?.fx ?? .5, W > H * 1.15 ? o.b?.dx ?? 0 : 0, (TENANG ? 1.04 : 1.05 + Math.min(.09, masa * .0045)) , o.t ? 1 : 0];
   function lukis(ms) {
     const t = ms / 1000; tx += (mx - tx) * .05; ty += (my - ty) * .05; hujan += (sasarHujan - hujan) * .05; lampu *= .955; marah *= .965;
@@ -68,10 +68,10 @@ const mulaPentas = () => {
     x2.globalCompositeOperation = 'source-over';
   };
   /* Kira-kira 40 bingkai sesaat sudah lancar dan menjimatkan bateri. Peranti perlahan mendapat kanvas yang lebih kecil. */
-  let rehat = false, lama = 0, jumlah = 0, kira = 0, skala = 1;
+  let rehat = false, jumlah = 0, kira = 0;
   const gelung = ms => { requestAnimationFrame(gelung); if (rehat || document.hidden || document.documentElement.classList.contains('berbingkai') || ms - akhir < 22) return; const d = ms - akhir; akhir = ms; if (d < 200 && ms > 5000 && !B) { jumlah += d; if (++kira === 60) { if (jumlah / 60 > 46 && skala > .6) { skala *= .75; c.width = c.width * .75; c.height = c.height * .75; gl?.viewport(0, 0, c.width, c.height); } jumlah = kira = 0; } } lukis(ms); gerakZarah(); };
   new ResizeObserver(saiz).observe(akar); saiz();
   if (!TENANG) { requestAnimationFrame(gelung); addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true }); addEventListener('scroll', () => { if (kecil) my = Math.sin(scrollY / innerHeight * 1.6); }, { passive: true }); }
-  c.addEventListener('webglcontextlost', e => { e.preventDefault(); }); c.addEventListener('webglcontextrestored', () => { try { gambar.forEach(o => { o.t = null; }); bina(); A = { t: null }; B = null; saiz(); if (kini) mulaTukar(); } catch { gl = null; } });
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); }); c.addEventListener('webglcontextrestored', () => { try { gambar.forEach(o => { o.t = null; }); bina(); A = { t: null }; B = null; saiz(); if (kini) mulaTukar(); } catch { gl = null; if (kini) mulaTukar(); } });
   return { tukar(b, cepat) { if (!b || kini === b || kini?.src === b.src) return; kini = b; tempoh = cepat ? 900 : 1500; mulaTukar(); }, muat: s => { if (!navigator.connection?.saveData) muat(s); }, letus, marah() { marah = 1; }, set rehat(v) { rehat = v; }, get keadaan() { return { gl: !!gl, babak: A.b?.src, p, skala, zarah: zarah.length, w: c.width }; } };
 };

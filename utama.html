@@ -15,11 +15,11 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tema.css?v=0bb3f93a">
-<link rel="stylesheet" href="utama.css?v=0bb3f93a">
-<script src="kandungan.js?v=0bb3f93a"></script>
-<script src="pentas.js?v=0bb3f93a"></script>
-<script src="laman.js?v=0bb3f93a"></script>
+<link rel="stylesheet" href="tema.css?v=702641f1">
+<link rel="stylesheet" href="utama.css?v=702641f1">
+<script src="kandungan.js?v=702641f1"></script>
+<script src="pentas.js?v=702641f1"></script>
+<script src="laman.js?v=702641f1"></script>
 </head>
 <body data-tirai="kiri">
 <script>kepalaLaman('utama.html');</script>
@@ -71,7 +71,7 @@
     ['1773', 'Negeri Sembilan diasaskan', 'Raja Melewar memerintah dari Seri Menanti.', 't2/bab-8/17-seri-menanti'],
     ['1843', 'Perlis diiktiraf', 'Syed Hussin Jamalullail menjadi pemerintah dengan pusat di Arau.', 't2/bab-8/24-arau']
   ].map((d, i) => ({ th: d[0], tajuk: d[1], isi: d[2], src: 'media/' + d[3] + '.webp', fx: FOKUS[i][0], dx: FOKUS[i][1], kesan: '' }));
-  const masa = $('masa'), rel = $('rel'); masa.style.height = `calc(100svh + ${DETIK.length * 58}vh)`;
+  const masa = $('masa'), rel = $('rel'); masa.style.height = `${100 + DETIK.length * 58}vh`;
   rel.innerHTML = DETIK.map(d => `<button aria-label="${d.th}: ${d.tajuk}">${d.th}</button>`).join('');
   [...rel.children].forEach((x, i) => { x.onclick = () => scrollTo({ top: masa.offsetTop + (i + .5) * innerHeight * .58, behavior: tenangJe ? 'auto' : 'smooth' }); });
   let kini = -1, kiraan;

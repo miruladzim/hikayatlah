@@ -357,7 +357,7 @@ const bukuCerita = (() => {
     return { selak, saiz, get kini() { return kini; }, get satu() { return satu; }, ke(i) { kini = satu ? i : i + i % 2; if (W) diam(); } };
   };
   return bekas => {
-    const { buku: B, kisah: K } = window.SOALAN[KOD], besar = innerWidth * devicePixelRatio > 900, X = BAB[KOD], sambung = bekas.closest('main > section')?.nextElementSibling?.nextElementSibling?.id;
+    const { buku: B, kisah: K } = window.SOALAN[KOD], besar = innerWidth * devicePixelRatio > 900, X = BAB[KOD], sambung = (() => { let x = bekas.closest('main > section')?.nextElementSibling; while (x && !(x.matches('section') && x.id)) x = x.nextElementSibling; return x?.id; })();
     const kulit = b => ['kulit', `<img src="${M}${X.kulit}${b ? '' : '-kecil'}.webp" alt=""><div class="bk-kata"><h3>${B.tajuk}</h3><p>${X.tanya}</p></div>`];
     const babak = b => K.map(([g, t], i) => ['', `<img src="${M}${g}${b ? '' : '-kecil'}.webp" alt=""><div class="bk-kata"><p>${t}</p><small>${i + 1}</small></div>`]);
     const tamat = ['polos', `<div class="bk-kata"><h3>${B.tamat}</h3><a class="butang" href="latihan.html?bab=${KOD}">Uji diri kamu</a><a class="butang kosong" href="${sambung && /t\d-bab/.test(location.pathname) ? '#' + sambung : KOD + '.html'}">Terus belajar</a></div>`];
@@ -407,7 +407,8 @@ const enjinRadio = () => {
     ke(t) { e.simpanan = Math.max(0, t); if (e.mula && a.readyState) a.currentTime = e.simpanan; else e.sumber(e.simpanan); simpan(kunci(), e.simpanan); e.maklum(); },
     tukarMuzik() { const t = e.masa(), jalan = !a.paused; e.muzik = !e.muzik; simpan('muzik', e.muzik); if (e.mula) { e.simpanan = t; e.sumber(t); if (jalan) a.play().catch(() => {}); } e.maklum(); },
     laju(x) { simpan('laju', x); a.playbackRate = x; e.maklum(); },
-    tidurkan(ms, siap) { clearTimeout(pemasa); if (ms) pemasa = setTimeout(() => { a.pause(); siap(); }, ms); }
+    /* Pemasa tidur hidup bersama enjin, supaya tombolnya betul walaupun halaman radio dibuka semula */
+    tidur: 0, tidurkan(minit) { clearTimeout(pemasa); e.tidur = minit; if (minit) pemasa = setTimeout(() => { e.tidur = 0; a.pause(); e.maklum(); }, minit * 60000); e.maklum(); }
   };
   a.ontimeupdate = () => { if (e.mula && a.currentTime) { e.simpanan = a.currentTime; simpan(kunci(), Math.floor(a.currentTime)); } e.maklum(); };
   a.onplay = a.onpause = a.onplaying = a.onwaiting = e.maklum; a.onerror = () => { a.pause(); e.maklum(); }; a.onended = () => { simpan(kunci(), 0); e.maklum(); };
@@ -428,7 +429,7 @@ const radio = (() => {
     get masa() { return milik() ? E.masa() : ambil('radio-' + ep(), 0); }, get kedudukan() { return ambil('radio-' + ep(), 0); },
     main() { document.querySelectorAll('.pemain video').forEach(v => v.pause()); E.pilih(ep()); return E.main(); },
     henti() { if (milik()) a.pause(); }, togol() { r.audio.paused ? r.main() : a.pause(); },
-    ke(t) { E.pilih(ep()); E.ke(t); }, tukarMuzik() { E.tukarMuzik(); }, laju(x) { E.laju(x); }, tidurkan(ms, siap) { E.tidurkan(ms, siap); }
+    ke(t) { E.pilih(ep()); E.ke(t); }, tukarMuzik() { E.tukarMuzik(); }, laju(x) { E.laju(x); }, get tidur() { return E.tidur; }, tidurkan(minit) { E.tidurkan(minit); }
   };
   return r;
 })();
