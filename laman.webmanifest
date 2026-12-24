@@ -1,11 +1,11 @@
 {
- "name": "Jendela Sejarah",
- "short_name": "Sejarah",
+ "name": "HikayatLah",
+ "short_name": "HikayatLah",
  "description": "Tonton, dengar, teroka dan uji Sejarah KSSM.",
  "lang": "ms",
  "start_url": "utama.html",
  "scope": "./",
- "id": "jendela-sejarah",
+ "id": "hikayatlah",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#2a0710",
@@ -33,7 +33,7 @@
  ],
  "shortcuts": [
   {
-   "name": "Radio Jendela",
+   "name": "Radio HikayatLah",
    "url": "podcast.html"
   },
   {

@@ -1,4 +1,4 @@
-/* Fungsi yang dikongsi oleh semua halaman Jendela Sejarah */
+/* Fungsi yang dikongsi oleh semua halaman HikayatLah */
 const $ = id => document.getElementById(id);
 const tekan = (bekas, k) => bekas.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,7 +125,7 @@ const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTM
 const kepalaLaman = kini => {
   const j = document.createElement('nav');
   j.className = 'nav'; j.setAttribute('aria-label', 'Utama');
-  j.innerHTML = `<div class="isi"><a class="jenama" href="${kini === 'index.html' ? kini : 'utama.html'}" aria-label="Jendela Sejarah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>Jendela Sejarah</a><div class="menu">${[['utama.html', 'Utama', 'M3 11l9-8 9 8M5.500 9v11h13V9M10 20v-6h4v6'], ['tingkatan.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1'], ['permainan.html', 'Main', 'M7 8h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.500H9A4 4 0 0 1 2 14v-1a5 5 0 0 1 5-5zM7 10.500v4M5 12.500h4M16 11.500h.1M18.500 13.500h.1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
+  j.innerHTML = `<div class="isi"><a class="jenama" href="${kini === 'index.html' ? kini : 'utama.html'}" aria-label="HikayatLah"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 28V14C4 7 9 3 15 2c6 1 11 5 11 12v14zM15 2v26M4 17h22M9.500 9.500l2 2-2 2-2-2zM20.500 9.500l2 2-2 2-2-2z"/></svg>HikayatLah</a><div class="menu">${[['utama.html', 'Utama', 'M3 11l9-8 9 8M5.500 9v11h13V9M10 20v-6h4v6'], ['tingkatan.html', 'Belajar', 'M3 5c4-1.500 7-1 9 1 2-2 5-2.500 9-1v14c-4-1.500-7-1-9 1-2-2-5-2.500-9-1zM12 6v14'], ['galeri.html', 'Tonton', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['podcast.html', 'Radio', 'M3 9h18v11H3zM6 9l12-5M8 17a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM14 13h4M14 16h4'], ['latihan.html', 'Latihan', 'M5 3h14v18H5zM8.500 9l1.500 1.500L13 7.500M8.500 15.500L10 17l3-3M15 9h1M15 15.500h1'], ['permainan.html', 'Main', 'M7 8h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.500H9A4 4 0 0 1 2 14v-1a5 5 0 0 1 5-5zM7 10.500v4M5 12.500h4M16 11.500h.1M18.500 13.500h.1']].map(([u, n, d]) => `<a href="${u}" ${u === kini ? 'aria-current="page"' : ''}>${garis(d).replace('<svg', '<svg class="t"').replace('2.6', '2')}${n}</a>`).join('')}</div></div>`;
   document.body.prepend(j);
 };
 
@@ -310,7 +310,7 @@ const enjinRadio = () => {
     pilih(ep) {
       if (e.ep === ep) return;
       a.pause(); e.mula = false; e.ep = ep; e.simpanan = ambil(kunci(), 0);
-      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio Jendela', album: `Tingkatan ${BAB[ep].t}, Bab ${BAB[ep].no}`, artwork: [{ src: new URL(`${BAB[ep].media}${BAB[ep].kulit}-kecil.webp`, ASAS_LAMAN).href, sizes: '800x450', type: 'image/webp' }] });
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: BAB[ep].radio, artist: 'Radio HikayatLah', album: `Tingkatan ${BAB[ep].t}, Bab ${BAB[ep].no}`, artwork: [{ src: new URL(`${BAB[ep].media}${BAB[ep].kulit}-kecil.webp`, ASAS_LAMAN).href, sizes: '800x450', type: 'image/webp' }] });
     },
     masa: () => e.mula ? (a.readyState ? a.currentTime : e.simpanan) : ambil(kunci(), 0),
     main() { simpan('episod', e.ep); if (!e.mula) { e.simpanan = ambil(kunci(), 0); e.sumber(e.simpanan); } if (a.ended) a.currentTime = 0; return a.play().catch(() => {}); },
@@ -348,7 +348,7 @@ const bukaBingkai = (url, baharu = true) => {
   let b = $('bingkai-laman'), kembali = false;
   if (b) { b.contentWindow.location.replace(url); return; }
   if (baharu) history.pushState({ bingkai: 1 }, '', url);
-  b = document.createElement('iframe'); b.id = 'bingkai-laman'; b.title = 'Jendela Sejarah'; b.allow = 'autoplay; fullscreen; web-share'; b.allowFullscreen = true; b.src = url;
+  b = document.createElement('iframe'); b.id = 'bingkai-laman'; b.title = 'HikayatLah'; b.allow = 'autoplay; fullscreen; web-share'; b.allowFullscreen = true; b.src = url;
   document.querySelectorAll('video').forEach(v => v.pause());
   /* Dipanggil oleh laman.js di dalam bingkai sebaik sahaja halamannya sedia, dan sekali lagi apabila semuanya dimuatkan */
   const selaras = window.selarasBingkai = () => {
@@ -375,8 +375,8 @@ addEventListener('click', e => {
 const radioMini = () => {
   if (radio.audio.paused && (ambil('radio-tutup', false) || !(radio.kedudukan > 3))) return;
   const d = document.createElement('div');
-  d.className = 'radio-mini'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Jendela');
-  d.innerHTML = `<i></i><button class="main"></button><div><strong></strong><span></span></div><a>Buka Radio Jendela</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
+  d.className = 'radio-mini'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio HikayatLah');
+  d.innerHTML = `<i></i><button class="main"></button><div><strong></strong><span></span></div><a>Buka Radio HikayatLah</a><button class="tutup" aria-label="Tutup radio">${IKON.tutup}</button>`;
   document.body.append(d); document.body.classList.add('ada-radio');
   const b = d.querySelector('.main'); b.onclick = radio.togol;
   d.querySelector('.tutup').onclick = () => { radio.henti(); simpan('radio-tutup', true); d.remove(); document.body.classList.remove('ada-radio'); };

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kisah | Jendela Sejarah</title>
+<title>Kisah | HikayatLah</title>
 <meta name="description" content="Video kisah dan galeri gambar bergerak.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2a0710">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sejarah">
+<meta name="apple-mobile-web-app-title" content="HikayatLah">
 <link rel="manifest" href="laman.webmanifest">
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1b20ab12">
-<script src="kandungan.js?v=1b20ab12"></script>
-<script src="laman.js?v=1b20ab12"></script>
+<link rel="stylesheet" href="style.css?v=2f8eac93">
+<script src="kandungan.js?v=2f8eac93"></script>
+<script src="laman.js?v=2f8eac93"></script>
 </head>
 <body>
 <script>kepalaLaman('galeri.html')</script>
@@ -35,11 +35,11 @@
 </div></section>
 </main>
 <dialog id="besar"><div id="tayang"></div><div class="bar"><div><h3 id="nama"></h3></div><div class="baris"><button class="butang kosong" id="undur">Sebelum</button><button class="butang kosong" id="maju">Seterusnya</button><button class="butang" id="tutup">Tutup</button></div></div></dialog>
-<footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
 <script>
 halamanBab(() => {
   const kisah = `Kisah ${BAB[KOD].pendek}`;
-  document.title = `${kisah} | Jendela Sejarah`; $('tajuk').textContent = kisah; $('tajuk-galeri').textContent = `Galeri ${BAB[KOD].pendek}`;
+  document.title = `${kisah} | HikayatLah`; $('tajuk').textContent = kisah; $('tajuk-galeri').textContent = `Galeri ${BAB[KOD].pendek}`;
   $('tanya').textContent = `${BAB[KOD].tanya} ${adaVideo(KOD) ? 'Kecilkan lampu, hidupkan bunyi, dan ikut kisahnya.' : 'Videonya sedang disediakan. Ikut kisah bergambarnya dahulu.'}`;
   $('belajar').textContent = `Belajar Bab ${BAB[KOD].no}`; $('belajar').href = `${KOD}.html`;
   if (adaVideo(KOD)) pemain($('pemain'), { fail: M + 'kisah', label: kisah }); else kisahGambar($('pemain'), window.SOALAN[KOD].kisah);
