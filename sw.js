@@ -1,10 +1,21 @@
 /* Luar talian untuk Jendela Sejarah. Tukar VERSI apabila senarai fail berubah. */
-const VERSI = 'js-0af8136a', SIMPANAN = 'js-simpanan', BAB = 'js-bab';
+const VERSI = 'js-12f41525', SIMPANAN = 'js-simpanan', BAB = 'js-bab';
+/* Cap jari gambar setiap bab, diisi oleh terbit.py. Apabila berubah, salinan pada peranti dimuatkan semula. */
+const GAMBAR = {"t2/bab-5": "cc7f61d1", "t2/bab-6": "1f359b95", "t2/bab-7": "3b985387", "t2/bab-8": "cc7103e9"};
 const INTI = ["galeri.html", "index.html", "kandungan.js", "laman.js", "latihan.html", "permainan.html", "podcast.html", "soalan.js", "tingkatan.html", "utama.html", "media/tingkatan/t1-kecil.webp", "media/tingkatan/t1.webp", "media/tingkatan/t2-kecil.webp", "media/tingkatan/t2.webp", "media/tingkatan/t3-kecil.webp", "media/tingkatan/t3.webp", "media/tingkatan/t4-kecil.webp", "media/tingkatan/t4.webp", "media/tingkatan/t5-kecil.webp", "media/tingkatan/t5.webp", "permainan/aras.js", "permainan/asas.js", "permainan/enjin.js", "permainan/gaya.css", "permainan/kes.html", "permainan/lapisan.js", "permainan/model.js", "permainan/negeri.html", "permainan/negeri.webp", "permainan/perahu.html", "permainan/perahu.webp", "style.css", "laman.webmanifest", "media/ikon/192.png", "media/ui/daun-kanan.webp", "media/ui/daun-kanan-sempit.webp", "media/ui/daun-kiri-sempit.webp", "media/ui/daun-kiri.webp", "media/ui/jalur.webp", "media/ui/kertas.webp", "media/ui/manuskrip.webp", "media/ui/songket.webp", "media/ui/fon/alegreya-sans-400-ext.woff2", "media/ui/fon/alegreya-sans-400.woff2", "media/ui/fon/alegreya-sans-500-ext.woff2", "media/ui/fon/alegreya-sans-500.woff2", "media/ui/fon/alegreya-sans-700-ext.woff2", "media/ui/fon/alegreya-sans-700.woff2", "media/ui/fon/alegreya-sans-800-ext.woff2", "media/ui/fon/alegreya-sans-800.woff2", "media/ui/fon/almendra-700-ext.woff2", "media/ui/fon/almendra-700.woff2", "media/ui/fon/cinzel-800.woff2"];
 
+const segarkan = async () => {
+  const c = await caches.open(BAB), lama = await (await c.match('versi-gambar'))?.json(), kini = { ...GAMBAR };
+  if (lama) for (const bab of Object.keys(GAMBAR).filter(b => lama[b] && lama[b] !== GAMBAR[b])) {
+    const hasil = await Promise.allSettled((await c.keys()).filter(k => k.url.includes(`/media/${bab}/`) && k.url.endsWith('.webp')).map(async k => { const r = await fetch(k.url, { cache: 'reload' }); if (r.ok) await c.put(k.url, r); else if (r.status === 404) await c.delete(k); else throw 0; }));
+    if (hasil.some(h => h.status === 'rejected')) kini[bab] = lama[bab];   /* cuba lagi pada kemas kini seterusnya */
+  }
+  await c.put('versi-gambar', new Response(JSON.stringify({ ...lama, ...kini })));
+};
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(VERSI);
   await c.addAll(INTI.map(f => new Request(f, { cache: 'reload' })));   /* jangan ambil salinan lama daripada simpanan pelayar */
+  await segarkan();
   self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -28,7 +39,10 @@ self.addEventListener('fetch', e => {
   /* Fail bab kekal antara versi. laman.js memuatkan semula gambarnya apabila senarai.json bab itu berubah. */
   const gudang = /t\d-bab-\d+|media\/t\d\//.test(u.pathname) ? BAB : VERSI;
   if (/\.(webp|png|woff2)$/.test(u.pathname)) {   /* gambar dan fon: simpanan dahulu */
-    e.respondWith((async () => { const c = await caches.open(gudang), ada = e.request.cache !== 'no-cache' && await c.match(kunci); if (ada) return ada; const r = await fetch(e.request); if (r.ok) c.put(kunci, r.clone()); return r; })()); return;
+    e.respondWith((async () => { const c = await caches.open(gudang), ada = e.request.cache !== 'no-cache' && await c.match(kunci); if (ada) return ada;
+      try { const r = await fetch(e.request); if (r.ok) c.put(kunci, r.clone()); return r; }
+      catch { return (await c.match(kunci.replace(/(?<!-kecil)\.webp$/, '-kecil.webp'))) || Response.error(); }   /* luar talian: versi kecil sudah memadai */
+    })()); return;
   }
   e.respondWith((async () => {                     /* halaman dan skrip: internet dahulu, supaya sentiasa terkini */
     const c = await caches.open(gudang);

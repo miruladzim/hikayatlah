@@ -15,7 +15,7 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0af8136a">
+<link rel="stylesheet" href="style.css?v=12f41525">
 </head>
 <body>
 <main>
@@ -36,8 +36,8 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><a href="index.html">Tentang laman ini</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=0af8136a"></script>
-<script src="laman.js?v=0af8136a"></script>
+<script src="kandungan.js?v=12f41525"></script>
+<script src="laman.js?v=12f41525"></script>
 <script>
 {
   kepalaLaman('utama.html');
@@ -62,7 +62,7 @@
   {
     const h = new Date(), hari = Math.floor(Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) / 864e5), semua = Object.keys(BAB), kb = semua[hari % semua.length];
     muatData(kb).then(() => {
-      const S = window.SOALAN[kb].bank.filter(s => s.p), s = S[hari * 7 % S.length], g = hari % 4, p = [...s.p.slice(4 - g), ...s.p.slice(0, 4 - g)], betul = p.indexOf(s.p[0]);
+      const S = window.SOALAN[kb].bank.filter(s => s.p), s = S[Math.floor(hari / semua.length) % S.length], g = hari % 4, p = [...s.p.slice(4 - g), ...s.p.slice(0, 4 - g)], betul = p.indexOf(s.p[0]);
       $('harian').innerHTML = `<img src="${BAB[kb].media}${s.g}-kecil.webp" alt=""><h3>${s.s}</h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p>`;
       const bk = $('harian').querySelector('.pilihan'), m = $('harian').querySelector('.maklum');
       const papar = ok => { m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${ok ? 'Betul!' : 'Belum tepat'}</b>${s.x} Soalan baharu menunggu esok.`; };

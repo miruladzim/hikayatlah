@@ -15,7 +15,7 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0af8136a">
+<link rel="stylesheet" href="style.css?v=12f41525">
 </head>
 <body>
 <main>
@@ -33,15 +33,14 @@
 </main>
 <dialog id="besar"><div id="tayang"></div><div class="bar"><div><h3 id="nama"></h3></div><div class="baris"><button class="butang kosong" id="undur">Sebelum</button><button class="butang kosong" id="maju">Seterusnya</button><button class="butang" id="tutup">Tutup</button></div></div></dialog>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=0af8136a"></script>
-<script src="laman.js?v=0af8136a"></script>
+<script src="kandungan.js?v=12f41525"></script>
+<script src="laman.js?v=12f41525"></script>
 <script>
-muatData(KOD).then(() => {
-  kepalaLaman('galeri.html');
+halamanBab('galeri.html', () => {
   const kisah = `Kisah ${BAB[KOD].pendek}`;
   document.title = `${kisah} | Jendela Sejarah`; $('tajuk').textContent = kisah; $('tajuk-galeri').textContent = `Galeri ${BAB[KOD].pendek}`;
   $('tanya').textContent = `${BAB[KOD].tanya} Kecilkan lampu, hidupkan bunyi, dan ikut kisahnya.`;
-  $('belajar').textContent = `Belajar Bab ${BAB[KOD].no}`; $('belajar').href = `${KOD}.html`; pilihBab($('tukar'));
+  $('belajar').textContent = `Belajar Bab ${BAB[KOD].no}`; $('belajar').href = `${KOD}.html`;
   pemain($('pemain'), { fail: M + 'kisah', label: kisah });
   const G = window.SOALAN[KOD].galeri;
   $('grid').innerHTML = G.map(([n, t]) => `<button>${klip(n, '')}<span>${t}</span></button>`).join('');

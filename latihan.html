@@ -15,7 +15,7 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0af8136a">
+<link rel="stylesheet" href="style.css?v=12f41525">
 </head>
 <body>
 <main>
@@ -31,12 +31,11 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=0af8136a"></script>
-<script src="laman.js?v=0af8136a"></script>
+<script src="kandungan.js?v=12f41525"></script>
+<script src="laman.js?v=12f41525"></script>
 <script>
-muatData(KOD).then(() => skrip('soalan.js')).then(() => {
-  kepalaLaman('latihan.html');
-  pilihBab($('tukar')); $('nama-bab').textContent = `Tingkatan ${BAB[KOD].t}, Bab ${BAB[KOD].no}: ${BAB[KOD].nama}.`;
+halamanBab('latihan.html', () => {
+  $('nama-bab').textContent = `Tingkatan ${BAB[KOD].t}, Bab ${BAB[KOD].no}: ${BAB[KOD].nama}.`;
   const TP = MENU, UJI = KOD + ':uji', silap = () => { const s = ambil('salah', []); return BANK.filter(x => s.includes(x.id)); };
   const menu = () => {
     $('lembar').hidden = true; $('pilih').hidden = false;
@@ -54,7 +53,7 @@ muatData(KOD).then(() => skrip('soalan.js')).then(() => {
   if (location.hash === '#salah' && silap().length) buka(kocok(silap()), {});
   $('esei').innerHTML = ESEI.map(([s, m, j]) => `<li style="list-style:none"><h3>${s}</h3><p class="nota">${m} markah</p><details><summary>Lihat cadangan jawapan</summary><ul>${j.map(x => `<li style="display:list-item;border:0;padding:2px 0">${x}</li>`).join('')}</ul></details></li>`).join('');
   radioMini();
-});
+}, 'soalan.js');
 </script>
 </body>
 </html>

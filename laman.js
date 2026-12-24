@@ -28,7 +28,8 @@ const BAB_ASAL = Object.keys(BAB)[0], UMUM = 'utama' in document.documentElement
 const KOD = [document.documentElement.dataset.bab, new URLSearchParams(location.search).get('bab')?.replace(/^\d+$/, 't2-bab-$&'), ambil('bab'), BAB_ASAL].find(k => BAB[k]);
 /* Bab yang dibuka sebelum ini, untuk halaman utama dan menu. Kosong bagi pelajar baharu. */
 const TERAKHIR = UMUM ? [ambil('bab')].find(k => BAB[k]) : KOD;
-if (!UMUM) simpan('bab', KOD);
+/* Halaman Tonton, Radio dan Latihan mengingati bab hanya selepas datanya dimuatkan (lihat halamanBab) */
+if (!UMUM && (document.documentElement.dataset.bab || /permainan/.test(location.pathname))) simpan('bab', KOD);
 const M = BAB[KOD].media;
 /* Tingkatan pilihan pelajar */
 const TK = () => TINGKATAN[ambil('tingkatan')] ? +ambil('tingkatan') : BAB[TERAKHIR || BAB_ASAL].t;
@@ -50,6 +51,19 @@ const pilihBab = bekas => {
   const lukis = t => { bekas.lastChild.innerHTML = siapDalam(t).map(k => `<a href="?bab=${k}" ${k === KOD ? 'aria-current="page"' : ''}>Bab ${BAB[k].no}: ${BAB[k].pendek}</a>`).join('') || `<p>Akan datang. Kandungan Tingkatan ${t} sedang disediakan. <a href="tingkatan.html?t=${t}">Lihat senarai bab</a></p>`; };
   barisTingkatan(bekas.firstChild, BAB[KOD].t, lukis); lukis(BAB[KOD].t);
   const kini = bekas.querySelector('[aria-current]'); if (kini) bekas.lastChild.scrollLeft = kini.offsetLeft - bekas.lastChild.offsetLeft - 60;   /* bab semasa sentiasa kelihatan */
+};
+/* Halaman yang memerlukan data bab. Menu dan pemilih dilukis dahulu, supaya pelajar tidak tersangkut jika data gagal dimuatkan. */
+const tiadaData = () => {
+  const t = $('tukar'), h = document.querySelector('h1');
+  if (!h.textContent) h.textContent = BAB[KOD].nama;
+  while (t.nextElementSibling) t.nextElementSibling.remove();
+  document.querySelectorAll('main > *').forEach(x => { if (!x.contains(t)) x.remove(); });
+  t.insertAdjacentHTML('afterend', `<div class="lembar tulis" role="status"><h2>Bab ${BAB[KOD].no} belum ada dalam peranti ini</h2><p>Sambungkan internet, kemudian cuba lagi. Bab yang pernah kamu buka masih boleh digunakan.</p><button class="butang">Cuba lagi</button></div>`);
+  t.nextElementSibling.querySelector('button').onclick = () => location.reload();
+};
+const halamanBab = (kini, isi, ...lagi) => {
+  kepalaLaman(kini); pilihBab($('tukar'));
+  lagi.reduce((p, s) => p.then(() => skrip(s)), muatData(KOD)).then(() => { simpan('bab', KOD); isi(); }, tiadaData);
 };
 /* Kad bab yang siap, dengan rekod pelajar */
 const rakBab = (bekas, t) => {
@@ -331,8 +345,19 @@ const pasangAplikasi = () => {
   $('pasang').hidden = !mintaPasang;
   $('pasang').onclick = async () => { if (!mintaPasang) return; mintaPasang.prompt(); await mintaPasang.userChoice; mintaPasang = null; $('pasang').hidden = true; };
 };
+/* Episod yang disimpan sebelum kandungan disusun ikut tingkatan: pindahkan ke alamat baharu supaya masih boleh dimainkan */
+const pindahRadio = (async () => {
+  if (!('caches' in window) || !await caches.has('js-simpanan')) return;
+  const c = await caches.open('js-simpanan');
+  for (const k of await c.keys()) {
+    const m = /^(.*\/)media\/podcast-bab-(\d+)(-suara)?\.mp3$/.exec(k.url); if (!m) continue;
+    const r = await c.match(k); if (r) await c.put(`${m[1]}media/t2/bab-${m[2]}/radio${m[3] || ''}.mp3`, r);
+    await c.delete(k);
+  }
+})().catch(() => {});
 const simpanLuarTalian = async (b, fail) => {
   if (!('caches' in window)) { b.hidden = true; return; }
+  await pindahRadio;
   const c = await caches.open('js-simpanan'), ada = async () => (await Promise.all(fail.map(f => c.match(f)))).every(Boolean);
   const lukis = x => { b.textContent = x ? 'Disimpan. Tekan untuk buang' : 'Simpan untuk luar talian (9 MB)'; b.disabled = false; };
   lukis(await ada());

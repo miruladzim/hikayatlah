@@ -15,7 +15,7 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0af8136a">
+<link rel="stylesheet" href="style.css?v=12f41525">
 </head>
 <body>
 <main>
@@ -40,13 +40,12 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">Jendela Sejarah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="kandungan.js?v=0af8136a"></script>
-<script src="laman.js?v=0af8136a"></script>
+<script src="kandungan.js?v=12f41525"></script>
+<script src="laman.js?v=12f41525"></script>
 <script>
-muatData(KOD).then(() => {
-  kepalaLaman('podcast.html'); simpan('radio-tutup', false);
+halamanBab('podcast.html', () => { simpan('radio-tutup', false);
   const E = window.SOALAN[KOD].radio;
-  pilihBab($('tukar')); $('tajuk').textContent = BAB[KOD].radio; $('watak').textContent = E.watak; $('cerita').textContent = E.cerita; $('episod').textContent = `Episod ${E.episod}, Tingkatan ${BAB[KOD].t} Bab ${BAB[KOD].no}`; $('kedudukan').max = BAB[KOD].tempoh;
+  $('tajuk').textContent = BAB[KOD].radio; $('watak').textContent = E.watak; $('cerita').textContent = E.cerita; $('episod').textContent = `Episod ${E.episod}, Tingkatan ${BAB[KOD].t} Bab ${BAB[KOD].no}`; $('kedudukan').max = BAB[KOD].tempoh;
   $('siaran').insertAdjacentHTML('afterbegin', E.gambar.map(g => `<img src="${M}${g}.webp" alt="">`).join(''));
   fetch(M + 'radio.json').then(r => r.json()).then(d => {
     const T = d.tempoh, B = d.bahagian, gbr = [...$('siaran').querySelectorAll('img')];
@@ -72,7 +71,7 @@ muatData(KOD).then(() => {
     });
     $('kedudukan').onpointerdown = () => { seret = true; }; $('kedudukan').onpointerup = () => { seret = false; };
     $('kedudukan').oninput = e => { isiJulat(e.target); $('r-masa').textContent = jam(+e.target.value); lindung(+e.target.value); }; $('kedudukan').onchange = e => { seret = false; radio.ke(+e.target.value); };
-  });
+  }, tiadaData);
   simpanLuarTalian($('simpan-radio'), [M + 'radio.mp3', M + 'radio-suara.mp3']);
   const lompat = (d, teks) => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g${d}><path d="M16 5.500a11 11 0 1 1-10.300 7.100"/><path d="M20 1.500l-4.500 4 4.500 4"/></g><text x="16" y="20.700" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.500" font-weight="800">${teks}</text></svg>`;
   $('r-undur').innerHTML = lompat('', 15); $('r-maju').innerHTML = lompat(' transform="matrix(-1 0 0 1 32 0)"', 15);
