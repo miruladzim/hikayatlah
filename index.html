@@ -15,9 +15,9 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/almendra-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d8268bf9">
-<script src="kandungan.js?v=d8268bf9"></script>
-<script src="laman.js?v=d8268bf9"></script>
+<link rel="stylesheet" href="style.css?v=e6425388">
+<script src="kandungan.js?v=e6425388"></script>
+<script src="laman.js?v=e6425388"></script>
 </head>
 <body>
 <script>kepalaLaman('index.html')</script>
@@ -50,7 +50,7 @@
     <article><div class="dengar"><img src="media/t2/bab-6/28-hikayat-hang-tuah-kecil.webp" alt="" loading="lazy"><button class="butang" id="dengar"></button></div><div class="tulis"><h3>Dengar</h3><p>Radio HikayatLah menemani kamu ketika membuat kerja lain. Muziknya boleh dimatikan supaya tinggal suara sahaja.</p><a href="podcast.html">Semua episod</a></div></article>
     <article><a class="layar-kecil" href="t2-bab-8.html#ns" aria-label="Buka aktiviti Negeri Sembilan dalam Bab 8"><img src="media/t2/bab-8/22-bunga-emas-kecil.webp" alt="" loading="lazy"></a><div class="tulis"><h3>Teroka</h3><p>Muatkan perahu diraja, cantumkan sembilan negeri dan kira pokok bunga emas. Setiap pelajaran ada aktivitinya sendiri.</p><a href="t2-bab-8.html">Contoh pelajaran</a></div></article>
     <article><div class="layar-kecil kertas-uji" aria-hidden="true"><b>20:00</b><span>20 soalan dalam 20 minit</span></div><div class="tulis"><h3>Uji</h3><p>Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan bermasa. Soalan yang salah disimpan untuk diulang.</p><a href="latihan.html">Buka balai latihan</a></div></article>
-    <article class="lebar"><a class="layar-kecil" href="permainan.html" aria-label="Buka balai permainan"><img src="permainan/perahu.webp" alt="" loading="lazy"></a><div class="tulis"><h3>Main</h3><p>Selesaikan kes sejarah, dayung perahu dagang atau bina negeri kamu sendiri. Setiap bab ada permainannya.</p><a href="permainan.html">Buka balai permainan</a></div></article>
+    <article class="lebar"><a class="layar-kecil gelung" href="permainan.html" aria-label="Buka balai permainan"><img src="permainan/perahu.webp" alt="" loading="lazy"></a><div class="tulis"><h3>Main</h3><p>Selesaikan kes sejarah, dayung perahu dagang atau bina negeri kamu sendiri. Setiap bab ada permainannya.</p><a href="permainan.html">Buka balai permainan</a></div></article>
   </div>
 </div></section>
 <div class="ukir"></div>
@@ -141,6 +141,7 @@
 
   $('lima').innerHTML = Object.entries(TINGKATAN).map(([n, x]) => `<li><a href="tingkatan.html?t=${n}" class="${siapDalam(n).length ? 'ada' : ''}"><img src="media/tingkatan/t${n}-kecil.webp" alt="" loading="lazy"><div><b>${n}</b><h3>Tingkatan ${n}</h3><p>${x.tema}</p><small>${siapDalam(n).length ? `${siapDalam(n).length} daripada ${x.bab.length} bab siap` : 'Akan datang'}</small></div></a></li>`).join('');
 
+  gelungMain(document);
   $('dengar').onclick = radio.togol;
   radio.pantau(() => { const j = radio.audio.paused; $('dengar').innerHTML = `${j ? IKON.main : IKON.jeda}${j ? (radio.masa > 3 ? 'Sambung' : 'Dengar') : 'Jeda'}: ${BAB[radio.ep].radio}`; });
 }

@@ -119,7 +119,17 @@ const PERMAINAN = [['kes', 'Kes Sejarah', 'Suluh tempat kejadian, cari petunjuk 
   ['negeri', 'Bina Negeri', 'Bina pelabuhan, sawah dan kota, kemudian hadapi peristiwa sebenar.', 'Kronologi dan sebab-akibat', '6 minit']];
 const mainSelesai = (jenis, kod) => { try { return !!JSON.parse(localStorage.getItem('permainan'))?.[`${jenis}:${kod}`]; } catch { return false; } };
 const gambarMain = (jenis, kod) => jenis === 'kes' ? `${BAB[kod].media}${BAB[kod].main}-kecil.webp` : `permainan/${jenis}.webp`;
-const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTML = PERMAINAN.filter(([j]) => permainanBab(kod).includes(j)).map(([j, n, , l]) => `<a href="permainan/${j}.html?bab=${kod}"><img src="${gambarMain(j, kod)}" alt="" loading="lazy"><span><b>${n}</b>${mainSelesai(j, kod) ? 'Selesai. Main lagi?' : l}</span></a>`).join(''); };
+/* Gambar permainan bergerak dan berulang selagi kelihatan. Gambar pegun kekal jika video tidak dapat dimuatkan. */
+const gelungMain = (akar, kecil) => {
+  if (tenang || navigator.connection?.saveData) return;
+  const o = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector('video'); if (!v) return; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  akar.querySelectorAll('.gelung').forEach(g => {
+    const img = g.querySelector('img'), v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true;
+    v.dataset.src = img.getAttribute('src').replace(/(-kecil)?\.webp$/, m => (kecil && /^permainan\//.test(img.getAttribute('src')) ? '-kecil' : '') + '.mp4');
+    v.onplaying = () => v.classList.add('ada'); v.onerror = () => v.remove(); img.after(v); o.observe(g);
+  });
+};
+const kadMain = (bekas, kod) => { bekas.className = 'cepat tiga'; bekas.innerHTML = PERMAINAN.filter(([j]) => permainanBab(kod).includes(j)).map(([j, n, , l]) => `<a href="permainan/${j}.html?bab=${kod}"><i class="gelung"><img src="${gambarMain(j, kod)}" alt="" loading="lazy"></i><span><b>${n}</b>${mainSelesai(j, kod) ? 'Selesai. Main lagi?' : l}</span></a>`).join(''); gelungMain(bekas, true); };
 
 /* Navigasi yang sama pada semua halaman */
 const kepalaLaman = kini => {
