@@ -164,7 +164,7 @@ const PERAHU = {
     { n: 'Angkor', ok: ['besi'], bukan: ['pala', 'sarang', 'cengkih'], cerita: '<b>Bijih besi</b> dilombong di pergunungan Phnom Dek, Angkor.' }] },
   5: { perlu: 4, leg: [
     { n: 'Alam Melayu', ok: ['rempah', 'timah', 'emas', 'kapur'], bukan: ['kain', 'tembikar'], cerita: 'Melaka mengumpulkan <b>rempah</b>, <b>bijih timah</b>, <b>emas</b> dan <b>kapur barus</b> dari Alam Melayu untuk dijual kepada pedagang luar.' },
-    { n: 'India', ok: ['kain'], bukan: ['tembikar', 'timah', 'rempah'], cerita: 'Pedagang India membawa <b>kain pelikat</b> ke Melaka. Mereka membayar cukai 6 peratus.' },
+    { n: 'India', ok: ['kain'], bukan: ['tembikar', 'timah', 'rempah'], cerita: '<b>Kain pelikat</b> antara barangan luar yang dibawa masuk ke Melaka. Pedagang India membayar cukai 6 peratus.' },
     { n: 'China', ok: ['tembikar'], bukan: ['kain', 'rempah', 'timah'], cerita: 'Pedagang China membawa <b>tembikar</b>. Mereka memberikan hadiah bernilai 5 peratus sebagai cukai tidak rasmi.' }] },
   6: { perlu: 3, leg: [
     { n: 'Jambi', ok: ['lada'], bukan: ['tembikar', 'kainG', 'beras'], cerita: 'Pelabuhan Johor Riau menerima barang dari merata tempat. Dari Jambi, datang <b>lada hitam</b>.' },
