@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><title>Bina Negeri | HikayatLah</title><meta name="theme-color" content="#0e0806"><link rel="icon" href="../media/ikon/48.png"><link rel="stylesheet" href="gaya.css?v=9dbdb927">
+<meta name="robots" content="noindex, nofollow"><title>Bina Negeri | HikayatLah</title><meta name="theme-color" content="#0e0806"><link rel="icon" href="../media/ikon/48.png"><link rel="stylesheet" href="gaya.css?v=ac1c1832">
 <style>
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .main { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; }
@@ -42,17 +42,17 @@
 <div class="bina" id="bina"></div>
 <div class="lapis" id="lapis" hidden></div>
 </div>
-<script src="aras.js?v=9dbdb927"></script>
-<script src="muzik.js?v=9dbdb927"></script>
-<script src="asas.js?v=9dbdb927"></script>
+<script src="aras.js?v=ac1c1832"></script>
+<script src="muzik.js?v=ac1c1832"></script>
+<script src="asas.js?v=ac1c1832"></script>
 <script>
 const N = 8, DATA = NEGERI[BABNO], ZAMAN = DATA.zaman, TENANG = matchMedia('(prefers-reduced-motion: reduce)').matches; let PETA, LAUT;
 document.querySelector('h1').textContent = DATA.tajuk; document.title = DATA.tajuk + ' | HikayatLah';
 const c = $('c'), gl = c.getContext('webgl2', { antialias: true });
 if (!gl) surat('<h2>Peranti ini tidak menyokong 3D.</h2><p>Cuba buka permainan ini dalam pelayar yang lebih baharu.</p>', 'Kembali', () => location.href = BALAI);
 </script>
-<script src="model.js?v=9dbdb927"></script>
-<script src="enjin.js?v=9dbdb927"></script>
+<script src="model.js?v=ac1c1832"></script>
+<script src="enjin.js?v=ac1c1832"></script>
 <script>
 const BINA = {
   sawah: { n: 'Sawah', e: 2, b: 0, k: '+2 beras. Tepi sungai: +3' }, pelabuhan: { n: 'Pelabuhan', e: 4, b: 0, k: '+3 emas. Mesti di tepi air' },
@@ -60,11 +60,12 @@ const BINA = {
   kota: { n: 'Kota', e: 5, b: 2, k: '+3 pertahanan. Di bukit: +4' }, masjid: { n: 'Masjid', e: 16, b: 14, k: 'Pusat ibadat dan ilmu' }, balai: { n: 'Balai Besar', e: 18, b: 15, k: 'Lambang ibu negeri baharu' },
   relau: { n: 'Relau besi', e: 5, b: 2, k: '+4 emas. Di tanah kering' }, panjang: { n: 'Rumah panjang', e: 8, b: 16, k: 'Tempat tinggal dan pertahanan' },
   pusaka: { n: 'Rumah pusaka', e: 4, b: 4, k: '+1 beras. Di tanah rata' }, mesyuarat: { n: 'Balai adat', e: 14, b: 12, k: 'Tempat bermuafakat' }, wihara: { n: 'Pusat pengajian', e: 14, b: 10, k: 'Pusat ilmu agama Buddha' },
-  baray: { n: 'Baray', e: 5, b: 2, k: '+1 beras. Sawah di sebelah: +2' }, candi: { n: 'Candi besar', e: 16, b: 24, k: 'Gunung batu di tengah kota' } };
+  baray: { n: 'Baray', e: 5, b: 2, k: '+1 beras. Sawah di sebelah: +2' }, candi: { n: 'Candi besar', e: 16, b: 24, k: 'Gunung batu di tengah kota' },
+  terusan: { n: 'Terusan', e: 4, b: 1, k: 'Sawah di sebelah: +2 beras' }, limbungan: { n: 'Limbungan', e: 6, b: 5, k: '+5 emas. Mesti di tepi air' }, bata: { n: 'Candi bata', e: 36, b: 36, k: 'Ibadat, ilmu dan pertemuan' } };
 let S, pilih = 'sawah', tuding = null, letusan = [], sejarah = [];
 const jiran = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => PETA[y + b]?.[x + a]), tepi = (x, y) => jiran(x, y).includes('~');
-const dekatBaray = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => S.petak[`${x + a},${y + b}`] === 'baray');
-const hasilPetak = (v, x, y) => v === 'sawah' ? ['b', (tepi(x, y) ? 3 : 2) + (dekatBaray(x, y) ? 2 : 0)] : v === 'baray' ? ['b', 1] : v === 'pusaka' ? ['b', 1] : v === 'pelabuhan' ? ['e', 3] : v === 'lombong' || v === 'relau' ? ['e', 4] : v === 'lada' ? ['e', 2] : v === 'kota' ? ['t', PETA[y][x] === 'b' ? 4 : 3] : null;
+const dekatBaray = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => ['baray', 'terusan'].includes(S.petak[`${x + a},${y + b}`]));
+const hasilPetak = (v, x, y) => v === 'sawah' ? ['b', (tepi(x, y) ? 3 : 2) + (dekatBaray(x, y) ? 2 : 0)] : v === 'baray' ? ['b', 1] : v === 'pusaka' ? ['b', 1] : v === 'pelabuhan' ? ['e', 3] : v === 'limbungan' ? ['e', 5] : v === 'lombong' || v === 'relau' ? ['e', 4] : v === 'lada' ? ['e', 2] : v === 'kota' ? ['t', PETA[y][x] === 'b' ? 4 : 3] : null;
 const NAMA = { e: 'emas', b: 'beras', t: 'pertahanan' }, semuaPetak = () => Object.entries(S.petak).map(([k, v]) => [...k.split(',').map(Number), v]);
 const hasil = () => { const r = { e: 0, b: 0, t: 0 }; for (const [x, y, v] of semuaPetak()) { const h = hasilPetak(v, x, y); if (h) r[h[0]] += h[1]; } return r; };
 const siap = Z => Z.capai(S).every(([, a, b]) => a >= b);
@@ -75,7 +76,7 @@ const arahan = () => kata(`Pilih petak untuk ${BINA[pilih].n}. Petak yang sesuai
 function tempat(x, y) {
   const p = PETA[y]?.[x]; if (!p) return 'Di luar peta.';
   if (p === '~') return 'Tidak boleh membina di atas air.'; if (p === 'I' || S.petak[x + ',' + y]) return 'Petak ini sudah digunakan.';
-  if (pilih === 'pelabuhan' && !tepi(x, y)) return 'Pelabuhan mesti di tepi air.'; if (pilih === 'lombong' && p !== 'b') return 'Lombong timah mesti di atas bukit.'; if (['sawah', 'lada', 'masjid', 'balai', 'panjang', 'pusaka', 'mesyuarat', 'wihara', 'baray', 'candi'].includes(pilih) && p === 'b') return `Bukit tidak sesuai untuk ${BINA[pilih].n}.`;
+  if (pilih === 'pelabuhan' && !tepi(x, y)) return 'Pelabuhan mesti di tepi air.'; if (pilih === 'limbungan' && !tepi(x, y)) return 'Limbungan mesti di tepi air.'; if (pilih === 'lombong' && p !== 'b') return 'Lombong timah mesti di atas bukit.'; if (['sawah', 'lada', 'masjid', 'balai', 'panjang', 'pusaka', 'mesyuarat', 'wihara', 'baray', 'candi', 'terusan', 'limbungan', 'bata'].includes(pilih) && p === 'b') return `Bukit tidak sesuai untuk ${BINA[pilih].n}.`;
 }
 const mampu = k => S.emas >= BINA[k].e && S.beras >= BINA[k].b;
 const sah = (x, y) => tempat(x, y) || (mampu(pilih) ? undefined : `${BINA[pilih].n} memerlukan ${BINA[pilih].e} emas${BINA[pilih].b ? ` dan ${BINA[pilih].b} beras` : ''}. Tamatkan giliran untuk mengutip hasil.`);

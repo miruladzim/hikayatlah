@@ -6,6 +6,7 @@ const Muzik = (() => {
   const BAB_MUZIK = {
     1: { dasar: 47, nada: [0, 1, 3, 7, 8], melodi: 'bonang', iring: 'suling' },            // Alam Melayu: gong dan gamelan awal
     2: { dasar: 45, nada: [0, 2, 5, 7, 10], melodi: 'bonang', iring: 'gambus' },          // Angkor dan Srivijaya: istana dan pelabuhan, nada rendah
+    3: { dasar: 46, nada: [0, 1, 5, 7, 8], melodi: 'bonang', iring: 'rebab' },            // Batu bersurat dan candi: gamelan perlahan dengan gesekan rebab
     5: { dasar: 50, nada: [0, 2, 3, 5, 7, 8, 10], melodi: 'gambus', iring: 'bonang' },    // Melaka: pelabuhan, gambus
     6: { dasar: 48, nada: [0, 2, 3, 5, 7, 9, 10], melodi: 'gambus', iring: 'suling' },    // Johor Riau: rentak zapin
     7: { dasar: 50, nada: [0, 2, 4, 7, 9], melodi: 'bonang', iring: 'suling' },           // Pahang dan Terengganu: gamelan
