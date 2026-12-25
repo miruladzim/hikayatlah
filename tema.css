@@ -20,9 +20,11 @@
   --tajuk: "Cinzel", "Times New Roman", serif;
   --kisah: "Alegreya", Georgia, serif;
   --teks: "Alegreya Sans", "Segoe UI", sans-serif;
-  --tepi: max(6vw, 20px);
+  --tepi: max(6vw, 20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }
 * { box-sizing: border-box; min-width: 0; }
+/* Jarak selamat telefon. Halaman dalam bingkai radio menerima nilainya daripada halaman luar. */
+html { --atas: max(env(safe-area-inset-top, 0px), var(--luar-atas, 0px)); --bawah: max(env(safe-area-inset-bottom, 0px), var(--luar-bawah, 0px)); }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--malam); }
 body { margin: 0; color: var(--krim); background: none; font: 500 19px/1.5 var(--teks); font-variant-numeric: lining-nums; overflow-x: clip; }
 img, video, canvas { display: block; max-width: 100%; }
@@ -45,7 +47,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgb(220 164
 [data-tirai=kiri] .tirai.kiri, [data-tirai=bawah] .tirai.bawah, [data-tirai=penuh] .tirai.penuh { opacity: 1; }
 
 /* Navigasi */
-.nav { position: fixed; z-index: 30; top: 0; left: 0; right: 0; padding: env(safe-area-inset-top) var(--tepi) 0; transition: background .4s; } .nav::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -40px; background: linear-gradient(rgb(var(--m) / .92), transparent); pointer-events: none; }
+.nav { position: fixed; z-index: 30; top: 0; left: 0; right: 0; padding: var(--atas) var(--tepi) 0; transition: background .4s; } .nav::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -40px; background: linear-gradient(rgb(var(--m) / .92), transparent); pointer-events: none; }
 :is([data-tirai=padat], [data-tirai=tiada]) .nav::before { inset: 0; background: rgb(var(--m));  }
 .nav .isi { display: flex; align-items: center; min-height: 78px; }
 .jenama { display: flex; align-items: center; gap: 13px; min-height: 48px; margin-right: auto; font: 700 21px var(--tajuk);  color: var(--krim); text-decoration: none; white-space: nowrap; } .jenama img { width: 42px; height: 42px; }
@@ -69,24 +71,24 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgb(220 164
 .poster[aria-current] span, .poster[aria-pressed=true] span { background: var(--emas); color: #231405; } .poster[aria-current] b, .poster[aria-pressed=true] b { color: #231405; } .poster[aria-pressed=false] img { filter: brightness(.72); } .poster[aria-pressed=false]:hover img { filter: none; }
 .lima-t .poster span { justify-content: space-between; } .lima-t .poster em { order: -1; }
 .rak-poster.penuh { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .penuh .poster { grid-template-rows: clamp(150px, 17vw, 250px) 1fr; } .penuh .poster span { padding: 12px 18px; gap: 18px; align-items: start; } .penuh .poster b { font-size: 46px; } .penuh .poster em { font-size: 25px; } .penuh small { display: block; margin-top: 4px; font: 500 17px/1.25 var(--teks); }
-@media (max-width: 1000px) { .rak-poster:not(.penuh, .lima-t) .poster span { flex-direction: column; align-items: start; justify-content: start; gap: 3px; } .rak-poster:not(.penuh) .poster b { font-size: 25px; } .rak-poster:not(.penuh) .poster em { font-size: 17px; } }
+@media (max-width: 1250px) { .rak-poster:not(.penuh, .lima-t) .poster span { flex-direction: column; align-items: start; justify-content: start; gap: 3px; } .rak-poster:not(.penuh) .poster b { font-size: 25px; } .rak-poster:not(.penuh) .poster em { font-size: 17px; } }
 .tab-t button:focus-visible, .poster:focus-visible { outline: 3px solid var(--emas-muda); outline-offset: 2px; }
 .belum { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: center; } .belum img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 5px; } .belum div { display: grid; gap: 8px; } .belum h3 { font: 500 28px/1.15 var(--kisah); color: var(--emas-muda); } .belum a { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
 
 footer { position: relative; padding: 34px var(--tepi); background: var(--malam); border-top: 1px solid var(--rambut); } footer .isi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; } footer .jenama { margin: 0; } footer p { flex: 1 1 340px; max-width: 80ch; font-size: 16px; color: var(--pudar); } footer a:not(.jenama) { display: inline-flex; align-items: center; min-height: 44px; }
 
-.radio-mini { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: calc(74px + env(safe-area-inset-bottom)); padding: 0 var(--tepi) env(safe-area-inset-bottom); display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; background: rgb(var(--m) / .96); border-top: 1px solid var(--rambut); line-height: 1.3; } body.ada-radio { padding-bottom: 74px; }
+.radio-mini { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: calc(74px + var(--bawah)); padding: 0 var(--tepi) var(--bawah); display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; background: rgb(var(--m) / .96); border-top: 1px solid var(--rambut); line-height: 1.3; } body.ada-radio { padding-bottom: 74px; }
 .radio-mini .main { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--emas); color: #2a1408; } .radio-mini svg { width: 21px; } .radio-mini strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .radio-mini span { font-size: 16px; color: var(--pudar); } .radio-mini .tutup { width: 44px; height: 44px; border: 0; background: none; } .radio-mini > i { position: absolute; top: -2px; left: 0; height: 3px; background: var(--emas); }
-.luar { position: fixed; z-index: 50; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 8px 18px; border-radius: 3px; background: var(--emas); color: #2a1408; font-weight: 700; font-size: 16px; }
-#bingkai-laman { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; background: var(--malam); transition: opacity .3s; } #bingkai-laman.sedia { opacity: 1; pointer-events: auto; } .berbingkai { overflow: hidden; } .berbingkai body > :not(#bingkai-laman) { visibility: hidden; }
+.luar { position: fixed; z-index: 50; top: calc(10px + var(--atas)); left: 50%; transform: translateX(-50%); padding: 8px 18px; border-radius: 3px; background: var(--emas); color: #2a1408; font-weight: 700; font-size: 16px; }
+#bingkai-laman { position: fixed; z-index: 100; margin: 0; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; opacity: 0; pointer-events: none; background: var(--malam); transition: opacity .3s; } #bingkai-laman.bingkai-sedia { position: absolute; opacity: 1; pointer-events: auto; } .berbingkai, .berbingkai body { height: 100vh; height: 100dvh; min-height: 0; margin: 0; padding: 0 !important; overflow: hidden; overscroll-behavior: none; } .berbingkai body > :not(#bingkai-laman) { display: none !important; }
 
 /* Telefon, tablet dan gerak */
 @media (max-width: 760px) {
-  body { font-size: 18px; padding-bottom: calc(62px + env(safe-area-inset-bottom)); } body.ada-radio { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+  body { font-size: 18px; padding-bottom: calc(62px + var(--bawah)); } body.ada-radio { padding-bottom: calc(128px + var(--bawah)); }
   .nav { position: absolute; } .nav .isi { min-height: 66px; } .jenama { font-size: 19px; } .jenama img { width: 38px; height: 38px; }
-  .nav .menu { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: rgb(var(--m) / .97); border-top: 1px solid var(--rambut); }
+  .nav .menu { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; padding: 0 env(safe-area-inset-right) var(--bawah) env(safe-area-inset-left); background: rgb(var(--m) / .97); border-top: 1px solid var(--rambut); }
   .nav .menu a { flex-direction: column; justify-content: center; gap: 4px; min-height: 61px; font-size: 14px; line-height: 1; color: var(--pudar); } .nav .menu a::after { display: none; } .nav svg.t { display: block; width: 24px; height: 24px; }
-  .radio-mini { bottom: calc(62px + env(safe-area-inset-bottom)); height: 66px; padding-bottom: 0; grid-template-columns: 46px minmax(0, 1fr) auto; } .radio-mini a { display: none; } .radio-mini .main { width: 46px; height: 46px; }
+  .radio-mini { bottom: calc(62px + var(--bawah)); height: 66px; padding-bottom: 0; grid-template-columns: 46px minmax(0, 1fr) auto; } .radio-mini a { display: none; } .radio-mini .main { width: 46px; height: 46px; }
   .tab-t { display: flex; gap: 3px; } .tab-t button { flex: 1 1 0; min-height: 46px; } .tab-t em { display: none; } .tab-t [aria-pressed=true] { flex: 0 0 128px; min-height: 54px; } .tab-t [aria-pressed=true] em { display: inline; font-size: 17px; }
   .dulang { padding: 10px; } .rak-poster { grid-template-columns: repeat(var(--p, 3), minmax(0, 1fr)); gap: 8px; } .poster { grid-template-rows: 78px 1fr; } .poster span { min-height: 58px; padding: 7px 9px 9px; } .rak-poster.penuh { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .penuh .poster { grid-template-rows: 112px 1fr; } .penuh .poster span { display: grid; gap: 2px; padding: 9px 11px 12px; align-content: start; } .penuh .poster b { font-size: 30px; } .penuh .poster em { font-size: 21px; } .penuh small { font-size: 16px; }
   .padat .poster em, .lima-t .poster em { display: none; } .padat .poster span, .lima-t .poster span { justify-content: center; min-height: 46px; } .lima-t .poster { grid-template-rows: 96px 1fr; } .belum { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -104,3 +106,6 @@ footer { position: relative; padding: 34px var(--tepi); background: var(--malam)
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 761px) { .nav { view-transition-name: menu; } }
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) { .nav .menu { view-transition-name: menu; } }
+/* Lapan poster sebaris pada iPad: huruf lebih kecil supaya nama bab tidak terpotong */
+@media (min-width: 761px) and (max-width: 1250px) { .rak-poster.padat { gap: 8px; } .rak-poster.padat .poster span { padding: 8px 7px; } .rak-poster.padat:not(.penuh) .poster em { font-size: 16.5px; } }
+@media (min-width: 761px) and (max-width: 900px) { .dulang { padding: 12px; } .rak-poster.padat { gap: 6px; } .rak-poster.padat:not(.penuh) .poster em { font-size: 15px; } }

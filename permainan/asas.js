@@ -15,7 +15,7 @@ function nada(...not) {
     });
   } catch {}
 }
-const butangBunyi = (b, n, buka) => { b.innerHTML = `${n}<span class="keadaan">: ${buka ? 'buka' : 'tutup'}</span>`; b.setAttribute('aria-pressed', buka); };
+const butangBunyi = (b, n, buka) => { b.innerHTML = `${n}<span class="keadaan">: ${buka ? 'hidup' : 'mati'}</span>`; b.setAttribute('aria-pressed', buka); };
 const bunyi = { betul: () => nada(523, 659, 784), salah: () => nada(220, 175), tekan: () => nada(440), menang: () => nada(392, 523, 659, 784, 1047) };
 function surat(isi, butang, buat) {
   const l = $('lapis'); l.hidden = false;

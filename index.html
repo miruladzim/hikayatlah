@@ -15,11 +15,11 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tema.css?v=a0c81777">
-<link rel="stylesheet" href="style.css?v=a0c81777">
-<script src="kandungan.js?v=a0c81777"></script>
-<script src="pentas.js?v=a0c81777"></script>
-<script src="laman.js?v=a0c81777"></script>
+<link rel="stylesheet" href="tema.css?v=696872b3">
+<link rel="stylesheet" href="style.css?v=696872b3">
+<script src="kandungan.js?v=696872b3"></script>
+<script src="pentas.js?v=696872b3"></script>
+<script src="laman.js?v=696872b3"></script>
 </head>
 <body>
 <script>kepalaLaman('index.html')</script>
@@ -46,7 +46,7 @@
     <article><button class="layar-kecil" data-tonton aria-label="Tonton contoh video Bab 5"><img src="media/t2/bab-5/kisah.webp" alt="" loading="lazy"><i></i></button><div class="tulis"><h3>Tonton</h3><p>Video kisah kira-kira empat minit dengan sarikata. Dalam pelajaran, video berhenti tiga kali untuk menunggu jawapan kamu.</p><a href="galeri.html">Semua video</a></div></article>
     <article><div class="dengar"><img src="media/t2/bab-6/28-hikayat-hang-tuah-kecil.webp" alt="" loading="lazy"><button class="butang" id="dengar"></button></div><div class="tulis"><h3>Dengar</h3><p>Radio HikayatLah menemani kamu ketika membuat kerja lain. Muziknya boleh dimatikan supaya tinggal suara sahaja.</p><a href="podcast.html">Semua episod</a></div></article>
     <article><a class="layar-kecil" href="t2-bab-8.html#ns" aria-label="Buka aktiviti Negeri Sembilan dalam Bab 8"><img src="media/t2/bab-8/22-bunga-emas-kecil.webp" alt="" loading="lazy"></a><div class="tulis"><h3>Teroka</h3><p>Muatkan perahu diraja, cantumkan sembilan negeri dan kira pokok bunga emas. Setiap pelajaran ada aktivitinya sendiri.</p><a href="t2-bab-8.html">Contoh pelajaran</a></div></article>
-    <article><div class="layar-kecil kertas-uji" aria-hidden="true"><b>20:00</b><span>20 soalan dalam 20 minit</span></div><div class="tulis"><h3>Uji</h3><p>Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan bermasa. Soalan yang salah disimpan untuk diulang.</p><a href="latihan.html">Buka balai latihan</a></div></article>
+    <article><a class="layar-kecil" href="latihan.html" aria-label="Buka balai latihan"><img src="media/t2/bab-5/20-alat-timbang-kecil.webp" alt="" loading="lazy"></a><div class="tulis"><h3>Uji</h3><p>Berlatih ikut topik dengan penjelasan serta-merta, atau ambil peperiksaan: 20 soalan dalam 20 minit. Soalan yang salah disimpan untuk diulang.</p><a href="latihan.html">Buka balai latihan</a></div></article>
     <article class="lebar"><a class="layar-kecil gelung" href="permainan.html" aria-label="Buka balai permainan"><img src="permainan/perahu.webp" alt="" loading="lazy"></a><div class="tulis"><h3>Main</h3><p>Selesaikan kes sejarah, dayung perahu dagang atau bina negeri kamu sendiri, diiringi muzik yang sesuai dengan zamannya.</p><a href="permainan.html">Buka balai permainan</a></div></article>
   </div>
 </div></section>
@@ -115,7 +115,7 @@
 
   /* Pemandangan yang bertukar */
   const G = 'media/t2/bab-', BK = [['1400', 'Melaka', { src: G + '5/33-empayar-melaka.webp', fx: .6, dx: .1, kesan: '' }], ['1528', 'Johor Riau', { src: G + '6/01-kota-kara.webp', fx: .5, dx: .1, kesan: '' }], ['1470', 'Pahang', { src: G + '7/03-armada-pahang.webp', fx: .5, dx: .12, kesan: 'hujan' }], ['630', 'Kedah', { src: G + '8/01-gunung-jerai.webp', fx: .28, dx: .3, kesan: '' }]];
-  const pb = $('pilih-babak'), pentas = babakLaman(BK[0][2], [{ src: G + '7/14-lapan-puluh-pengiring.webp', fx: .5, dx: 0 }, { src: G + '9/23-wayang-kulit.webp', fx: .5, dx: 0, kesan: 'kunang' }]); let kini = 0, ulang;
+  const pb = $('pilih-babak'), pentas = babakLaman(BK[0][2], [{ src: G + '7/14-lapan-puluh-pengiring.webp', fx: .5, dx: 0 }, { src: G + '9/23-wayang-kulit.webp', fx: .5, dx: 0, kesan: '' }]); let kini = 0, ulang;
   pb.innerHTML = BK.map((b, i) => `<button aria-pressed="${!i}"><b>${b[0]}</b>${b[1]}</button>`).join('') + '<button class="henti"></button>';
   const tukar = i => { kini = i; tekan(pb, i); pentas.muka(BK[i][2]); PENTAS.muat(BK[(i + 1) % 4][2].src); };
   const henti = pb.querySelector('.henti'), putar = jalan => { clearInterval(ulang); ulang = jalan ? setInterval(() => { if (!document.hidden) tukar((kini + 1) % 4); }, 6500) : 0; henti.innerHTML = jalan ? IKON.jeda : IKON.main; henti.setAttribute('aria-label', jalan ? 'Hentikan pertukaran pemandangan' : 'Tukar pemandangan secara automatik'); };

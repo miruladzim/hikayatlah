@@ -481,7 +481,8 @@ const bukaBingkai = (url, baharu = true) => {
   /* Dipanggil oleh laman.js di dalam bingkai sebaik sahaja halamannya sedia, dan sekali lagi apabila semuanya dimuatkan */
   const selaras = window.selarasBingkai = () => {
     const d = b.contentWindow, u = d?.location.href; if (!u || u === 'about:blank') return;
-    if (!b.classList.contains('sedia')) { b.classList.add('sedia'); document.documentElement.classList.add('berbingkai'); b.focus(); }
+    if (!b.classList.contains('bingkai-sedia')) { b.dataset.tatal = scrollY; b.classList.add('bingkai-sedia'); document.documentElement.classList.add('berbingkai'); scrollTo({ top: 0, behavior: 'instant' }); b.focus({ preventScroll: true }); }
+    ukurBingkai();
     if (history.state?.bingkai && u !== location.href) history.replaceState({ bingkai: 1 }, '', u);
     document.title = d.document.title;
     /* Permainan mempunyai bunyi sendiri. Radio berehat, kemudian bersambung apabila pelajar keluar daripadanya. */
@@ -490,7 +491,17 @@ const bukaBingkai = (url, baharu = true) => {
   };
   b.onload = selaras; b.dataset.tajuk = document.title; document.body.append(b);
 };
-const tutupBingkai = () => { const b = $('bingkai-laman'); if (!b) return; document.title = b.dataset.tajuk; b.remove(); document.documentElement.classList.remove('berbingkai'); ENJIN.maklum(); };
+/* iPhone: halaman luar mesti kekal satu skrin tanpa tatal, jika tidak bingkai teranjak dan menu bawahnya terpotong.
+   Warna latar dan jarak selamat (takuk, bar bawah) dikongsi dengan halaman di dalam bingkai. */
+const ukurBingkai = () => {
+  const b = $('bingkai-laman'), d = b?.contentDocument?.documentElement; if (!d || !b.classList.contains('bingkai-sedia')) return;
+  if (scrollY) scrollTo({ top: 0, behavior: 'instant' });
+  const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'; document.documentElement.append(p);
+  const g = getComputedStyle(p); d.style.setProperty('--luar-atas', g.paddingTop); d.style.setProperty('--luar-bawah', g.paddingBottom); p.remove();
+  document.documentElement.style.background = b.contentWindow.getComputedStyle(d).backgroundColor;
+};
+if (!LUAR) { addEventListener('resize', ukurBingkai); addEventListener('scroll', ukurBingkai, { passive: true }); }
+const tutupBingkai = () => { const b = $('bingkai-laman'); if (!b) return; const y = +b.dataset.tatal || 0; document.title = b.dataset.tajuk; b.remove(); document.documentElement.classList.remove('berbingkai'); document.documentElement.style.background = ''; dispatchEvent(new Event('resize')); scrollTo({ top: y, behavior: 'instant' }); ENJIN.maklum(); };
 if (LUAR) addEventListener('DOMContentLoaded', () => LUAR.selarasBingkai?.());
 else addEventListener('popstate', e => { if (!e.state?.bingkai) tutupBingkai(); else if (!$('bingkai-laman')) bukaBingkai(location.href, false); });
 addEventListener('click', e => {

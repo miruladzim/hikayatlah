@@ -5,7 +5,7 @@
 const KES = {
   1: { tajuk: 'Kes Tahun 1025', mula: 'Tahun 1025. Dalam tahun yang sama, tiga kerajaan menjadi lemah. Pelabuhannya jauh antara satu sama lain. Siapakah yang datang, dan mengapa?',
     babak: [
-      { g: 'bab-1/28-lembah-bujang', dalam: [[0.15,0.75], [[55,18,26,12,0.05],[13,35,10,16,0.45],[55,86,10,18,0.95],[30,84,14,20,0.95],[8,76,14,24,1],[94,76,10,24,1]]], alt: 'Pelabuhan di Lembah Bujang di kaki Gunung Jerai', arah: 'Sebuah pelabuhan yang aman. Di manakah ini, dan apakah namanya kepada pedagang India?', t: [
+      { g: 'bab-1/28-lembah-bujang', dalam: [[0.15,0.75], [[55,18,26,12,0.05],[13,35,10,16,0.45],[55,86,10,18,0.95],[30,84,14,20,0.95],[8,76,14,24,1],[94,76,10,24,1]]], alt: 'Pelabuhan di Lembah Bujang di kaki Gunung Jerai', arah: 'Sebuah pelabuhan yang aman. Di manakah ini, dan apakah namanya bagi pedagang India?', t: [
         [55, 84, 'Lembah Bujang', 'Kami datang dari China. Pedagang dari timur dan barat bertemu di Lembah Bujang ini.'],
         [30, 82, 'Kataha', 'Di India, kami menamakan Kedah Tua sebagai Kataha.'],
         [55, 14, null, 'Gunung itu menjadi petunjuk kepada para pelayar.']] },
@@ -35,7 +35,7 @@ const KES = {
         [44, 38, 'Maharaja di Pulau', 'Di hulu, aku Raja di Gunung. Di laut, aku Maharaja di Pulau.'],
         [17, 62, 'Srivijaya', 'Kami pendayung kapal diraja. Kerajaan ini bernama Srivijaya.'],
         [81, 82, 'Tuhan Vatakvurah', 'Perahu kami mesti melapor kepada Tuhan Vatakvurah. Dia menyelia perdagangan dan perkapalan.'],
-        [66, 90, null, 'Daulat tuanku!']] }],
+        [66, 90, null, 'Daulat Tuanku!']] }],
     ayat: ['Kayu misteri itu ialah ', 'gaharu', ', bahan pewangi dan ', 'perubatan', '. Kayu itu dihantar dari sebuah ', 'Pradatuan', ' ke pelabuhan ', 'Palembang', '. Di sana, ', 'Tuhan Vatakvurah', ' menyelia perdagangan. Pelabuhan ini milik kerajaan ', 'Srivijaya', ', dan rajanya digelar ', 'Maharaja di Pulau', '.'],
     palsu: { 'Kedatuan': 'Kedatuan ditadbir oleh Datu yang berketurunan raja.', 'Oc Eo': 'Oc Eo ialah pelabuhan kerajaan Funan.', 'Ketua Air': 'Ketua Air menjaga pengairan di kampung Champa.' },
     akhir: 'Kamu menemukan asal usul kayu wangi itu', penting: 'Sesuatu barang dagangan melalui banyak tangan: pencari di hutan, Datu di wilayah, penyelia di pelabuhan dan raja di pusat. Pemerintahan yang teratur menjadikan perdagangan maju.' },
@@ -97,10 +97,10 @@ const KES = {
       { g: 'bab-8/14-empat-penghulu', dalam: [[0.1,0.5], [[35,48,16,34,0.6],[68,50,14,28,0.6],[52,78,8,14,0.75],[13,65,20,40,1],[88,62,20,38,1]]], alt: 'Empat orang penghulu berunding pada waktu malam', arah: 'Malam, tahun 1770. Siapakah yang berunding di sini?', t: [
         [34, 38, 'Empat Penghulu Luak', 'Kami Penghulu Luak Sungai Ujong, Jelebu, Johol dan Rembau. Kami perlu mencari seorang raja.'],
         [52, 76, null, 'Pelita masih menyala. Mereka berunding hingga jauh malam. Inilah semangat permuafakatan.'],
-        [79, 24, null, 'Bumbung melentik seperti tanduk. Gaya rumah ini memberi bayangan tentang asal-usul penduduknya.']] },
+        [79, 24, null, 'Bumbung melentik seperti tanduk. Gaya rumah ini memberi bayangan tentang asal usul penduduknya.']] },
       { g: 'bab-8/15-utusan-minangkabau', dalam: [[0.02,0.6], [[75,35,28,32,0.45],[76,48,10,22,0.6],[12,60,13,32,0.85],[33,60,10,32,1],[95,85,12,18,1]]], alt: 'Utusan menghadap di hadapan istana Minangkabau', arah: 'Utusan sudah tiba di seberang. Di manakah tempat ini, dan apakah permintaan mereka?', t: [
         [70, 27, 'Minangkabau', 'Istana ini terletak di Minangkabau, Sumatera. Ramai penduduk luak berasal dari sini.'],
-        [33, 52, 'anak raja', 'Kami membawa pesan daripada para penghulu. Izinkan kami menjemput seorang anak raja.'],
+        [33, 52, 'anak raja', 'Kami membawa pesanan daripada para penghulu. Izinkan kami menjemput seorang anak raja.'],
         [25, 33, null, 'Payung kuning. Warna ini dikaitkan dengan raja.']] },
       { g: 'bab-8/16-raja-melewar', dalam: [[0,0.7], [[38,18,18,14,0.65],[48,55,18,40,0.85],[10,72,14,26,1],[85,65,16,30,1]]], alt: 'Raja Melewar menunggang kuda putih dan disambut rakyat', arah: 'Rakyat bersorak! Siapakah yang tiba, bila, dan ke manakah baginda menuju?', t: [
         [41, 36, 'Raja Melewar', 'Inilah Raja Melewar, pengasas kerajaan Negeri Sembilan.'],
@@ -138,13 +138,13 @@ const KES = {
       { g: 'bab-10/08-emas-santubong', dalam: [[0.3,0.7], [[30,30,34,34,0.95],[56,40,14,24,0.9],[79,28,12,30,0.8],[94,55,12,24,0.9]]], alt: 'Pengkaji membersihkan objek emas dan serpihan tembikar di tapak cari gali', arah: 'Lebih seribu tahun kemudian, tanah yang sama digali. Apakah yang ditinggalkan?', t: [
         [14, 81, 'T\'ang dan Sung', 'Serpihan tembikar zaman Dinasti T\'ang dan Sung. Ada hubungan dengan China!'],
         [34, 71, 'Buddha', 'Objek emas ini berkaitan dengan agama Buddha.'],
-        [79, 32, null, 'Pelita ini milik pengkaji. Kerja mencari gali memerlukan kesabaran.']] },
+        [79, 32, null, 'Pelita ini milik pengkaji. Kerja cari gali memerlukan kesabaran.']] },
       { g: 'bab-10/07-batu-gambar', dalam: [[0.2,0.75], [[30,26,14,14,0.05],[62,50,26,44,0.55],[24,72,10,26,0.9],[35,70,9,24,0.9],[10,40,12,50,0.8]]], alt: 'Dua orang penjelajah menemukan batu berukir di dalam hutan', arah: 'Di dalam hutan, ada seseorang yang diukir pada batu. Kerajaan siapakah ini?', t: [
         [60, 36, 'Batu Gambar', 'Ukiran manusia pada batu besar. Inilah Batu Gambar di Santubong.'],
         [25, 58, 'Datu Merpati', 'Menurut cerita lama, Datu Merpati mengasaskan kerajaan di sini.'],
         [35, 58, 'Sawaku', 'Nama kerajaannya Sawaku. Kuasanya di sekitar Sungai Sarawak.'],
         [30, 24, null, 'Gunung itu masih memerhatikan segala-galanya.']] }],
-    ayat: ['Pada ', 'abad ketujuh', ', ', 'Santubong', ' menjadi pusat perdagangan utama di Sarawak. Pengkaji menemukan tembikar zaman Dinasti ', 'T\'ang dan Sung', ' serta objek emas berkaitan dengan agama ', 'Buddha', '. Ukiran pada ', 'Batu Gambar', ' menjadi bukti kewujudan kerajaan ', 'Sawaku', ' yang diasaskan oleh ', 'Datu Merpati', '.'],
+    ayat: ['Pada ', 'abad ketujuh', ', ', 'Santubong', ' menjadi pusat perdagangan utama di Sarawak. Pengkaji menemukan tembikar zaman Dinasti ', 'T\'ang dan Sung', ' serta objek emas yang berkaitan dengan agama ', 'Buddha', '. Ukiran pada ', 'Batu Gambar', ' menjadi bukti kewujudan kerajaan ', 'Sawaku', ' yang diasaskan oleh ', 'Datu Merpati', '.'],
     palsu: { 'Tugau': 'Tugau mengasaskan kerajaan Melano di Sungai Retus pada abad ke-11.', 'Batu Berhala': 'Batu Berhala dijumpai di Samarahan dan dikaitkan dengan kerajaan Samadong.', 'Bukit Tengkorak': 'Bukit Tengkorak ialah pusat pembuatan tembikar di Semporna, Sabah.' },
     akhir: 'Kamu memulihkan kisah kerajaan Sawaku', penting: 'Kerajaan ini tidak meninggalkan istana. Tetapi batu, emas dan serpihan tembikar membuktikan bahawa Sarawak sudah lama berhubung dengan dunia.' }
 };
