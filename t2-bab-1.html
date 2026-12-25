@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ms" class="halaman-bab" data-bab="t2-bab-1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tujuh Kerajaan: Kerajaan Alam Melayu | HikayatLah</title>
+<meta name="description" content="Pelajaran interaktif Sejarah Tingkatan 2, Bab 1.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0806">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HikayatLah">
+<link rel="manifest" href="laman.webmanifest">
+<link rel="icon" href="media/ikon/48.png">
+<link rel="apple-touch-icon" href="media/ikon/180.png">
+<link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tema.css?v=eaf96e19">
+<link rel="stylesheet" href="style.css?v=eaf96e19">
+<script src="kandungan.js?v=eaf96e19"></script>
+<script src="pentas.js?v=eaf96e19"></script>
+<script src="laman.js?v=eaf96e19"></script>
+</head>
+<body>
+<script>kepalaLaman('tingkatan.html')</script>
+<header class="muka-filem"><div class="isi kata" id="muka"></div></header>
+<script>
+{
+  const b = BAB[KOD]; $('muka').innerHTML = `${tajukFilem(KOD)}<p class="tanya-muka">${b.tanya}</p><p class="penuh"><a href="tingkatan.html?t=${b.t}">Tingkatan ${b.t}</a>, Bab ${b.no}: ${b.nama}</p><div class="baris aksi"><a class="butang" href="#video">Baca kisahnya</a></div>`;
+  [...$('muka').children].forEach((e, i) => e.style.setProperty('--i', i));
+}
+</script>
+<nav class="sub" aria-label="Bahagian bab"><div class="isi">
+  <a href="#video">Buku cerita</a><a href="#konsep">1.1 Alam Melayu</a><a href="#bahasa">Bahasa dan budaya</a><a href="#peta">1.2 Tujuh kerajaan</a><a href="#masyhur">1.3 Kemasyhuran</a><a href="#angkor">Angkor</a><a href="#penasihat">Penasihat raja</a><a href="#luar">1.4 Dunia luar</a><a href="#kuiz">Kuiz</a><a href="#main">Main</a>
+</div><i id="kemajuan"></i></nav>
+<main>
+<section class="jalur kain" id="video"><div class="isi">
+  <div class="kepala"><h2>Kisah angin monsun</h2><p>Sebelum Melaka, siapakah yang menguasai laut ini? Angin masih ingat. Selak buku ini dahulu, atau baca pada skrin penuh.</p></div>
+  <div id="kisah"></div>
+</div></section>
+
+<section class="jalur kertas" id="konsep"><div class="isi subtopik">
+  <div class="dua">
+    <video class="klip bingkai" data-src="media/t2/bab-1/02-pentas-sunda.mp4" poster="media/t2/bab-1/02-pentas-sunda-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Keluarga awal berjalan di tepi sungai di tanah rata yang luas"></video>
+    <div class="tulis"><h2><span class="no-bhg">1.1</span>Tanah yang pernah bercantum</h2><p>Dahulu, kamu boleh berjalan kaki dari Tanah Melayu ke Borneo. Gugusan tanah luas ini dikenali sebagai <strong>Pentas Sunda</strong>.</p><p>Kini, Alam Melayu merangkumi Malaysia, Indonesia, Singapura, Brunei, Filipina, selatan Thailand, selatan Myanmar dan selatan Indochina.</p></div>
+  </div>
+  <div class="lembar"><div class="meja">
+    <div><h3>Naikkan air laut</h3><p>Gerakkan peluncur. Lihat bagaimana satu tanah besar bertukar menjadi kepulauan.</p><div class="peta-tinta" id="peta-sunda"></div><p class="nota">Peta dan garis pantai dipermudah.</p></div>
+    <div class="gudang"><img class="bingkai" src="media/t2/bab-1/02-pentas-sunda-kecil.webp" alt="" id="g-sunda"><input type="range" min="0" max="100" value="0" id="laut" aria-label="Paras laut"><h3 id="t-sunda"></h3><p id="x-sunda" aria-live="polite"></p></div>
+  </div></div>
+  <div class="blok"><h3>Lima orang, lima peta</h3><p>Tokoh-tokoh ini melukis sempadan Alam Melayu dengan cara yang berbeza. Bandingkan pendapat mereka.</p><div class="pilih" id="p-tokoh"></div><div class="panel" id="i-tokoh" aria-live="polite"></div></div>
+</div></section>
+
+<section class="jalur kain" id="bahasa"><div class="isi subtopik">
+  <div class="dua balik">
+    <video class="klip bingkai" data-src="media/t2/bab-1/04-bahasa-serumpun.mp4" poster="media/t2/bab-1/04-bahasa-serumpun-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pelayar dari pulau yang berbeza ketawa kerana perkataan mereka serupa"></video>
+    <div class="tulis"><h2>Lima, limo, limah</h2><p>Bahasa Melayu tergolong dalam rumpun Austronesia, antara 200 bahasa yang dituturkan di Alam Melayu. Bahasanya sederhana dan mudah dipelajari, dan orang Melayu gemar belayar.</p></div>
+  </div>
+  <div class="lembar"><div class="meja">
+    <div><h3>Teka nombor</h3><p>Enam pelayar menyebut satu nombor dalam bahasa mereka. Adakah maksudnya empat atau lima?</p>
+      <table class="kata-serumpun"><thead><tr><th>Bahasa</th><th>4</th><th>5</th></tr></thead><tbody id="jadual"></tbody></table></div>
+    <div class="gudang" id="teka"></div>
+  </div></div>
+  <div class="blok"><h3>Budaya yang serumpun</h3><div class="serang">
+    <article><video class="klip" data-src="media/t2/bab-1/05-gangsa.mp4" poster="media/t2/bab-1/05-gangsa-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Tukang menuang gangsa cair ke dalam acuan pada waktu malam"></video><div class="teks"><b>Gangsa</b><p>Pembuatan gangsa ialah kepandaian asli di Alam Melayu yang berkembang sejak awal.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/06-silat.mp4" poster="media/t2/bab-1/06-silat-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Dua pesilat berhadapan di bawah pokok besar pada waktu senja"></video><div class="teks"><b>Silat</b><p>Seni mempertahankan diri ini juga ciptaan asli, dan menjadi identiti budaya serumpun hingga kini.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/07-gotong-royong.mp4" poster="media/t2/bab-1/07-gotong-royong-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Penduduk kampung mengangkat sebuah rumah bersama-sama"></video><div class="teks"><b>Gotong-royong</b><p>Nilai yang sama hidup di seluruh Alam Melayu. Wayang kulit pula dapat dilihat di Kelantan dan Pulau Jawa.</p></div></article>
+  </div></div>
+</div></section>
+
+<div class="jeda-filem" aria-hidden="true"></div>
+<section class="jalur kertas" id="peta"><div class="isi subtopik">
+  <div class="dua">
+    <video class="klip bingkai" data-src="media/t2/bab-1/08-petempatan.mp4" poster="media/t2/bab-1/08-petempatan-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Sebuah petempatan kecil di tepi sungai mula membina jeti"></video>
+    <div class="tulis"><h2><span class="no-bhg">1.2</span>Bermula dengan sebuah jeti</h2><p>Petempatan kecil menjadi pelabuhan. Pelabuhan menjadi kerajaan. Kebanyakannya muncul di lembah sungai, seawal abad pertama.</p></div>
+  </div>
+  <div class="lembar"><div class="meja">
+    <div><h3>Peta yang bernyawa</h3><p>Gerakkan masa. Perhatikan kerajaan yang menyala, menjadi lemah, kemudian padam.</p><div class="peta-tinta" id="peta-masa"></div><p class="nota">Peta dipermudah. Titik menunjukkan kawasan pusat kerajaan.</p></div>
+    <div class="gudang" id="masa-panel"></div>
+  </div></div>
+</div></section>
+
+<div class="jeda-filem" aria-hidden="true"></div>
+<section class="jalur kain" id="masyhur"><div class="isi subtopik">
+  <div class="blok"><h2><span class="no-bhg">1.3</span>Tujuh kerajaan, tujuh kekuatan</h2><p>Pilih sebuah kerajaan untuk melihat pengasas, kekuatan dan pengakhirannya.</p><div class="pilih" id="p-kerajaan"></div><div class="panel" id="i-kerajaan" aria-live="polite"></div></div>
+  <div class="blok"><h3>Saat yang mengubah segala-galanya</h3><div class="serang">
+    <article><video class="klip" data-src="media/t2/bab-1/10-fan-shih-man.mp4" poster="media/t2/bab-1/10-fan-shih-man-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Raja Funan berdiri di haluan perahu perang"></video><div class="teks"><b>Abad ke-3</b><p>Fan Shih-man menguasai selatan Myanmar dan Segenting Kra. Funan kini memegang jalan perdagangan timur dan barat.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/18-serangan-chola.mp4" poster="media/t2/bab-1/18-serangan-chola-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Armada Chola muncul daripada ribut menuju ke pelabuhan"></video><div class="teks"><b>1025</b><p>Tentera Chola dari selatan India melemahkan tiga kerajaan sekali gus: Srivijaya, Kedah Tua dan Gangga Nagara.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/24-gajah-mada.mp4" poster="media/t2/bab-1/24-gajah-mada-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Gajah Mada mengangkat keris di hadapan pemerintah wanita Majapahit"></video><div class="teks"><b>Abad ke-14</b><p>Dilantik oleh Tribuana Tunggadewi, Patih Gajah Mada mengembalikan keamanan dan menjadikan Majapahit pusat perdagangan.</p></div></article>
+  </div></div>
+  <div class="lembar"><div class="meja">
+    <div><h3>Siapakah aku?</h3><p>Tujuh tokoh berbisik dari masa silam. Pulangkan setiap seorang ke kerajaannya.</p>
+      <video class="klip bingkai" data-src="media/t2/bab-1/12-chu-lien.mp4" poster="media/t2/bab-1/12-chu-lien-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Chu-Lien mengangkat tangan di hadapan pengikutnya di tepi laut"></video>
+      <p class="nota">Kata-kata mereka rekaan. Peristiwanya dirujuk daripada buku teks.</p></div>
+    <div class="gudang" id="siapa"></div>
+  </div></div>
+</div></section>
+
+<section class="jalur kertas" id="angkor"><div class="isi subtopik">
+  <div class="blok"><h2>Gunung yang dibina oleh manusia</h2><p>Angkor Wat sedang dibina. Cari empat rahsia pembinaannya.</p><div id="bina-angkor"></div></div>
+  <div class="blok"><h3>Dua projek Jayavarman VII</h3><div class="serang dua-kad">
+    <article><video class="klip" data-src="media/t2/bab-1/21-angkor-thom.mp4" poster="media/t2/bab-1/21-angkor-thom-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pintu gerbang Angkor Thom dengan wajah batu yang besar"></video><div class="teks"><b>Sebuah kota</b><p>Angkor Thom menjadi ibu kota kerajaan. Empayarnya pula diperluas hingga sempadan Annam.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/22-hospital.mp4" poster="media/t2/bab-1/22-hospital-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Seorang raja melawat pesakit di sebuah hospital lama"></video><div class="teks"><b>102 hospital</b><p>Beliau tidak hanya membina tembok. Sebanyak 102 buah hospital didirikan untuk rakyat.</p></div></article>
+  </div></div>
+  <div class="lembar"><h3>Fikirkan</h3><p style="margin:12px 0">Kota, tentera atau hospital. Pada pendapat kamu, yang manakah paling membuktikan kehebatan seorang pemerintah?</p>
+    <details><summary>Lihat cadangan jawapan</summary><ul><li>Hospital menunjukkan pemerintah yang mengutamakan kebajikan rakyat.</li><li>Kota memudahkan pentadbiran dan melindungi penduduk.</li><li>Tentera menjaga keselamatan, tetapi tidak mencukupi jika rakyat menderita.</li></ul></details></div>
+</div></section>
+
+<section class="jalur kain" id="penasihat"><div class="isi subtopik">
+  <div class="blok"><h2>Kamu penasihat Srivijaya</h2><p>Dari Palembang, raja memandang ke laut. Empat keputusan menunggu nasihat kamu.</p>
+    <div class="lembar"><div class="meja titah" id="nasihat"></div></div></div>
+</div></section>
+
+<div class="jeda-filem" aria-hidden="true"></div>
+<section class="jalur kertas" id="luar"><div class="isi subtopik">
+  <div class="dua">
+    <video class="klip bingkai" data-src="media/t2/bab-1/35-kapal-dunia.mp4" poster="media/t2/bab-1/35-kapal-dunia-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Kapal dari empat dunia belayar bersama-sama melalui selat"></video>
+    <div class="tulis"><h2><span class="no-bhg">1.4</span>Berdiri setanding dengan dunia</h2><p>Ketika Funan muncul, Rom sedang berkuasa. Ketika Angkor bermula, Baghdad ialah pusat kerajaan Abbasiyah. Kerajaan Alam Melayu bukan penonton. Mereka sebahagian daripada dunia itu.</p></div>
+  </div>
+  <div class="lembar"><div class="meja">
+    <div><h3>Siapakah yang sezaman?</h3><p>Padankan setiap kuasa dunia dengan abadnya.</p><video class="klip bingkai" data-src="media/t2/bab-1/31-pasar-rom.mp4" poster="media/t2/bab-1/31-pasar-rom-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Pedagang Rom mengagumi rempah dari Timur"></video></div>
+    <div class="gudang" id="sezaman"></div>
+  </div></div>
+  <div class="blok"><h3>Tiga jenis hubungan</h3><div class="serang">
+    <article><video class="klip" data-src="media/t2/bab-1/27-sungai-mas.mp4" poster="media/t2/bab-1/27-sungai-mas-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Penduduk membuat manik kaca untuk dijual kepada pedagang luar"></video><div class="teks"><b>Perdagangan</b><p>Kedudukan yang strategik dan hasil bumi menarik pedagang. Barangan Alam Melayu sampai hingga ke Rom.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/33-sami-asoka.mp4" poster="media/t2/bab-1/33-sami-asoka-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Raja India melepaskan sami Buddha yang akan belayar ke Alam Melayu"></video><div class="teks"><b>Keagamaan</b><p>Asoka menghantar sami Buddha. Hindu dibawa oleh pedagang, tentera dan Brahmin. Islam pula melalui pedagang, pemerintah dan pendakwah.</p></div></article>
+    <article><video class="klip" data-src="media/t2/bab-1/32-utusan-china.mp4" poster="media/t2/bab-1/32-utusan-china-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Utusan menghadap maharaja China dengan membawa hadiah"></video><div class="teks"><b>Diplomatik</b><p>Utusan dihantar ke China dan India untuk mengukuhkan kedudukan dan membuka jalan perdagangan.</p></div></article>
+  </div></div>
+  <div class="blok"><h3>Baca surat utusan</h3><p>Mengapakah mereka belayar sejauh itu? Pilih satu kerajaan.</p><div class="pilih" id="p-utusan"></div><div class="panel" id="i-utusan" aria-live="polite"></div></div>
+</div></section>
+
+<section class="jalur kain" id="kuiz"><div class="isi">
+  <div class="kepala"><h2>Rebut cap mohor angin</h2><p>Jawab sepuluh soalan. Kamu juga boleh menekan kekunci A hingga D.</p></div>
+  <div class="lembar"><div id="kad"></div></div>
+</div></section>
+
+<section class="jalur kertas" id="main"><div class="isi">
+  <div class="kepala"><h2>Main kisah ini</h2><p>Permainan ini menggunakan fakta yang baru kamu pelajari.</p></div>
+  <div id="kad-main"></div>
+</div></section>
+</main>
+<footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
+<script src="data/t2-bab-1.js?v=eaf96e19"></script>
+<script src="soalan.js?v=eaf96e19"></script>
+<script>
+{
+  babakLaman(filem(KOD), [6, 8, 10].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
+  bukuCerita($('kisah'));
+
+  /* Peta Alam Melayu yang dilukis daripada longitud dan latitud. Garis pantai dipermudah. */
+  const K = { x: 94, y: 21, s: 22, w: 660, h: 690 }, X = x => (x - K.x) * K.s, Y = y => (K.y - y) * K.s;
+  const lukis = P => { const n = P.length, q = P.map(([x, y]) => [X(x), Y(y)]), t = (a, b) => `${((q[a][0] + q[b][0]) / 2).toFixed(1)} ${((q[a][1] + q[b][1]) / 2).toFixed(1)}`; return `M${t(n - 1, 0)}` + q.map((p, i) => `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${t(i, (i + 1) % n)}`).join('') + 'Z'; };
+  const TANAH = [
+    [[92, 22], [94, 18], [94.3, 16], [95.5, 15.8], [97, 17], [97.6, 16], [98.5, 13.5], [98.6, 11], [98.3, 8], [99.6, 6.6], [100.35, 5.6], [100.6, 4.2], [101.3, 2.9], [102.3, 2.1], [103.5, 1.3], [104.2, 1.4], [103.5, 2.6], [103.4, 4.2], [103.1, 5.4], [102.2, 6.2], [101, 6.9], [100.3, 8.4], [99.3, 9.3], [99.2, 10.5], [99.9, 11.8], [100.1, 13.4], [101, 13.4], [102, 12.5], [103, 11.2], [103.7, 10.5], [104.8, 10], [104.8, 8.7], [106.6, 9.7], [107.5, 10.5], [109, 11.4], [109.4, 12.8], [108.9, 15.2], [107.6, 16.7], [106.3, 18.2], [105.8, 19.3], [106.7, 20.4], [108, 21.6], [109, 22.5], [92, 22.5]],
+    [[95.3, 5.6], [97.5, 5.2], [99.5, 3.2], [100.8, 2.2], [103, .6], [103.6, -1], [104.8, -2.3], [106, -3.1], [105.8, -5.8], [104.5, -5.8], [102.3, -4], [100.5, -1.5], [98.8, 1.6], [97, 3.4]],
+    [[105.2, -6.8], [106.2, -5.9], [108.3, -6.3], [110.8, -6.4], [112.6, -6.9], [114.5, -7.7], [114.4, -8.7], [111, -8.3], [108.3, -7.8], [106.4, -7.4]],
+    [[109, 1.5], [109.6, 2], [111.3, 2.7], [113, 3.2], [114, 4.6], [115.5, 5.4], [116.7, 7], [117.7, 6.4], [119.2, 5.2], [117.9, 4.1], [117.6, 3.2], [118, 2.1], [119, 1], [117.5, .2], [116.5, -1.8], [116.2, -3.6], [114.6, -4.1], [111.8, -3.4], [110.2, -2.9], [110, -1.4], [109.1, -.3]],
+    [[119.8, .8], [121, 1.2], [123.5, .9], [125, 1.5], [124.3, .4], [121, .5], [120.2, -.9], [121.5, -.9], [123.3, -.9], [121.6, -1.9], [122.6, -3.4], [123.1, -4.5], [121.6, -4.8], [121.2, -3], [120.4, -3], [120.4, -5.5], [119.5, -5.5], [119.4, -3.3], [118.8, -2.7]],
+    [[120.3, 16], [120.5, 18.5], [122.2, 18.4], [121.6, 16], [122, 14.2], [124, 12.7], [120.7, 13.9], [120.1, 14.9]], [[122, 7.2], [123.4, 8.6], [125.4, 9.7], [126.5, 7.3], [125.6, 5.9], [124, 6.7]], [[117.2, 8.3], [119.4, 11], [119.7, 10.5], [117.6, 8.2]], [[108.7, 19.3], [110.6, 20], [110.4, 18.6], [109.2, 18.2]], [[115, -8.3], [118.9, -8.4], [122.9, -8.3], [122.7, -8.9], [119, -8.8], [115.1, -8.8]]
+  ].map(P => `<path class="darat" d="${lukis(P)}"/>`).join('');
+  const PENTAS = [[95.1, 5.7], [97, 3], [98.6, 1.4], [100.3, -1.7], [102.2, -4.2], [104.4, -6.1], [106.2, -7.6], [111, -8.6], [114.8, -9], [115.8, -8.6], [116.5, -5], [117, -3], [117.9, .2], [119.2, 1.2], [118.4, 3], [119.4, 5.3], [117.3, 8], [114.5, 5.8], [112.5, 4.8], [110.5, 5.5], [109.8, 8], [109.9, 11.5], [108, 11.2], [104, 10.8], [100, 13.6], [99, 10], [98, 7.8]];
+  const nama = (t, x, y, c = '') => `<text class="${c}" x="${X(x)}" y="${Y(y)}">${t}</text>`, dasarPeta = lagi => `<svg viewBox="0 0 ${K.w} ${K.h}" role="img" aria-label="Peta ringkas Alam Melayu">${lagi}</svg>`;
+  $('peta-sunda').innerHTML = dasarPeta(`<path class="pentas-sunda" id="pentas-sunda" d="${lukis(PENTAS)}"/>${TANAH}${nama('Tanah Melayu', 101.4, 8.6)}${nama('Sumatera', 95, -1)}${nama('Borneo', 112, 1)}${nama('Jawa', 109, -9.3)}${nama('Laut China Selatan', 110.5, 14.5, 'laut')}`);
+  const air = () => {
+    const v = +$('laut').value; $('pentas-sunda').style.opacity = 1 - v / 100; isiJulat($('laut'));
+    const [t, x, g] = v < 34 ? ['Satu tanah besar', 'Paras laut masih rendah. Manusia dan haiwan boleh berjalan dari tanah besar ke Sumatera, Jawa dan Borneo. Sebab itu, ciri fizikal dan hidupan di kawasan ini hampir sama.', '02-pentas-sunda'] : v < 75 ? ['Air mula naik', 'Dataran rendah tenggelam sedikit demi sedikit. Jalan darat bertukar menjadi laluan air.', '08-petempatan'] : ['Lahirnya kepulauan', 'Kini laut memisahkan pulau-pulau. Tetapi penduduknya sudah berkongsi asal usul, bahasa dan budaya, dan mereka belajar belayar.', '01-angin-monsun'];
+    if ($('t-sunda').textContent !== t) { $('t-sunda').textContent = t; $('x-sunda').textContent = x; $('g-sunda').src = `${M}${g}-kecil.webp`; }
+  };
+  $('laut').oninput = air; air();
+
+  pilihan($('p-tokoh'), $('i-tokoh'), [
+    ['Wallace', 'Alfred Russel Wallace, naturalis', buku('03-wallace', '<p>Kepulauan Melayu meliputi Tanah Melayu hingga Tenasserim dan Kepulauan Nicobar, serta Filipina, Kepulauan Solomon hingga Papua New Guinea.</p>')],
+    ['Ismail Hussein', 'Dunia Melayu', buku('28-lembah-bujang', '<p>Dunia Melayu meliputi selatan Vietnam, Kemboja, selatan Myanmar, Segenting Kra, Malaysia, Indonesia, Brunei dan Filipina.</p>')],
+    ['Nik Hassan Shuhaimi', 'Dari Madagaskar ke Taiwan', buku('01-angin-monsun', '<p>Alam Melayu meliputi kawasan dari Madagaskar ke Tanah Melayu, Papua New Guinea, Australia, New Zealand, Kepulauan Pasifik dan sampai ke Taiwan.</p>')],
+    ['Ding Choo Ming', 'Malaysia hingga Filipina', buku('35-kapal-dunia', '<p>Dunia Melayu ialah kawasan luas yang meliputi Malaysia, Indonesia, Brunei, Singapura, selatan Thailand dan Filipina.</p>')],
+    ['Persamaannya', 'Hampir sepakat', buku('04-bahasa-serumpun', '<p>Walaupun sempadannya berbeza, tokoh-tokoh ini bersetuju bahawa Alam Melayu luas dan penduduknya serumpun. Pada hari ini, Alam Melayu ialah sebahagian daripada Asia Tenggara.</p>')]
+  ]);
+
+  /* Teka nombor: jadual terisi apabila setiap jawapan diberi */
+  const KATA = [['Melayu (Malaysia)', 'Empat', 'Lima'], ['Jawa', 'Papat', 'Limo'], ['Melayu Brunei', 'Ampat', 'Lima'], ['Tagalog', 'Apat', 'Lima'], ['Melanau', 'Pat', 'Limah'], ['Kadazandusun', 'Apat', 'Limo']];
+  $('jadual').innerHTML = KATA.map(k => `<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join('');
+  siri($('teka'), kocok([['"Papat!" jerit pelayar Jawa.', 'Empat'], ['"Limah," kata pelayar Melanau.', 'Lima'], ['"Apat," jawab pelayar Tagalog.', 'Empat'], ['"Limo," ujar pelayar Kadazandusun.', 'Lima'], ['"Ampat," sahut pelayar Brunei.', 'Empat'], ['"Pat," bisik pelayar Melanau.', 'Empat']].map(([s, b]) => [s, b, `Bunyinya hampir sama dengan "${b.toLowerCase()}" dalam bahasa Melayu.`])), () => ['Empat', 'Lima'], b => `Maksudnya ${b.toLowerCase()}`, 'Pelayar', (a, n) => a > 4 ? `${a} daripada ${n} tepat. Kamu boleh berdagang di semua pulau!` : `${a} daripada ${n} tepat. Lihat jadual, kemudian cuba lagi.`, 'Main semula');
+
+  /* Peta yang bernyawa: keadaan setiap kerajaan pada setiap peristiwa. 0 belum ada, 1 menyala, 2 lemah, 3 padam */
+  const TK7 = [['Funan', 104.9, 11.3, 14, -14], ['Champa', 108.6, 15.4, 14, 6], ['Kedah Tua', 100.4, 5.7, -14, -6], ['Gangga Nagara', 100.7, 4.3, 14, 8], ['Srivijaya', 104.7, -3, -14, 6], ['Angkor', 103.9, 13.6, -14, 0], ['Majapahit', 112.4, -7.5, 6, 32]];
+  const MASA = [
+    ['Abad 1', 'Funan muncul', 'Kaundinya berkahwin dengan Soma dan mengasaskan Funan di Lembah Sungai Mekong.', '09-kaundinya-soma', '1000000'],
+    ['192', 'Champa diasaskan', 'Chu-Lien membebaskan Champa daripada pengaruh China.', '12-chu-lien', '1100000'],
+    ['Abad 5', 'Kedah Tua', 'Masyarakat Guar Kepah berdagang di Sungai Mas. Kedah Tua muncul.', '27-sungai-mas', '1110000'],
+    ['Abad 6', 'Gangga Nagara', 'Pelabuhan di pantai barat Tanah Melayu ini menjadi sebuah kerajaan.', '29-gangga-nagara', '2111000'],
+    ['683', 'Srivijaya diasaskan', 'Dapunta Hyang Sri Jayanasa mengasaskan Srivijaya di Palembang.', '15-dapunta-hyang', '3111100'],
+    ['Abad 9', 'Angkor bermula', 'Jayavarman II menyatukan wilayah di Lembah Sungai Mekong.', '19-jayavarman-ii', '3111110'],
+    ['1025', 'Serangan Chola', 'Tiga kerajaan dilemahkan dalam tahun yang sama.', '18-serangan-chola', '3122210'],
+    ['1294', 'Majapahit diasaskan', 'Raden Vijaya mengasaskan Majapahit dengan bantuan tentera Mongol.', '23-raden-vijaya', '3122211'],
+    ['1471', 'Champa tewas', 'Dai Viet menawan Champa. Tujuh tahun kemudian, Demak menyerang Majapahit.', '14-mi-son', '3333312'],
+    ['1594', 'Angkor dilemahkan', 'Serangan Siam melemahkan Angkor. Sebuah zaman pun berakhir, tetapi warisannya kekal.', '21-angkor-thom', '3333323']
+  ];
+  $('peta-masa').innerHTML = dasarPeta(`${TANAH}${TK7.map(([n, x, y, dx, dy]) => `<g class="takhta"><circle cx="${X(x)}" cy="${Y(y)}" r="13"/><text x="${X(x) + dx}" y="${Y(y) + dy + 8}" text-anchor="${dx < 0 ? 'end' : 'start'}" ${dx > 0 ? 'dx="6"' : 'dx="-6"'}>${n}</text></g>`).join('')}`);
+  $('masa-panel').innerHTML = `<img class="bingkai" alt=""><div aria-live="polite"><h3></h3><p></p></div><input type="range" min="0" max="${MASA.length - 1}" value="0" aria-label="Pilih masa"><div class="baris"><button class="butang kosong">Undur</button><button class="butang">Maju</button></div><p class="nota petunjuk-peta"><i class="k1"></i>Berkuasa <i class="k2"></i>Lemah <i class="k3"></i>Berakhir</p>`;
+  { const w = $('masa-panel'), q = s => w.querySelector(s), [undur, maju] = w.querySelectorAll('.baris button'), titik = [...$('peta-masa').querySelectorAll('.takhta')]; let k = -1;
+    const pergi = i => { i = Math.max(0, Math.min(MASA.length - 1, i)); if (i === k) return; k = i; const [t, j, x, g, s] = MASA[i]; q('img').src = `${M}${g}-kecil.webp`; q('h3').textContent = `${t}: ${j}`; q('p').textContent = x; q('input').value = i; q('input').setAttribute('aria-valuetext', `${t}: ${j}`); isiJulat(q('input')); titik.forEach((e, n) => e.setAttribute('class', `takhta k${s[n]}`)); undur.disabled = !i; maju.disabled = i === MASA.length - 1; };
+    q('input').oninput = e => pergi(+e.target.value); undur.onclick = () => pergi(k - 1); maju.onclick = () => pergi(k + 1); pergi(0); }
+
+  const fakta = (g, asas, kuat, akhir) => buku(g, `<ul><li><strong>Pengasas dan pusat:</strong> ${asas}</li><li><strong>Kekuatan:</strong> ${kuat}</li><li><strong>Kemerosotan:</strong> ${akhir}</li></ul>`);
+  pilihan($('p-kerajaan'), $('i-kerajaan'), [
+    ['Funan', 'Penguasa jalan perdagangan awal', fakta('11-oc-eo', 'Kaundinya, seorang Brahmin. Pusatnya Vyadhapura.', 'Pada abad ketiga, Funan menjadi pusat perdagangan utama di Alam Melayu.', 'Serangan Chenla pada zaman raja terakhir, Rudravarman.')],
+    ['Champa', 'Enggan tunduk', fakta('13-che-bong-nga', 'Chu-Lien, tahun 192. Pusatnya Indrapura.', 'Che Bong Nga meluaskan empayar hingga Lembah Sungai Merah dan diiktiraf oleh Dinasti Ming pada tahun 1369.', 'Ditawan oleh Dai Viet pada tahun 1471.')],
+    ['Srivijaya', 'Raja dua selat', fakta('16-palembang', 'Dapunta Hyang Sri Jayanasa, tahun 683. Pusatnya Palembang.', 'Menguasai Selat Melaka dan Selat Sunda, serta menjadi pusat pengajian Buddha.', 'Serangan Chola pada tahun 1025.')],
+    ['Angkor', 'Kota batu', fakta('20-angkor-wat', 'Jayavarman II dari Chenla. Pusatnya Hariharalaya.', 'Suryavarman II dan Jayavarman VII meluaskan empayar.', 'Serangan Siam pada tahun 1594.')],
+    ['Majapahit', 'Kuasa dari Jawa', fakta('25-trowulan', 'Raden Vijaya, tahun 1294. Pusatnya Kota Trowulan.', 'Patih Gajah Mada meluaskan wilayah hingga Sumatera, Borneo, Sulawesi dan Maluku.', 'Kematian Gajah Mada dan serangan Demak pada tahun 1478.')],
+    ['Kedah Tua', 'Tiga nama, satu pelabuhan', fakta('28-lembah-bujang', 'Bermula dengan masyarakat Guar Kepah. Pusatnya Sungai Mas dan Pangkalan Bujang.', 'Perdagangan di Lembah Bujang. China menamakannya Chieh Ch\'a, India Kataha, dan Arab Kalah-bar.', 'Serangan Chola pada tahun 1025 melemahkan perdagangannya.')],
+    ['Gangga Nagara', 'Kaya dengan emas dan timah', fakta('30-pertahanan-850', 'Raja Ganji Sarjuna, menurut sumber tradisi. Pusatnya Pangkalan.', 'Emas dan bijih timah menarik pedagang. Kerajaan ini menahan serangan Srivijaya pada tahun 850.', 'Pelabuhannya dimusnahkan oleh tentera Chola pada tahun 1025.')]
+  ]);
+
+  const N7 = TK7.map(t => t[0]);
+  siri($('siapa'), kocok([
+    ['Aku seorang Brahmin. Aku berkahwin dengan Soma di Sungai Mekong.', 'Funan', 'Beliau ialah Kaundinya, pengasas Funan.'],
+    ['Pada tahun 192, aku membebaskan negeriku daripada pengaruh China.', 'Champa', 'Beliau ialah Chu-Lien, pengasas Champa.'],
+    ['Aku mendirikan kerajaanku di Palembang pada tahun 683.', 'Srivijaya', 'Beliau ialah Dapunta Hyang Sri Jayanasa.'],
+    ['Aku membina 102 buah hospital untuk rakyatku.', 'Angkor', 'Beliau ialah Jayavarman VII.'],
+    ['Aku melantik Gajah Mada kerana negeriku memerlukan keamanan.', 'Majapahit', 'Beliau ialah Tribuana Tunggadewi, seorang pemerintah wanita.'],
+    ['Pedagang India menamakan pelabuhanku Kataha.', 'Kedah Tua', 'Sumber China pula menamakannya Chieh Ch\'a.'],
+    ['Menurut cerita lama, aku Raja Ganji Sarjuna. Tanahku kaya dengan emas.', 'Gangga Nagara', 'Kerajaan ini terletak di pantai barat Tanah Melayu.']
+  ]), s => kocok([s[1], ...kocok(N7.filter(n => n !== s[1])).slice(0, 3)]), b => `Kerajaannya ${b}`, 'Tokoh', (a, n) => a > 5 ? `${a} daripada ${n} tokoh pulang ke kerajaannya. Hebat!` : `${a} daripada ${n} tepat. Baca semula tujuh kerajaan di atas, kemudian cuba lagi.`, 'Cuba semula');
+
+  teroka($('bina-angkor'), M + '20-angkor-wat.webp', 'Angkor Wat sedang dibina dengan perancah, gajah dan ratusan pekerja', [
+    [49, 17, 'Menara', 'Suryavarman II memerintah pada zaman kegemilangan Angkor. Empayarnya meluas hingga selatan Myanmar.'],
+    [67, 63, 'Gajah', 'Gajah membantu menggerakkan batu besar. Bayangkan berapa ramai orang yang diperlukan.'],
+    [85, 82, 'Pengukir', 'Batu dipahat dengan tangan. Hingga kini, ukirannya menceritakan kehidupan zaman itu.'],
+    [27, 67, 'Jalan air', 'Angkor muncul di Lembah Sungai Mekong. Air membawa batu, makanan dan pedagang.']
+  ]);
+
+  /* Keputusan penasihat Srivijaya */
+  const T = [
+    ['16-palembang', '35-kapal-dunia', 'Setiap kapal dari timur dan barat mesti melalui laut di sekitar kita. Di manakah patut kita tempatkan kapal penjaga?', ['Selat Melaka dan Selat Sunda', 'Di hulu Sungai Mekong', 'Di pantai Champa'], 0, 'Penguasaan dua selat ini menjadikan Srivijaya kuasa perdagangan utama di Alam Melayu.'],
+    ['17-pengajian-buddha', '17-pengajian-buddha', 'Sami dari negeri jauh mahu belajar di sini. Apakah nasihat kamu?', ['Halau mereka', 'Jadikan Srivijaya pusat pengajian Buddha', 'Suruh mereka menjadi askar'], 1, 'Selain perdagangan, Srivijaya terkenal sebagai pusat pengajian agama Buddha.'],
+    ['15-dapunta-hyang', '32-utusan-china', 'Kita mahu maharaja China mengiktiraf kerajaan ini. Apakah langkah terbaik?', ['Hantar utusan dengan hadiah', 'Tutup pelabuhan', 'Serang Guangzhou'], 0, 'Pada abad ketujuh, Srivijaya menghantar utusan ke China untuk mendapatkan pengiktirafan dan memperkukuh perdagangan.'],
+    ['18-serangan-chola', '14-mi-son', 'Tahun 1025. Layar besar muncul di kaki langit. Siapakah mereka?', ['Tentera Mongol', 'Tentera Demak', 'Tentera Chola dari selatan India'], 2, 'Serangan ini menyebabkan Srivijaya menjadi lemah. Kali ini, nasihat yang baik pun tidak dapat menghalangnya.']
+  ];
+  let tepat = 0;
+  const putus = i => {
+    const [g, akibat, s, p, b, x] = T[i], w = $('nasihat');
+    w.innerHTML = `<div class="adegan"><img class="bingkai" src="${M}${g}-kecil.webp" alt=""></div><div><p class="nota">Keputusan ${i + 1} daripada ${T.length}</p><h3 tabindex="-1">${s}</h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p><div class="baris"></div></div>`;
+    soalan(w.querySelector('.pilihan'), p, b, ok => {
+      tepat += ok; w.querySelector('img').src = `${M}${akibat}-kecil.webp`; const m = w.querySelector('.maklum'); m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${ok ? 'Nasihat yang tepat' : 'Raja memilih jalan lain'}</b>${x}`;
+      const n = document.createElement('button'); n.className = 'butang'; n.textContent = i + 1 < T.length ? 'Keputusan seterusnya' : 'Lihat keputusan'; w.querySelector('.baris').append(n); n.focus({ preventScroll: true });
+      n.onclick = () => {
+        if (i + 1 < T.length) { putus(i + 1); w.querySelector('h3').focus({ preventScroll: true }); return; }
+        w.innerHTML = `<div class="adegan"><img class="bingkai" src="${M}01-angin-monsun-kecil.webp" alt=""></div><div><h3 tabindex="-1">${tepat} daripada ${T.length} nasihat kamu tepat</h3><p>${tepat > 2 ? 'Srivijaya dikenang sebagai kuasa laut yang besar.' : 'Ingat tiga kekuatan Srivijaya: dua selat, ilmu dan hubungan luar.'}</p><div class="baris"><button class="butang">Cuba semula</button></div></div>`;
+        w.querySelector('.butang').onclick = () => { tepat = 0; putus(0); }; w.querySelector('h3').focus({ preventScroll: true });
+      };
+    });
+  };
+  putus(0);
+
+  siri($('sezaman'), kocok([
+    ['Empayar Rom dan Dinasti Han', 'Abad pertama', 'Pada masa ini, Funan muncul. Empayar Parsi dan Kushan juga sezaman.'],
+    ['Kerajaan Abbasiyah dan Dinasti Tang', 'Abad kesembilan', 'Champa, Srivijaya dan Angkor berkuasa pada masa yang sama.'],
+    ['Empayar Mongol dan Kesultanan Delhi', 'Abad ke-14', 'Champa, Angkor dan Majapahit sezaman dengannya.'],
+    ['Empayar Byzantine dan kerajaan Chola', 'Abad kesembilan', 'Kedua-duanya sezaman dengan Champa, Srivijaya dan Angkor.'],
+    ['Kerajaan Turki Uthmaniyah', 'Abad ke-14', 'Kerajaan ini sezaman dengan Majapahit.']
+  ]), () => ['Abad pertama', 'Abad kesembilan', 'Abad ke-14'], b => `Jawapannya ${b.toLowerCase()}`, 'Kuasa', (a, n) => a > 3 ? `${a} daripada ${n} tepat. Kamu melihat sejarah dari dua belah dunia.` : `${a} daripada ${n} tepat. Cuba sekali lagi.`, 'Main semula');
+
+  const surat = (g, c, i) => buku(g, `<ul>${c ? `<li><strong>Ke China:</strong> ${c}</li>` : ''}${i ? `<li><strong>Ke India:</strong> ${i}</li>` : ''}</ul>`);
+  pilihan($('p-utusan'), $('i-utusan'), [
+    ['Funan', 'Mencari sekutu', surat('09-kaundinya-soma', 'abad ketiga, memohon bantuan ketenteraan untuk melawan Dai Viet.', 'abad ketiga, memperkukuh hubungan perdagangan dan keagamaan.')],
+    ['Champa', 'Berdamai semula', surat('12-chu-lien', 'abad ketiga, memulihkan hubungan setelah berperang dengan Dai Viet, sekutu China.')],
+    ['Srivijaya', 'Mahu diiktiraf', surat('15-dapunta-hyang', 'abad ketujuh, mendapatkan pengiktirafan serta memperkukuh persahabatan dan perdagangan.', 'abad kesembilan, mengeratkan persahabatan dan hubungan keagamaan.')],
+    ['Kedah Tua', 'Menjaga pelanggan', surat('28-lembah-bujang', 'abad ketujuh, memperkukuh hubungan perdagangan.')],
+    ['Angkor', 'Bersahabat dan berdagang', surat('19-jayavarman-ii', 'abad ke-12, memperkukuh persahabatan dan perdagangan.', 'abad ke-12, mengeratkan hubungan persahabatan.')],
+    ['Majapahit', 'Menghulurkan persahabatan', surat('26-armada-majapahit', 'abad ke-14, menjalinkan hubungan persahabatan.', 'abad ke-14, mengeratkan hubungan persahabatan.')]
+  ]);
+
+  main($('kad'), BANK.filter(s => s.kuiz), { mohor: true });
+  kadMain($('kad-main'), KOD);
+  klipHidup(); radioMini(); subLaman();
+}
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ h1 { font-size: clamp(42px, 6vw, 84px); } h3 { font: 500 clamp(24px, 2.3vw, 31px
 .pilih-babak { display: flex; gap: 8px; margin-top: 10px; } .pilih-babak button { min-width: 112px; min-height: 58px; padding: 8px 10px 0 0; text-align: left; border: 0; border-top: 2px solid rgb(246 215 155 / .35); background: none; font-weight: 700; font-size: 17px; line-height: 1.2; text-shadow: 0 1px 10px #000; transition: border-color .3s; } .pilih-babak b { display: block; font: 700 25px/1.1 var(--tajuk); } .pilih-babak [aria-pressed=true] { border-color: var(--emas-muda); color: var(--emas-muda); } .pilih-babak .henti { min-width: 48px; border: 0; padding: 0; display: grid; place-items: center; } .pilih-babak svg { width: 18px; }
 
 /* Pemilih tingkatan dan bab, menu dalam bab */
-.tukar { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 46px; margin-bottom: 30px; } .tukar .nama-bab { font: 500 24px/1.3 var(--kisah); color: var(--emas-muda); padding-bottom: 10px; } .tukar:has(+ .radio) { margin-bottom: 52px; }
+.tukar { margin-bottom: 38px; } .tukar:has(+ .radio) { margin-bottom: 52px; }
 .sub { position: sticky; top: 78px; z-index: 20; padding: 0 var(--tepi); background: rgb(var(--m)); } .sub .isi { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; } .sub a { flex: none; min-height: 50px; display: flex; align-items: center; font-weight: 700; text-decoration: none; color: var(--pudar); border-bottom: 2px solid transparent; transition: color .2s; } .sub a:hover, .sub a.aktif { color: var(--emas-muda); } .sub a.aktif { border-color: var(--emas-muda); } .sub i { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--emas); transform-origin: left; transform: scaleX(0); }
 @media (max-width: 760px) { html { scroll-padding-top: 16px; } .halaman-bab { scroll-padding-top: 66px; } .sub { top: 0; padding-top: env(safe-area-inset-top); } .muka-filem { min-height: calc(92svh - 62px); padding: 90px 20px 30px; } .muka-filem .kata > h1 { font-size: clamp(42px, 13.2vw, 74px); } .muka-filem .kata > h1.panjang, .muka-filem .kata > h1.panjang { font-size: clamp(36px, 10.6vw, 60px); } .muka-filem .aksi, .muka-filem .aksi .butang { width: 100%; } .pilih-babak { gap: 6px; width: 100%; } .pilih-babak button { min-width: 0; flex: 1; font-size: 14px; } .pilih-babak b { font-size: 20px; } .pilih-babak .henti { flex: 0 0 40px; min-width: 40px; } .tukar { gap: 12px; } }
 @media (max-height: 520px) and (min-width: 600px) { html, .halaman-bab { scroll-padding-top: 58px; } .sub { top: 0; } .muka-filem { min-height: 100svh; padding-top: 80px; } .muka-filem .kata > h1 { font-size: 50px; } }
@@ -313,6 +313,7 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 @media (max-width: 1000px) { .ruang i { font-size: 12.5px; padding: 2px; } }
 @media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .pintu.besar h3 { font-size: 25px; } .pintu.besar div { padding-inline: 14px; } }
 @media (min-width: 641px) and (max-width: 999px) { .pintu.besar a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .pintu.besar a:first-child:nth-last-child(3n+1) { grid-column: 1 / -1; min-height: 330px; } }
 @media (max-width: 760px) { .muat { grid-template-columns: minmax(0, 1fr); } .ruang i { min-height: 60px; font-size: 12.5px; } .tangga li { margin-left: calc((var(--n, 0)) * 3.5%); padding: 10px 14px; } }
 
 /* Bab 8: sembilan negeri dan bunga emas */.ruang.sembilan { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; } .ruang.sembilan i { font-size: 17px; padding: 6px; }
@@ -359,8 +360,7 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 
 @media (max-width: 640px) {   .penutup > img { object-position: 12% 60%; } }
 
-/* Tingkatan 1 hingga 5 *//* Pemilih: nombor tingkatan dan bab dalam petak yang sama saiz dan sebaris, tanpa leret */
-.tingkat { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; width: min(100%, 420px); }
+/* Tingkatan 1 hingga 5 */
 
 
 
@@ -419,6 +419,12 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 .peta-tinta button { position: absolute; transform: translate(-50%, -50%); min-width: 38px; height: 38px; padding: 0 9px; border: 2px solid #231c17; border-radius: 19px; background: #fff7e6; color: #231c17; font-weight: 700; } .peta-tinta button:hover:enabled { background: #e2a03a; } .peta-tinta .jumpa { background: #1d5c3a; border-color: #1d5c3a; color: #fff; opacity: 1; z-index: 1; } .peta-tinta .goyang { animation: geleng-titik .4s; } @keyframes geleng-titik { 25% { margin-left: -7px; } 75% { margin-left: 7px; } }
 .zon { cursor: pointer; stroke: #f8ecd8; stroke-width: 2; stroke-linejoin: round; transition: opacity .25s; } .z1 { fill: #1f6474; } .z2 { fill: #8f3a22; } .z3 { fill: #7d5a12; } .z4 { fill: #3c6238; } .zon:hover, .zon:focus-visible { opacity: .85; outline: 0; stroke: #231c17; stroke-width: 4; } .zon[aria-pressed=true] { stroke: #231c17; stroke-width: 4; } .peta-tinta .gunung { fill: #f8ecd8; pointer-events: none; }
 [data-bab="t2-bab-10"] .tahun::before { content: "Abad ke-"; font-size: .4em; }
+
+/* Bab 1: Pentas Sunda, peta yang bernyawa dan jadual bahasa serumpun */.pentas-sunda { fill: #b9a05c; stroke: #8a6f33; stroke-width: 1.5; stroke-dasharray: 5 4; } .peta-tinta :is(#peta-sunda, #peta-masa) text, #peta-sunda text, #peta-masa text { font-size: 25px; }
+.takhta { transition: opacity .5s; } .takhta circle { fill: #e2a03a; stroke: #231c17; stroke-width: 3; transition: fill .5s, r .5s; } .takhta text { font-weight: 700; paint-order: stroke; stroke: #f1e9d8; stroke-width: 6px; stroke-linejoin: round; } .takhta.k0 { opacity: 0; } .takhta.k1 circle { fill: #d8551f; r: 15px; } .takhta.k2 circle { fill: #e9c98a; } .takhta.k3 { opacity: .6; } .takhta.k3 circle { fill: #f1e9d8; r: 9px; }
+@media (prefers-reduced-motion: no-preference) { .takhta.k1 circle { animation: nyala-takhta 2.2s ease-in-out infinite; } @keyframes nyala-takhta { 50% { stroke-width: 7px; } } }
+.petunjuk-peta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; } .petunjuk-peta i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #231c17; background: #d8551f; } .petunjuk-peta i:not(:first-child) { margin-left: 12px; } .petunjuk-peta .k2 { background: #e9c98a; } .petunjuk-peta .k3 { background: none; opacity: .5; }
+.kata-serumpun { width: 100%; border-collapse: collapse; } .kata-serumpun :is(td, th) { padding: 9px 8px 9px 0; text-align: left; border-bottom: 1px solid var(--rambut); } .kata-serumpun td + td { font: 500 21px var(--kisah); } .lembar input[type=range] { width: 100%; height: 34px; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; } .lembar input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #9e2a1c var(--isi, 0%), #cdbb97 var(--isi, 0%)); } .lembar input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #cdbb97; } .lembar input[type=range]::-moz-range-progress { height: 8px; border-radius: 4px; background: #9e2a1c; } .lembar input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 3px solid #f1e9d8; border-radius: 50%; background: #9e2a1c; box-shadow: 0 0 0 2px #9e2a1c; }
 
 /* Semasa data bab dimuatkan, kaki halaman menunggu di bawah skrin supaya kandungan tidak melompat */.memuat main { min-height: 100svh; }
 

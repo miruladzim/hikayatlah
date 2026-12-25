@@ -4,6 +4,7 @@
 const Muzik = (() => {
   /* Tangga nada dalam semiton daripada nada dasar. melodi: alat utama, iring: alat iringan */
   const BAB_MUZIK = {
+    1: { dasar: 47, nada: [0, 1, 3, 7, 8], melodi: 'bonang', iring: 'suling' },            // Alam Melayu: gong dan gamelan awal
     5: { dasar: 50, nada: [0, 2, 3, 5, 7, 8, 10], melodi: 'gambus', iring: 'bonang' },    // Melaka: pelabuhan, gambus
     6: { dasar: 48, nada: [0, 2, 3, 5, 7, 9, 10], melodi: 'gambus', iring: 'suling' },    // Johor Riau: rentak zapin
     7: { dasar: 50, nada: [0, 2, 4, 7, 9], melodi: 'bonang', iring: 'suling' },           // Pahang dan Terengganu: gamelan

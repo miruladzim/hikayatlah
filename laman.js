@@ -39,7 +39,7 @@ if (!ambil('versi', 0)) {
   simpan('harian'); simpan('versi', 2);
 }
 /* Bab semasa: data-bab pada <html>, kemudian ?bab= pada alamat, kemudian bab terakhir yang dibuka. */
-const BAB_ASAL = Object.keys(BAB)[0], UMUM = 'utama' in document.documentElement.dataset;
+const BAB_ASAL = Object.keys(BAB).find(k => BAB[k].video !== 0 && BAB[k].radio), UMUM = 'utama' in document.documentElement.dataset;
 const KOD = [document.documentElement.dataset.bab, new URLSearchParams(location.search).get('bab')?.replace(/^\d+$/, 't2-bab-$&'), ambil('bab'), BAB_ASAL].find(k => BAB[k]);
 /* Bab yang dibuka sebelum ini, untuk halaman utama dan menu. Kosong bagi pelajar baharu. */
 const TERAKHIR = UMUM ? [ambil('bab')].find(k => BAB[k]) : KOD;
@@ -54,26 +54,25 @@ const ASAS_LAMAN = new URL('.', document.currentScript.src);
 const skrip = src => new Promise((ya, tidak) => { const s = document.createElement('script'); s.src = src + VERSI_LAMAN; s.onload = ya; s.onerror = tidak; document.body.append(s); });
 const muatData = kod => window.SOALAN?.[kod] ? Promise.resolve() : skrip(`data/${kod}.js`);
 
-/* Baris lima tingkatan. f(t) dipanggil apabila tingkatan ditukar. */
-const barisTingkatan = (bekas, kini, f) => {
-  bekas.className = 'tingkat'; bekas.setAttribute('role', 'group'); bekas.setAttribute('aria-label', 'Pilih tingkatan');
-  bekas.innerHTML = '<span>Tingkatan</span><div class="petak">' + Object.keys(TINGKATAN).map(t => `<button aria-label="Tingkatan ${t}" aria-pressed="${+t === kini}">${t}</button>`).join('') + '</div>';
-  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => halus(() => { tekan(bekas.lastChild, i); f(i + 1); }); });
+/* Lima tingkatan sebagai tab di atas dulang bab, atau sebagai poster bergambar pada halaman Belajar. f(t) dipanggil apabila tingkatan ditukar. */
+const barisTingkatan = (bekas, kini, f, gambar) => {
+  bekas.className = gambar ? 'rak-poster lima-t' : 'tab-t'; bekas.setAttribute('role', 'group'); bekas.setAttribute('aria-label', 'Pilih tingkatan');
+  bekas.innerHTML = Object.keys(TINGKATAN).map(t => `<button${gambar ? ' class="poster"' : ''} aria-label="Tingkatan ${t}" aria-pressed="${+t === kini}">${gambar ? `<img src="media/tingkatan/t${t}-kecil.webp" alt="">` : ''}<span><em>Tingkatan</em><b>${t}</b></span></button>`).join('');
+  bekas.querySelectorAll('button').forEach((b, i) => { b.onclick = () => halus(() => { tekan(bekas, i); f(i + 1); }); });
 };
-/* Pilihan tingkatan dan bab pada halaman yang dikongsi: Tonton, Radio dan Latihan */
+/* Poster bab yang siap: gambar, nombor dan nama di atas plat berwarna bab itu. Bab semasa mempunyai plat emas. */
+const rakPoster = (bekas, t, kini, pautan, penuh) => {
+  const siap = siapDalam(t), n = siap.length;
+  bekas.className = penuh ? 'rak-poster penuh' : 'rak-poster'; bekas.style.setProperty('--n', Math.max(4, n)); bekas.style.setProperty('--p', [1, 2, 2, 3, 2, 5, 3, 4, 4, 3, 5][n] || 5); bekas.classList.toggle('padat', !penuh && (n === 5 || n > 6 && n !== 9));
+  bekas.innerHTML = n ? siap.map(k => `<a class="poster" style="--w:${BAB[k].warna[2]}" href="${pautan(k)}" aria-label="Bab ${BAB[k].no}: ${BAB[k].pendek}"${k === kini ? ' aria-current="page"' : ''}><img src="${BAB[k].media}${BAB[k].kulit}-kecil.webp" alt=""><span><b>${BAB[k].no}</b><em>${BAB[k].pendek}${penuh && BAB[k].nama !== BAB[k].pendek ? `<small>${BAB[k].nama}</small>` : ''}</em></span></a>`).join('')
+    : `<div class="belum"><img src="media/tingkatan/t${t}-kecil.webp" alt=""><div><h3>Tingkatan ${t} akan datang</h3><p>${TINGKATAN[t].tema}.</p><a href="tingkatan.html?t=${t}">Lihat senarai bab</a></div></div>`;
+};
+/* Pilihan tingkatan dan bab pada halaman yang dikongsi: Tonton, Radio, Latihan dan Main */
 const pilihBab = bekas => {
   bekas.className = 'tukar'; bekas.setAttribute('role', 'navigation'); bekas.setAttribute('aria-label', 'Pilih tingkatan dan bab');
-  bekas.innerHTML = '<div></div><div class="tingkat"></div><p class="nama-bab"></p>';
-  const [atas, baris, nama] = bekas.children, tajuk = k => `Bab ${BAB[k].no}: ${BAB[k].pendek}`;
-  const lukis = t => {
-    const siap = siapDalam(t), sebut = k => { nama.textContent = k ? tajuk(k) : 'Pilih nombor bab'; }, asal = siap.includes(KOD) ? KOD : '';
-    baris.hidden = !siap.length;
-    baris.innerHTML = `<span>Bab</span><div class="petak">${siap.map(k => `<a href="?bab=${k}" aria-label="${tajuk(k)}" ${k === KOD ? 'aria-current="page"' : ''}>${BAB[k].no}</a>`).join('')}</div>`;
-    if (!siap.length) { nama.innerHTML = `Tingkatan ${t} akan datang. <a href="tingkatan.html?t=${t}">Lihat senarai bab</a>`; return; }
-    sebut(asal);
-    baris.querySelectorAll('a').forEach((a, i) => { a.onpointerenter = a.onfocus = () => sebut(siap[i]); a.onpointerleave = a.onblur = () => sebut(asal); });   /* nama bab muncul sebelum ditekan */
-  };
-  barisTingkatan(atas, BAB[KOD].t, lukis); lukis(BAB[KOD].t);
+  bekas.innerHTML = '<div></div><div class="dulang"><div></div></div>';
+  const rak = bekas.querySelector('.dulang > div'), lukis = t => rakPoster(rak, t, KOD, k => `?bab=${k}`);
+  barisTingkatan(bekas.firstChild, BAB[KOD].t, lukis); lukis(BAB[KOD].t);
 };
 /* Halaman yang memerlukan data bab. Menu dan pemilih dilukis dahulu, supaya pelajar tidak tersangkut jika data gagal dimuatkan. */
 const tiadaData = () => {

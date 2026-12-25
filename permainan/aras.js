@@ -1,8 +1,26 @@
-/* Kandungan permainan bagi Bab 5 hingga Bab 10, Tingkatan 2. Dalam Bab 9, perahu membawa warisan, bukan dagangan.
+/* Kandungan permainan bagi Bab 1 dan Bab 5 hingga Bab 10, Tingkatan 2. Dalam Bab 9, perahu membawa warisan, bukan dagangan.
    Nama, tahun, tempat dan barang dirujuk daripada kandungan laman yang disemak dengan Buku Teks Sejarah Tingkatan 2 (DBP, 2017).
    Dialog, bangunan dan angka permainan ialah rekaan. */
 /* kes.babak: t = [x%, y%, kata petunjuk atau null, penjelasan]. dalam = [[jauh di atas, dekat di bawah], [[x%, y%, lebar, tinggi, kedalaman 0 hingga 1], ...]] untuk kesan 3D. kes.ayat: kedudukan ganjil ialah ruang kosong. */
 const KES = {
+  1: { tajuk: 'Kes Tahun 1025', mula: 'Tahun 1025. Dalam tahun yang sama, tiga kerajaan menjadi lemah. Pelabuhannya jauh antara satu sama lain. Siapakah yang datang, dan mengapa?',
+    babak: [
+      { g: 'bab-1/28-lembah-bujang', dalam: [[0.15,0.75], [[55,18,26,12,0.05],[13,35,10,16,0.45],[55,86,10,18,0.95],[30,84,14,20,0.95],[8,76,14,24,1],[94,76,10,24,1]]], alt: 'Pelabuhan di Lembah Bujang di kaki Gunung Jerai', arah: 'Sebuah pelabuhan yang aman. Di manakah ini, dan apakah namanya kepada pedagang India?', t: [
+        [55, 84, 'Lembah Bujang', 'Kami datang dari China. Pedagang dari timur dan barat bertemu di Lembah Bujang ini.'],
+        [30, 82, 'Kataha', 'Di India, kami menamakan Kedah Tua sebagai Kataha.'],
+        [55, 14, null, 'Gunung itu menjadi petunjuk kepada para pelayar.']] },
+      { g: 'bab-1/16-palembang', dalam: [[0.15,0.8], [[79,18,10,18,0.15],[28,52,24,22,0.6],[63,80,16,20,1],[93,56,12,24,0.8]]], alt: 'Bandar pelabuhan Palembang di tepi Sungai Musi', arah: 'Jauh di selatan, ada pelabuhan yang lebih besar. Kuasa manakah yang berpusat di sini?', t: [
+        [64, 78, 'Srivijaya', 'Kamu berada di Palembang, pusat kerajaan Srivijaya.'],
+        [28, 52, 'Selat Melaka', 'Kapal kami mengawal Selat Melaka dan Selat Sunda. Tiada siapa lalu tanpa kami tahu.'],
+        [79, 20, null, 'Penuntut agama Buddha datang ke sini dari jauh.']] },
+      { g: 'bab-1/18-serangan-chola', dalam: [[0.05,0.75], [[46,38,14,22,0.45],[18,38,14,40,0.7],[88,62,16,26,0.85],[64,86,16,14,1]]], alt: 'Armada Chola muncul daripada ribut', arah: 'Layar muncul daripada ribut! Siapakah mereka, dan bilakah ini berlaku?', t: [
+        [46, 38, 'Chola', 'Itu tentera Chola dari selatan India!'],
+        [18, 42, '1025', 'Pukul gendang! Ingatlah tahun ini, tahun 1025.'],
+        [63, 86, 'Gangga Nagara', 'Kapal dari Gangga Nagara membawa berita. Pelabuhan mereka sudah musnah.'],
+        [90, 60, null, 'Selamatkan kanak-kanak dahulu!']] }],
+    ayat: ['Pedagang India menamakan Kedah Tua sebagai ', 'Kataha', '. Perdagangannya masyhur di ', 'Lembah Bujang', '. Dari Palembang, ', 'Srivijaya', ' menguasai ', 'Selat Melaka', ' dan Selat Sunda. Tetapi pada tahun ', '1025', ', tentera ', 'Chola', ' menyerang. Pelabuhan ', 'Gangga Nagara', ' turut dimusnahkan.'],
+    palsu: { 'Dai Viet': 'Dai Viet menawan Champa pada tahun 1471.', '1478': 'Pada tahun 1478, kerajaan Demak menyerang Majapahit.', 'Chenla': 'Chenla menyebabkan kemerosotan Funan.' },
+    akhir: 'Kamu memulihkan kisah tahun 1025', penting: 'Laluan laut membawa kekayaan, tetapi laluan yang sama boleh membawa musuh. Tiga kerajaan ini dilemahkan oleh satu serangan.' },
   5: { tajuk: 'Kes Kota yang Tewas', mula: 'Ogos 1511. Kota yang pernah disinggahi kapal dari seluruh dunia kini sunyi. Siapakah yang menjatuhkannya? Musuh di luar, atau retak di dalam?',
     babak: [
       { g: 'bab-5/34-pembesar-bertelagah', dalam: [[0.25,0.55], [[50,45,14,20,0.05],[16,60,20,30,0.75],[83,60,20,30,0.75],[10,92,15,14,1],[90,92,15,14,1]]], alt: 'Pembesar Melaka bertelagah di balai istana', arah: 'Di dalam istana, ada sesuatu yang tidak kena. Siapakah yang bertelagah?', t: [
@@ -112,9 +130,14 @@ const KES = {
     palsu: { 'Tugau': 'Tugau mengasaskan kerajaan Melano di Sungai Retus pada abad ke-11.', 'Batu Berhala': 'Batu Berhala dijumpai di Samarahan dan dikaitkan dengan kerajaan Samadong.', 'Bukit Tengkorak': 'Bukit Tengkorak ialah pusat pembuatan tembikar di Semporna, Sabah.' },
     akhir: 'Kamu memulihkan kisah kerajaan Sawaku', penting: 'Kerajaan ini tidak meninggalkan istana. Tetapi batu, emas dan serpihan tembikar membuktikan bahawa Sarawak sudah lama berhubung dengan dunia.' }
 };
-const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera', besi: 'Besi', lilin: 'Lilin', sarang: 'Sarang burung', moko: 'Gendang gangsa', kuning: 'Kain kuning diraja', keris: 'Keris', wau: 'Wau', batik: 'Batik', naskhah: 'Hikayat Merong Mahawangsa', wayang: 'Wayang kulit', gendang: 'Gendang' };
+const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera', besi: 'Besi', lilin: 'Lilin', sarang: 'Sarang burung', moko: 'Gendang gangsa', kuning: 'Kain kuning diraja', keris: 'Keris', wau: 'Wau', batik: 'Batik', naskhah: 'Hikayat Merong Mahawangsa', wayang: 'Wayang kulit', gendang: 'Gendang', kitab: 'Kitab Buddha', ukiran: 'Batu ukiran' };
 /* bukan: hanya barang yang pasti tidak dikaitkan dengan tempat itu dalam bab ini, dan mesti ada dalam senarai ok tempat lain */
 const PERAHU = {
+  1: { perlu: 4, leg: [
+    { n: 'Gangga Nagara', ok: ['emas', 'timah'], bukan: ['kitab', 'ukiran', 'moko'], cerita: 'Gangga Nagara sering dikunjungi oleh pedagang luar kerana <b>emas</b> dan <b>bijih timah</b>.' },
+    { n: 'Srivijaya', ok: ['kitab'], bukan: ['timah', 'ukiran'], cerita: 'Srivijaya ialah pusat pengajian agama Buddha. Dari sini, para penuntut membawa pulang ilmu dan <b>kitab Buddha</b>.' },
+    { n: 'Angkor', ok: ['ukiran'], bukan: ['timah', 'kitab'], cerita: 'Angkor terkenal dengan kota dan binaan batunya. Bawa <b>batu ukiran</b> untuk membina Angkor Thom.' },
+    { n: 'Bengkel gangsa', ok: ['moko'], bukan: ['kitab', 'ukiran'], cerita: 'Pembuatan gangsa ialah kepandaian asli di Alam Melayu. Bawa <b>gendang gangsa</b> dari bengkel tukangnya.' }] },
   5: { perlu: 4, leg: [
     { n: 'Alam Melayu', ok: ['rempah', 'timah', 'emas', 'kapur'], bukan: ['kain', 'tembikar'], cerita: 'Melaka mengumpulkan <b>rempah</b>, <b>bijih timah</b>, <b>emas</b> dan <b>kapur barus</b> dari Alam Melayu untuk dijual kepada pedagang luar.' },
     { n: 'India', ok: ['kain'], bukan: ['tembikar', 'timah', 'rempah'], cerita: 'Pedagang India membawa <b>kain pelikat</b> ke Melaka. Mereka membayar cukai 6 peratus.' },
@@ -150,6 +173,14 @@ const PERAHU = {
 /* peta: ~ air, . tanah rata, b bukit, h hutan, I istana atau penempatan awal. laut: laluan kapal [y, x mula, x akhir].
    Zaman yang mempunyai peta sendiri bermula dengan tanah baharu dan bekalan awal. */
 const NEGERI = {
+  1: { tajuk: 'Bina Negeri: Srivijaya', belajar: 'Srivijaya kuat kerana menguasai laluan laut dan menghargai ilmu. Tetapi kuasa laut juga mudah terdedah kepada serangan dari laut.', zaman: [
+    { t: '683', tajuk: 'Sungai Musi', had: 5, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
+      peta: ['hh..~.hh', 'h...~~.h', '..I..~..', '.....~~.', '~~....~~', '~~~~..~~', '~~~~~~~~', '~~~~~~~~'], laut: [[7.5, .3, 7.6], [6.5, .3, 7.6]],
+      mula: 'Tahun 683. Dapunta Hyang Sri Jayanasa tiba di Palembang bersama pengikutnya. Sungai Musi mengalir ke laut yang sibuk. Kamu pembesar baginda. Mulakan!', akhir: 'Pelabuhan pertama sudah siap. Dalam sejarah sebenar, Palembang di Lembah Sungai Musi menjadi pusat kerajaan Srivijaya.', petua: 'Bina pelabuhan di tepi air dan sawah di tepi sungai.' },
+    { t: 'Abad 8', tajuk: 'Raja dua selat', had: 9, bina: ['sawah', 'pelabuhan', 'wihara'], m: 'Miliki tiga pelabuhan dan bina sebuah pusat pengajian.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 3], ['Pusat pengajian', s.bil('wihara'), 1]],
+      mula: 'Kapal dari timur dan barat melalui Selat Melaka dan Selat Sunda. Kuasai pelabuhannya. Sami dari jauh juga datang untuk belajar.', akhir: 'Srivijaya kini masyhur. Dalam sejarah sebenar, kerajaan ini menjadi kuasa perdagangan utama dan pusat pengajian agama Buddha.', petua: 'Tambah pelabuhan dahulu. Hasilnya membiayai pusat pengajian.' },
+    { t: '1025', tajuk: 'Layar dari selatan India', had: 7, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 12 pertahanan sebelum tentera Chola tiba.', capai: s => [['Pertahanan', s.tahan, 12]], musuh: 1,
+      mula: 'Berita buruk! Armada Chola sedang belayar ke sini. Bersedialah.', akhir: 'Dalam permainan ini, kota kamu bertahan. Dalam sejarah sebenar, serangan tentera Chola pada tahun 1025 menyebabkan Srivijaya menjadi lemah.', petua: 'Setiap kota memberikan 3 pertahanan dan memerlukan 2 beras.' }] },
   5: { tajuk: 'Bina Negeri: Melaka', belajar: 'Pelabuhan membawa kekayaan dan kota membawa pertahanan. Tetapi sejarah Melaka menunjukkan bahawa kota yang kuat pun boleh tewas apabila pemimpinnya tidak bersatu.', zaman: [
     { t: '1400', tajuk: 'Sebuah muara', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
       peta: ['..h..~hh', '....~~.h', '....~...', 'bb..~~..', 'b..I.~..', '.....~~.', '..~~~~~~', '~~~~~~~~'], laut: [[7.5, 0, 7.6], [6.5, 2.4, 7.6]],
