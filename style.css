@@ -240,7 +240,7 @@ summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; al
 .rak i span { width: 100%; padding: 2px; background: rgb(var(--m) / .86); color: var(--krim); font-size: 13px; font-weight: 700; line-height: 1.1; text-align: center; }
 .rak .kosong { background: none; border: 2px dashed var(--rambut); animation: none; }
 @keyframes jatuh { from { transform: translateY(-60px); opacity: 0; } }
-.buku { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: center; } .buku img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border: 0; }
+.buku { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: center; } .buku img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border: 0; } .buku p + p { margin-top: 10px; }
 
 /* Galeri */.galeri { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
 .galeri button { position: relative; grid-column: span 4; aspect-ratio: 16/10; padding: 0; border: 0; overflow: hidden; background: #000; } .galeri button:nth-child(7n+1), .galeri button:nth-child(7n+2) { grid-column: span 6; } .galeri button:nth-child(7n+6), .galeri button:nth-child(7n) { grid-column: span 6; }

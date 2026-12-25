@@ -15,11 +15,11 @@
 <link rel="icon" href="media/ikon/48.png">
 <link rel="apple-touch-icon" href="media/ikon/180.png">
 <link rel="preload" href="media/ui/fon/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tema.css?v=52e42a2d">
-<link rel="stylesheet" href="style.css?v=52e42a2d">
-<script src="kandungan.js?v=52e42a2d"></script>
-<script src="pentas.js?v=52e42a2d"></script>
-<script src="laman.js?v=52e42a2d"></script>
+<link rel="stylesheet" href="tema.css?v=4949219e">
+<link rel="stylesheet" href="style.css?v=4949219e">
+<script src="kandungan.js?v=4949219e"></script>
+<script src="pentas.js?v=4949219e"></script>
+<script src="laman.js?v=4949219e"></script>
 </head>
 <body>
 <script>kepalaLaman('tingkatan.html')</script>
@@ -58,6 +58,7 @@
     <video class="klip bingkai" data-src="media/t2/bab-5/04-istana.mp4" poster="media/t2/bab-5/04-istana-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Sultan bersemayam di balairung bersama empat pembesar"></video>
     <div class="tulis"><h2><span class="no-bhg">5.2</span>Kegemilangan Melaka</h2><p>Rahsia pertama ialah raja yang berwibawa. Raja menjadi lambang perpaduan, ketua tentera, ketua agama Islam dan sumber keadilan.</p><p>Rakyat memberikan taat setia. Kebesaran raja dilambangkan oleh nobat, cap mohor, keris, lembing dan mahkota.</p></div>
   </div>
+  <div class="blok"><h3>Dari manakah kuasa raja datang?</h3><p>Kuasa tertinggi di Melaka berpunca daripada empat perkara. Pilih satu.</p><div class="pilih" id="p-daulat"></div><div class="panel" id="i-daulat" aria-live="polite"></div></div>
   <div class="blok"><h3>Empat pembesar di sisi sultan</h3><p>Pilih seorang pembesar untuk mengenali tugasnya.</p><div class="pembesar" id="pembesar"></div></div>
 </div></section>
 
@@ -96,7 +97,15 @@
     <video class="klip bingkai" data-src="media/t2/bab-5/32-armada-zheng-he.mp4" poster="media/t2/bab-5/32-armada-zheng-he-kecil.webp" muted loop playsinline preload="none" role="img" aria-label="Armada kapal besar dari China merentas lautan"></video>
     <div class="tulis"><h3>Bersahabat dengan dunia</h3><p>Yin Ching tiba dari China pada tahun 1403, diikuti oleh Laksamana Zheng He pada tahun 1405. Payung kuning, cap mohor dan persalinan menjadi tanda pengiktirafan.</p><p>Persahabatan ini membantu Melaka menghadapi ancaman Siam.</p></div>
   </div>
-  <div class="blok"><h3>Bagaimanakah sebuah pelabuhan menjadi empayar?</h3><div class="pilih" id="p-empayar"></div><div class="panel" id="i-empayar" aria-live="polite"></div></div>
+  <div class="blok"><h3>Sahabat dekat, sahabat jauh</h3><p>Melaka menjalinkan hubungan diplomatik dan perdagangan dengan kerajaan di dalam dan di luar Alam Melayu. Pilih satu kerajaan.</p><div class="pilih" id="p-hubungan"></div><div class="panel" id="i-hubungan" aria-live="polite"></div></div>
+  <div class="blok"><h3>Utusan siapakah ini?</h3><p>Tujuh rombongan tiba di jeti pada hari yang sama. Dengar kata-kata mereka, kemudian teka asalnya.</p>
+    <div class="gudang" id="utusan"></div><p class="nota">Kata-kata mereka rekaan. Faktanya dirujuk daripada buku teks.</p></div>
+</div></section>
+
+<section class="jalur kertas"><div class="isi subtopik">
+  <div class="blok"><h3>Bagaimanakah sebuah pelabuhan menjadi empayar?</h3><p>Empayar Melaka meliputi seluruh Semenanjung Tanah Melayu dan pantai timur Sumatera.</p><div class="pilih" id="p-empayar"></div><div class="panel" id="i-empayar" aria-live="polite"></div></div>
+  <div class="blok"><h3>Mengapakah empayar itu penting?</h3><div class="pilih" id="p-penting"></div><div class="panel" id="i-penting" aria-live="polite"></div></div>
+  <div class="blok tulis"><h3>Naungan atau jajahan?</h3><ul><li><strong>Kawasan naungan</strong> mengakui ketuanan Melaka dan menghantar ufti. Pemerintah negeri itu terus memerintah, dengan bantuan pembesar tempatan.</li><li><strong>Kawasan jajahan</strong> diketuai oleh pemerintah yang dilantik oleh Sultan Melaka.</li></ul></div>
 </div></section>
 
 <div class="jeda-filem" aria-hidden="true"></div>
@@ -138,8 +147,8 @@
 </div></section>
 </main>
 <footer><div class="isi"><a class="jenama" href="index.html">HikayatLah</a><p>Contoh reka bentuk, bukan laman rasmi KPM. Fakta dirujuk daripada Buku Teks Sejarah Tingkatan 2 (DBP, 2017). Ilustrasi, suara dan muzik dijana dengan AI.</p></div></footer>
-<script src="data/t2-bab-5.js?v=52e42a2d"></script>
-<script src="soalan.js?v=52e42a2d"></script>
+<script src="data/t2-bab-5.js?v=4949219e"></script>
+<script src="soalan.js?v=4949219e"></script>
 <script>
 {
   babakLaman(filem(KOD), [2, 5, 8, 11].map(i => ({ src: `${M}${SOALAN[KOD].kisah[i][0]}.webp`, fx: .5, dx: 0, kesan: '' })));
@@ -185,7 +194,39 @@
   pilihan($('p-empayar'), $('i-empayar'), [
     ['Penaklukan', 'Meluaskan kuasa', '<p>Di Semenanjung: Kuala Linggi, Beruas, Pahang, Terengganu dan Kelantan. Di Sumatera: Siak, Rokan, Kampar dan Rupat.</p>'],
     ['Perkahwinan', 'Mengeratkan persahabatan', '<p>Sultan Mansur Shah mengahwini Raden Galuh Cendera Kirana, puteri dari Majapahit. Pengaruh Melaka semakin meluas.</p>'],
-    ['Naungan', 'Melindungi kerajaan lain', '<p>Lingga, Patani dan Kedah rela bernaung di bawah Melaka.</p>']
+    ['Naungan', 'Melindungi kerajaan lain', '<p>Lingga, Patani dan Kedah rela bernaung di bawah Melaka. Raja mereka ditabalkan oleh Sultan Melaka.</p>']
+  ]);
+  pilihan($('p-daulat'), $('i-daulat'), [
+    ['Keturunan', 'Daripada raja Palembang', buku('10-potret-parameswara', '<p>Menurut <em>Sulalatus Salatin</em>, pemerintah Melaka berasal daripada zuriat anak Raja Palembang yang bersusur galur daripada Iskandar Zulkarnain.</p><p>Keturunan ini memberikan taraf yang tinggi kepada Sultan Melaka dalam kalangan kerajaan lain di Alam Melayu.</p>')],
+    ['Peranan', 'Ketua dalam banyak perkara', buku('04-istana', '<ul><li>Lambang perpaduan dan kemakmuran</li><li>Ketua angkatan tentera dan ketua agama Islam</li><li>Mengetuai hubungan diplomatik</li><li>Menyelaraskan kegiatan ekonomi</li><li>Menegakkan keadilan</li></ul>')],
+    ['Daulat', 'Taat setia, bukan derhaka', buku('24-penghulu-bendahari', '<p><strong>Daulat</strong> ialah kuasa dan kewibawaan raja sebagai pemimpin. Rakyat mengakuinya dengan memberikan taat setia, dan tidak boleh <strong>menderhaka</strong> kepada raja.</p><p>Alat kebesaran digunakan dalam istiadat pertabalan, perkahwinan dan kemangkatan raja.</p>')],
+    ['Kewibawaan', 'Raja juga terikat dengan undang-undang', buku('27-hukum-kanun', '<p>Raja memerintah mengikut bidang kuasa yang ditetapkan dalam Hukum Kanun Melaka.</p><p>Sultan Mansur Shah menasihatkan puteranya, Sultan Alauddin Riayat Shah, supaya berlaku adil, menyiasat setiap tuduhan dengan teliti dan bekerjasama dengan para pegawainya.</p>')]
+  ]);
+  pilihan($('p-hubungan'), $('i-hubungan'), [
+    ['Pasai', 'Rakan yang sama taraf', buku('28-sultan-dan-ulama', '<p>Sultan Melaka mengahwini puteri Pasai, Puteri Ratna Kaumala. Kedua-dua kerajaan bertukar pendapat tentang agama Islam.</p><p>Hubungan ini membantu Melaka muncul sebagai pusat penyebaran Islam.</p>')],
+    ['Demak', 'Pembekal makanan dan tentera', buku('18-rempah-timah-emas', '<p>Demak membekalkan beras, bahan makanan, rempah-ratus dan tentera kepada Melaka. Kedua-duanya mempunyai kepentingan yang sama dalam perdagangan dan penyebaran Islam.</p>')],
+    ['Majapahit', 'Perkahwinan yang menamatkan ancaman', buku('33-empayar-melaka', '<p>Perkahwinan pemerintah Melaka dengan puteri Majapahit mengukuhkan persahabatan. Wilayah Melaka menjadi semakin luas, dan ancaman Majapahit tamat.</p>')],
+    ['Makasar', 'Kapal, seni dan agama', buku('31-ilmu-tersebar', '<p>Melaka menghantar utusan persahabatan ke Makasar. Hubungan ini meliputi perdagangan, perkapalan, Islam, kebudayaan dan kesenian.</p><p>Hubungan menjadi semakin rapat apabila Makasar menghadiahkan "Budak Raja" kepada Sultan Melaka.</p>')],
+    ['China', 'Pelindung yang jauh', buku('06-utusan-china', '<p>China mengiktiraf Sultan Melaka serta memberikan naungan dan perlindungan. Hal ini membantu Melaka mengelakkan ancaman Siam.</p>')],
+    ['Ryukyu', 'Surat antara dua istana', buku('27-hukum-kanun', '<p>Sultan Mansur Shah berutus surat dengan kerajaan Ryukyu di Jepun tentang tingkah laku pedagang Ryukyu yang melanggar undang-undang di Melaka. Hubungan ini turut meningkatkan perdagangan.</p>')],
+    ['Siam', 'Daripada ancaman kepada perdagangan', buku('14-membina-melaka', '<p>Siam pernah mengancam Melaka pada zaman Parameswara dan Sultan Muzaffar Shah. Melaka kemudian menghantar utusan yang diketuai oleh Tun Telanai dan Menteri Jana Putera.</p><p>Hasilnya, Melaka memperoleh kayu jati, beras dan bahan makanan, dan keselamatannya terjamin.</p>')],
+    ['Lain-lain', 'Dari Luzon hingga ke Turki', buku('19-ramai-bahasa', '<p>Melaka berdagang dengan Pegu, Luzon, Gujerat, Koromandel dan Bengal. Melaka juga menjalinkan hubungan dengan Mesir, Parsi, Turki dan Arab.</p>')]
+  ]);
+  const NEGARA = ['Pasai', 'Demak', 'Majapahit', 'Makasar', 'China', 'Ryukyu', 'Siam'];
+  siri($('utusan'), kocok([
+    ['"Puteri Ratna Kaumala dari istana kami kini menjadi isteri Sultan Melaka."', 'Pasai', 'Hubungan Melaka dengan Pasai berlaku atas dasar sama taraf.'],
+    ['"Kami membawa beras dan rempah-ratus. Tentera kami juga bersedia membantu."', 'Demak', 'Demak membantu menjamin keamanan dan kemakmuran Melaka.'],
+    ['"Raden Galuh Cendera Kirana berasal dari istana kami."', 'Majapahit', 'Selepas perkahwinan ini, ancaman Majapahit terhadap Melaka tamat.'],
+    ['"Terimalah Budak Raja, hadiah daripada kerajaan kami."', 'Makasar', 'Hadiah ini merapatkan lagi hubungan kedua-dua kerajaan.'],
+    ['"Payung kuning dan cap mohor ini tanda pengiktirafan kami."', 'China', 'Melaka turut menerima persalinan pakaian daripada China.'],
+    ['"Kami membawa surat raja kami tentang pedagang yang melanggar undang-undang Melaka."', 'Ryukyu', 'Sultan Mansur Shah berutus surat dengan kerajaan Ryukyu.'],
+    ['"Kapal kami penuh dengan kayu jati. Dahulu, kami pernah mengancam Melaka."', 'Siam', 'Tun Telanai dan Menteri Jana Putera pernah mengetuai utusan Melaka ke Siam.']
+  ]), s => kocok([s[1], ...kocok(NEGARA.filter(n => n !== s[1])).slice(0, 3)]), b => `Mereka dari ${b}`, 'Rombongan', (a, n) => a > 5 ? `${a} daripada ${n} utusan disambut dengan betul. Kamu layak menjadi duta Melaka!` : `${a} daripada ${n} tepat. Baca semula tentang sahabat Melaka, kemudian cuba lagi.`, 'Sambut semula');
+  pilihan($('p-penting'), $('i-penting'), [
+    ['Politik', 'Wilayah dan pengaruh yang lebih luas', '<p>Melaka meluaskan wilayahnya, mengukuhkan hubungan dengan kerajaan yang ditakluk, dan menyekat pengaruh Siam, Majapahit dan Pasai.</p>'],
+    ['Ekonomi', 'Bekalan untuk pelabuhan', '<p>Melaka menerima hadiah berupa wang, emas, timah dan bantuan ketenteraan. Hasil pertanian, rempah-ratus dan bijih timah dibekalkan ke pelabuhan, dan Melaka menguasai perdagangan di Selat Melaka.</p>'],
+    ['Sosial', 'Banyak budaya, satu masyarakat', '<p>Budaya tempatan berasimilasi dengan budaya dari Arab, India, China dan Alam Melayu. Maka, lahirlah masyarakat majmuk.</p>'],
+    ['Agama', 'Islam tersebar lebih jauh', '<p>Islam berkembang ke Pahang, Kelantan, Perak, timur Sumatera dan Patani.</p>']
   ]);
 
   /* Kira cukai */
