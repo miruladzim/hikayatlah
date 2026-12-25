@@ -203,6 +203,25 @@ const siri = (w, S, pilih, tajuk, kiraan, akhir, ulang) => {
   mula(0, 0, []);
 };
 
+/* Keputusan beradegan: T = [gambar, gambar akibat, situasi, pilihan, kedudukan jawapan, penjelasan] */
+const keputusan = (w, T, k) => {
+  let tepat = 0;
+  const putus = i => {
+    const [g, akibat, s, p, b, x] = T[i];
+    w.innerHTML = `<div class="adegan"><img class="bingkai" src="${M}${g}-kecil.webp" alt=""></div><div><p class="nota">Keputusan ${i + 1} daripada ${T.length}</p><h3 tabindex="-1">${s}</h3><div class="pilihan"></div><p class="maklum" aria-live="polite"></p><div class="baris"></div></div>`;
+    soalan(w.querySelector('.pilihan'), p, b, ok => {
+      tepat += ok; w.querySelector('img').src = `${M}${akibat}-kecil.webp`; const m = w.querySelector('.maklum'); m.className = 'maklum ' + (ok ? 'ya' : 'tak'); m.innerHTML = `<b>${ok ? k.ya : k.tak}</b>${x}`;
+      const n = document.createElement('button'); n.className = 'butang'; n.textContent = i + 1 < T.length ? 'Keputusan seterusnya' : 'Lihat keputusan'; w.querySelector('.baris').append(n); n.focus({ preventScroll: true });
+      n.onclick = () => {
+        if (i + 1 < T.length) { putus(i + 1); w.querySelector('h3').focus({ preventScroll: true }); return; }
+        w.innerHTML = `<div class="adegan"><img class="bingkai" src="${M}${k.gambar}-kecil.webp" alt=""></div><div><h3 tabindex="-1">${k.tajuk(tepat)}</h3><p>${k.akhir(tepat)}</p><div class="baris"><button class="butang">Cuba semula</button></div></div>`;
+        w.querySelector('.butang').onclick = () => { tepat = 0; putus(0); }; w.querySelector('h3').focus({ preventScroll: true });
+      };
+    });
+  };
+  putus(0);
+};
+
 /* Gambar untuk diteroka: kamera mendekati titik yang dipilih. titik: [[x%, y%, tajuk, teks], ...] */
 const teroka = (bekas, gambar, alt, titik) => {
   bekas.className = 'teroka';

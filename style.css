@@ -311,9 +311,9 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 .tangga li:nth-child(2) { --n: 1; } .tangga li:nth-child(3) { --n: 2; } .tangga li:nth-child(4) { --n: 3; } .tangga li:nth-child(5) { --n: 4; } .tangga li:nth-child(6) { --n: 5; } .tangga li:nth-child(7) { --n: 6; }
 .rak.lapan { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rak.lapan i { aspect-ratio: 2; }
 @media (max-width: 1000px) { .ruang i { font-size: 12.5px; padding: 2px; } }
-@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .pintu.besar h3 { font-size: 25px; } .pintu.besar div { padding-inline: 14px; } }
+@media (min-width: 1000px) { .pintu.besar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } .pintu.besar a { grid-column: span 2; } .pintu.besar h3 { font-size: 25px; } .pintu.besar div { padding-inline: 14px; } }
 @media (min-width: 641px) and (max-width: 999px) { .pintu.besar a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-@media (min-width: 1000px) { .pintu.besar a:first-child:nth-last-child(3n+1) { grid-column: 1 / -1; min-height: 330px; } }
+@media (min-width: 1000px) { .pintu.besar a:first-child:nth-last-child(3n+1) { grid-column: 1 / -1; min-height: 330px; } .pintu.besar a:first-child:nth-last-child(3n+2), .pintu.besar a:first-child:nth-last-child(3n+2) + a { grid-column: span 3; min-height: 330px; } }
 @media (max-width: 760px) { .muat { grid-template-columns: minmax(0, 1fr); } .ruang i { min-height: 60px; font-size: 12.5px; } .tangga li { margin-left: calc((var(--n, 0)) * 3.5%); padding: 10px 14px; } }
 
 /* Bab 8: sembilan negeri dan bunga emas */.ruang.sembilan { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; } .ruang.sembilan i { font-size: 17px; padding: 6px; }
@@ -451,3 +451,9 @@ dialog { border: 0; padding: 0; background: var(--kayu); color: var(--krim); wid
 .lembar .ruang .muatan, .lembar .rak i span, .lembar .adegan b { color: #f8ecd8; } .lembar .adegan b { background: #231c17; border: 0; } .lembar .ruang { background: none; padding-inline: 0; } .lembar .kosong { border-color: rgb(35 28 23 / .4); }
 [tabindex="-1"]:focus { outline: none; }
 @media (max-height: 520px) and (min-width: 600px) { .muka-filem .kata > p { max-width: 46vw; } }
+
+/* Bab 2: tangga kuasa Majapahit dan penjaga baray */
+.tangga-kuasa { list-style: none; margin: 16px 0 0; padding: 0; } .tangga-kuasa li { padding: 8px 14px; margin-left: calc(var(--t, 0) * 14px); border-left: 5px solid #cdbb97; font-weight: 700; transition: background .3s, border-color .3s; } .tangga-kuasa li:nth-child(2) { --t: 1; } .tangga-kuasa li:nth-child(3) { --t: 2; } .tangga-kuasa li:nth-child(4) { --t: 3; } .tangga-kuasa li:nth-child(5) { --t: 4; } .tangga-kuasa li:nth-child(6) { --t: 5; } .tangga-kuasa li:nth-child(7) { --t: 6; } .tangga-kuasa .lepas { border-color: #9e2a1c; } .tangga-kuasa .kini { border-color: #9e2a1c; background: #9e2a1c; color: #fff; }
+.bulan { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 0; padding: 0; } .bulan li { padding: 7px 2px; border: 2px solid #231c17; background: #f3d489; color: #231c17; text-align: center; font-size: 13px; line-height: 1.3; } .bulan .hujan { background: #b8d3d6; } .bulan b { display: block; font-size: 15px; } .bulan .kini { outline: 3px solid #9e2a1c; outline-offset: 1px; } .bulan .tuai b { color: #1d5c3a; } .bulan .kering b { color: #9e2a1c; }
+.tangki { position: relative; height: 92px; border: 3px solid #6b5646; border-top: 0; background: #e4d3ae; overflow: hidden; } .tangki i { position: absolute; inset: auto 0 0; height: var(--air); background: #2f7484; border-top: 3px solid #8fc3c9; transition: height .6s; } .tangki b { position: absolute; right: 12px; top: 8px; padding: 0 8px; background: #f8ecd8; color: #231c17; }
+#peta-dagang text { font-size: 25px; } @media (max-width: 640px) { #peta-dagang button { min-width: 34px; height: 34px; padding: 0; } }

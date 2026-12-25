@@ -1,4 +1,4 @@
-/* Kandungan permainan bagi Bab 1 dan Bab 5 hingga Bab 10, Tingkatan 2. Dalam Bab 9, perahu membawa warisan, bukan dagangan.
+/* Kandungan permainan bagi Bab 1, Bab 2 dan Bab 5 hingga Bab 10, Tingkatan 2. Dalam Bab 9, perahu membawa warisan, bukan dagangan.
    Nama, tahun, tempat dan barang dirujuk daripada kandungan laman yang disemak dengan Buku Teks Sejarah Tingkatan 2 (DBP, 2017).
    Dialog, bangunan dan angka permainan ialah rekaan. */
 /* kes.babak: t = [x%, y%, kata petunjuk atau null, penjelasan]. dalam = [[jauh di atas, dekat di bawah], [[x%, y%, lebar, tinggi, kedalaman 0 hingga 1], ...]] untuk kesan 3D. kes.ayat: kedudukan ganjil ialah ruang kosong. */
@@ -21,6 +21,24 @@ const KES = {
     ayat: ['Pedagang India menamakan Kedah Tua sebagai ', 'Kataha', '. Perdagangannya masyhur di ', 'Lembah Bujang', '. Dari Palembang, ', 'Srivijaya', ' menguasai ', 'Selat Melaka', ' dan Selat Sunda. Tetapi pada tahun ', '1025', ', tentera ', 'Chola', ' menyerang. Pelabuhan ', 'Gangga Nagara', ' turut dimusnahkan.'],
     palsu: { 'Dai Viet': 'Dai Viet menawan Champa pada tahun 1471.', '1478': 'Pada tahun 1478, kerajaan Demak menyerang Majapahit.', 'Chenla': 'Chenla menyebabkan kemerosotan Funan.' },
     akhir: 'Kamu memulihkan kisah tahun 1025', penting: 'Laluan laut membawa kekayaan, tetapi laluan yang sama boleh membawa musuh. Tiga kerajaan ini dilemahkan oleh satu serangan.' },
+  2: { tajuk: 'Kes Haruman Misteri', mula: 'Di sebuah istana yang jauh, seketul kayu hitam dibakar. Baunya sungguh wangi. Tetapi petinya tidak bernama. Dari manakah kayu ini datang, dan siapakah yang menghantarnya?',
+    babak: [
+      { g: 'bab-2/01-hutan-gaharu', dalam: [[.3, .85], [[60, 50, 16, 50, .5], [47, 62, 22, 40, .85], [30, 66, 14, 40, .9], [6, 60, 12, 80, 1], [92, 80, 16, 40, 1]]], alt: 'Pencari hasil hutan menemukan kayu wangi di dalam sebatang pokok besar', arah: 'Jejak pertama membawa kita ke hutan. Apakah nama kayu ini, dan apakah kegunaannya?', t: [
+        [61, 48, 'gaharu', 'Lihat isi pokok ini, hitam dan wangi. Inilah gaharu.'],
+        [49, 52, 'perubatan', 'Orang luar mencarinya sebagai bahan pewangi dan perubatan.'],
+        [32, 58, null, 'Datuk, bolehkah saya membawanya pulang?']] },
+      { g: 'bab-2/09-datu', dalam: [[.2, .8], [[26, 50, 14, 50, .75], [34, 76, 18, 36, .95], [71, 58, 22, 40, .7], [86, 70, 16, 34, .85]]], alt: 'Datu menerima hasil hutan di balai tepi sungai', arah: 'Kayu itu dibawa ke sebuah balai. Wilayah apakah ini, dan ke manakah barangnya pergi?', t: [
+        [71, 52, 'Pradatuan', 'Aku Datu di sini, tetapi aku bukan berketurunan raja. Wilayahku dipanggil Pradatuan.'],
+        [86, 68, 'Palembang', 'Aku mencatat semuanya. Esok, barang ini ke pelabuhan Palembang.'],
+        [25, 48, null, 'Saya membawa rotan. Rotan mudah didapati di seluruh Alam Melayu.']] },
+      { g: 'bab-2/06-maharaja-pulau', dalam: [[.1, .8], [[20, 12, 30, 16, .05], [43, 42, 14, 34, .6], [30, 60, 40, 36, .65], [80, 84, 20, 20, .95], [66, 92, 12, 16, 1]]], alt: 'Raja Srivijaya di atas kapal diraja di muara sungai', arah: 'Sebuah kapal diraja lalu di muara. Siapakah tuan pelabuhan ini?', t: [
+        [44, 38, 'Maharaja di Pulau', 'Di hulu, aku Raja di Gunung. Di laut, aku Maharaja di Pulau.'],
+        [17, 62, 'Srivijaya', 'Kami pendayung kapal diraja. Kerajaan ini bernama Srivijaya.'],
+        [81, 82, 'Tuhan Vatakvurah', 'Perahu kami mesti melapor kepada Tuhan Vatakvurah. Dia menyelia perdagangan dan perkapalan.'],
+        [66, 90, null, 'Daulat tuanku!']] }],
+    ayat: ['Kayu misteri itu ialah ', 'gaharu', ', bahan pewangi dan ', 'perubatan', '. Kayu itu dihantar dari sebuah ', 'Pradatuan', ' ke pelabuhan ', 'Palembang', '. Di sana, ', 'Tuhan Vatakvurah', ' menyelia perdagangan. Pelabuhan ini milik kerajaan ', 'Srivijaya', ', dan rajanya digelar ', 'Maharaja di Pulau', '.'],
+    palsu: { 'Kedatuan': 'Kedatuan ditadbir oleh Datu yang berketurunan raja.', 'Oc Eo': 'Oc Eo ialah pelabuhan kerajaan Funan.', 'Ketua Air': 'Ketua Air menjaga pengairan di kampung Champa.' },
+    akhir: 'Kamu menemukan asal usul kayu wangi itu', penting: 'Sesuatu barang dagangan melalui banyak tangan: pencari di hutan, Datu di wilayah, penyelia di pelabuhan dan raja di pusat. Pemerintahan yang teratur menjadikan perdagangan maju.' },
   5: { tajuk: 'Kes Kota yang Tewas', mula: 'Ogos 1511. Kota yang pernah disinggahi kapal dari seluruh dunia kini sunyi. Siapakah yang menjatuhkannya? Musuh di luar, atau retak di dalam?',
     babak: [
       { g: 'bab-5/34-pembesar-bertelagah', dalam: [[0.25,0.55], [[50,45,14,20,0.05],[16,60,20,30,0.75],[83,60,20,30,0.75],[10,92,15,14,1],[90,92,15,14,1]]], alt: 'Pembesar Melaka bertelagah di balai istana', arah: 'Di dalam istana, ada sesuatu yang tidak kena. Siapakah yang bertelagah?', t: [
@@ -130,7 +148,7 @@ const KES = {
     palsu: { 'Tugau': 'Tugau mengasaskan kerajaan Melano di Sungai Retus pada abad ke-11.', 'Batu Berhala': 'Batu Berhala dijumpai di Samarahan dan dikaitkan dengan kerajaan Samadong.', 'Bukit Tengkorak': 'Bukit Tengkorak ialah pusat pembuatan tembikar di Semporna, Sabah.' },
     akhir: 'Kamu memulihkan kisah kerajaan Sawaku', penting: 'Kerajaan ini tidak meninggalkan istana. Tetapi batu, emas dan serpihan tembikar membuktikan bahawa Sarawak sudah lama berhubung dengan dunia.' }
 };
-const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera', besi: 'Besi', lilin: 'Lilin', sarang: 'Sarang burung', moko: 'Gendang gangsa', kuning: 'Kain kuning diraja', keris: 'Keris', wau: 'Wau', batik: 'Batik', naskhah: 'Hikayat Merong Mahawangsa', wayang: 'Wayang kulit', gendang: 'Gendang', kitab: 'Kitab Buddha', ukiran: 'Batu ukiran' };
+const BARANG = { beras: 'Beras', padi: 'Padi', garam: 'Garam', gajah: 'Gajah', gading: 'Gading', emas: 'Emas', timah: 'Bijih timah', sirih: 'Sirih', gaharu: 'Kayu gaharu', kapur: 'Kapur barus', kain: 'Kain pelikat', kainG: 'Kain', tembikar: 'Tembikar', rempah: 'Rempah', cengkih: 'Bunga cengkih', pala: 'Buah pala', lada: 'Lada hitam', teh: 'Teh', wangian: 'Wangian', sutera: 'Kain sutera', besi: 'Besi', lilin: 'Lilin', sarang: 'Sarang burung', moko: 'Gendang gangsa', kuning: 'Kain kuning diraja', keris: 'Keris', wau: 'Wau', batik: 'Batik', naskhah: 'Hikayat Merong Mahawangsa', wayang: 'Wayang kulit', gendang: 'Gendang', kitab: 'Kitab Buddha', ukiran: 'Batu ukiran' };
 /* bukan: hanya barang yang pasti tidak dikaitkan dengan tempat itu dalam bab ini, dan mesti ada dalam senarai ok tempat lain */
 const PERAHU = {
   1: { perlu: 4, leg: [
@@ -138,6 +156,12 @@ const PERAHU = {
     { n: 'Srivijaya', ok: ['kitab'], bukan: ['timah', 'ukiran'], cerita: 'Srivijaya ialah pusat pengajian agama Buddha. Dari sini, para penuntut membawa pulang ilmu dan <b>kitab Buddha</b>.' },
     { n: 'Angkor', ok: ['ukiran'], bukan: ['timah', 'kitab'], cerita: 'Angkor terkenal dengan kota dan binaan batunya. Bawa <b>batu ukiran</b> untuk membina Angkor Thom.' },
     { n: 'Bengkel gangsa', ok: ['moko'], bukan: ['kitab', 'ukiran'], cerita: 'Pembuatan gangsa ialah kepandaian asli di Alam Melayu. Bawa <b>gendang gangsa</b> dari bengkel tukangnya.' }] },
+  2: { perlu: 4, leg: [
+    { n: 'Kepulauan Maluku', ok: ['cengkih'], bukan: ['garam', 'besi', 'sarang'], cerita: '<b>Bunga cengkih</b> ditanam di Kepulauan Maluku. Kapal datang dari jauh untuk mendapatkannya.' },
+    { n: 'Pulau Banda', ok: ['pala'], bukan: ['besi', 'sarang', 'garam'], cerita: '<b>Buah pala</b> ditanam di Pulau Banda.' },
+    { n: 'Utara Borneo', ok: ['sarang'], bukan: ['pala', 'besi', 'cengkih'], cerita: '<b>Sarang burung</b> layang-layang banyak didapati di utara Pulau Borneo. Orang menggunakannya untuk kesihatan dan perubatan.' },
+    { n: 'Majapahit', ok: ['garam'], bukan: ['sarang', 'besi'], cerita: 'Masyarakat Majapahit mengusahakan pembuatan <b>garam</b>, gula dan minyak.' },
+    { n: 'Angkor', ok: ['besi'], bukan: ['pala', 'sarang', 'cengkih'], cerita: '<b>Bijih besi</b> dilombong di pergunungan Phnom Dek, Angkor.' }] },
   5: { perlu: 4, leg: [
     { n: 'Alam Melayu', ok: ['rempah', 'timah', 'emas', 'kapur'], bukan: ['kain', 'tembikar'], cerita: 'Melaka mengumpulkan <b>rempah</b>, <b>bijih timah</b>, <b>emas</b> dan <b>kapur barus</b> dari Alam Melayu untuk dijual kepada pedagang luar.' },
     { n: 'India', ok: ['kain'], bukan: ['tembikar', 'timah', 'rempah'], cerita: 'Pedagang India membawa <b>kain pelikat</b> ke Melaka. Mereka membayar cukai 6 peratus.' },
@@ -181,6 +205,14 @@ const NEGERI = {
       mula: 'Kapal dari timur dan barat melalui Selat Melaka dan Selat Sunda. Kuasai pelabuhannya. Sami dari jauh juga datang untuk belajar.', akhir: 'Srivijaya kini masyhur. Dalam sejarah sebenar, kerajaan ini menjadi kuasa perdagangan utama dan pusat pengajian agama Buddha.', petua: 'Tambah pelabuhan dahulu. Hasilnya membiayai pusat pengajian.' },
     { t: '1025', tajuk: 'Layar dari selatan India', had: 7, bina: ['sawah', 'pelabuhan', 'kota'], m: 'Kumpul 12 pertahanan sebelum tentera Chola tiba.', capai: s => [['Pertahanan', s.tahan, 12]], musuh: 1,
       mula: 'Berita buruk! Armada Chola sedang belayar ke sini. Bersedialah.', akhir: 'Dalam permainan ini, kota kamu bertahan. Dalam sejarah sebenar, serangan tentera Chola pada tahun 1025 menyebabkan Srivijaya menjadi lemah.', petua: 'Setiap kota memberikan 3 pertahanan dan memerlukan 2 beras.' }] },
+  2: { tajuk: 'Bina Negeri: Angkor', belajar: 'Air yang disimpan dengan bijak menghasilkan beras yang banyak. Beras yang banyak membolehkan sebuah kerajaan membina kota, candi dan kuasa.', zaman: [
+    { t: 'Mula', tajuk: 'Di tepi Tonle Sap', had: 5, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 14 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 14]],
+      peta: ['h..bb..h', '.......h', '~~..I...', '~~~.....', '~~~~....', '~~~~~...', '~~~~~~~~', '~~~~~~~~'], laut: [[7.5, .3, 7.6], [6.5, .3, 7.6]],
+      mula: 'Tasik besar ini bernama Tonle Sap. Hujan mengisinya, dan tanah di sekelilingnya subur. Kamu pembesar raja Angkor. Mulakan dengan memberi makan kepada rakyat!', akhir: 'Rakyat sudah mempunyai makanan. Dalam sejarah sebenar, Tonle Sap membekalkan air kepada sawah padi.', petua: 'Bina pelabuhan di tepi air. Sawah di tepi air memberikan lebih banyak beras.' },
+    { t: 'Baray', tajuk: 'Laut yang digali', had: 8, bina: ['sawah', 'pelabuhan', 'baray'], m: 'Gali dua baray dan kumpul 30 beras.', capai: s => [['Baray', s.bil('baray'), 2], ['Beras', s.beras, 30]],
+      mula: 'Sawah yang jauh dari tasik kekurangan air. Raja mempunyai satu idea: gali kolam yang sangat besar untuk menyimpan air hujan.', akhir: 'Air sampai ke sawah! Dalam sejarah sebenar, baray membolehkan padi dituai tiga hingga empat kali setahun.', petua: 'Letakkan baray di antara beberapa petak sawah. Setiap sawah di sebelahnya mendapat 2 beras lagi.' },
+    { t: 'Abad 12', tajuk: 'Gunung batu', had: 10, bina: ['sawah', 'pelabuhan', 'baray', 'kota', 'candi'], m: 'Bina sebuah candi besar dan kumpul 3 pertahanan.', capai: s => [['Candi besar', s.bil('candi'), 1], ['Pertahanan', s.tahan, 3]],
+      mula: 'Beras yang berlebihan memberi makan kepada tukang batu. Kini raja mahu membina sebuah candi yang menyentuh langit, dan sebuah kota untuk melindungi rakyat.', akhir: 'Menara batu berdiri di atas kota kamu. Dalam sejarah sebenar, Suryavarman II membina Angkor Wat pada abad ke-12.', petua: 'Candi memerlukan 16 emas dan 24 beras. Tambah pelabuhan jika emas tidak mencukupi.' }] },
   5: { tajuk: 'Bina Negeri: Melaka', belajar: 'Pelabuhan membawa kekayaan dan kota membawa pertahanan. Tetapi sejarah Melaka menunjukkan bahawa kota yang kuat pun boleh tewas apabila pemimpinnya tidak bersatu.', zaman: [
     { t: '1400', tajuk: 'Sebuah muara', had: 4, awal: [10, 4], bina: ['sawah', 'pelabuhan'], m: 'Bina satu pelabuhan dan kumpul 12 beras.', capai: s => [['Pelabuhan', s.bil('pelabuhan'), 1], ['Beras', s.beras, 12]],
       peta: ['..h..~hh', '....~~.h', '....~...', 'bb..~~..', 'b..I.~..', '.....~~.', '..~~~~~~', '~~~~~~~~'], laut: [[7.5, 0, 7.6], [6.5, 2.4, 7.6]],
